@@ -64,6 +64,8 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 
 ## Regole di stile (da rispettare)
 
+- Registro dei testi (11/12/2026, scelta di Ale per sito e libro fino alla fase 2): **divulgativo di livello universitario**. Si spiega tutto come a chi non sa niente dell'argomento, ma con rigore e lessico da studio. Regole: (1) ogni termine tecnico spiegato la prima volta, poi sempre la stessa parola (pratica, utopica, critica, ludica; mai «uso», «gioco» come sinonimi); (2) frasi di lunghezza media, una idea per frase, verbi attivi; (3) prima persona plurale («abbiamo usato»), mai impersonale burocratico; (4) dati sempre con fonte e data, nostre letture dichiarate (R/L); (5) niente tono pubblicitario né aggettivi vuoti («iconico», «straordinario»); (6) ogni sezione si apre con la sua conclusione, poi la spiega. Esempio scelto: «Per capire che cosa offre un oggetto Danese a chi lo sceglie abbiamo usato il quadrato dei valori del semiologo Jean-Marie Floch (1990). L'idea di partenza è che un prodotto non valga solo per ciò che fa…»
+
 - Linee guida in testa a `style.css`: fondo bianco, nero pieno, grigio #464646 per il secondario, Archivo 400/700, filetti 1px, raggio 0, nessuna ombra, contenitore all'80%, menu e categorie in minuscolo, azioni scritte come parole («vedi tutte», «chiudi»), non bottoni colorati.
 - Sezioni numerate `01 02 03` come in mercato/prezzi; `R` = dato rilevato da una fonte con link, `L` = nostra lettura. Ogni pagina dice la data della rilevazione.
 - «Una cosa senza fonte non esiste»: ogni numero ha la sua fonte; se manca, si scrive che manca (mai inventare o stimare).
