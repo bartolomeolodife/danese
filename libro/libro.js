@@ -316,6 +316,8 @@
       if (L > NL) return D.retro || cfg.name;
       var lp = L >= 1 ? 2 * L : null, rp = L <= NP / 2 ? 2 * L + 1 : null;
       if (lp > cfg.last) lp = null; if (rp > cfg.last) rp = null;
+      // numeri come sono stampati: i file 001 e 002 sono prima e seconda di copertina, il file 003 è la pagina 1
+      var off = cfg.off || 0; if (lp) lp -= off; if (rp) rp -= off; if (lp < 1) lp = null; if (rp < 1) rp = null;
       if (lp && rp) return D.pn + ' ' + lp + '–' + rp;
       if (lp || rp) return D.p1 + ' ' + (lp || rp);
       return cfg.name;
@@ -327,10 +329,10 @@
     layout();
   }
 
-  /* 191 pagine: la 1 è la copertina, dentro le pagine 2–191 + una bianca (pages = 190, pagine 3–192 sui fogli interni). Carta patinata lucida 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm */
-  var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 196, last: 197, w: 1.5, h: 1.5,
+  /* file 001 = prima di copertina, 002 = seconda (bianca), 003–206 = le 204 pagine interne (pagine 1–204 stampate, off = 2); terza bianca e quarta = retro.jpg. Carta 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm. Si rifà tutto con strumenti/libro/aggiorna_libro.py */
+  var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 204, last: 206, off: 2, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-11a', cover: 'hd/001.jpg?v=2026-12-11a', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-11a' });
+    ver: '2026-12-13a', cover: 'hd/001.jpg?v=2026-12-13a', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-13a' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
