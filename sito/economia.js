@@ -4,12 +4,12 @@ P.sec('analisi/economia',{label:'Economia Danese',
  mount(el,sub){Promise.all([P.get('prezzi.json'),P.get('mercato.json'),P.get('sito/world.json'),P.get('sito/iso.json'),P.get('sito/swot.json')]).then(([PZ,M,W,ISO,SW])=>{
   const PR=PZ.prodotti.filter(p=>p.prezzo>0).map(p=>Object.assign({},P.BY[p.famiglia]||{},{n:p.famiglia,v:p.voti,prezzo:p.prezzo,cat:p.categoria,z:P.zona(p.x,p.y)})),pr=PR.map(p=>p.prezzo);
   const D=M.dealers,paesi=new Set(D.map(d=>d.paese));
-  el.innerHTML=`<div class="wrap">${P.hd('2.4 · Analisi','Economia Danese','Quanto costano gli oggetti e dove si vendono. Danese non pubblica un bilancio proprio: è una divisione di Artemide.')}
+  el.innerHTML=`<div class="wrap">${P.hd(P.kick('analisi/economia'),'Economia Danese','Quanto costano gli oggetti e dove si vendono. Danese non pubblica un bilancio proprio: è una divisione di Artemide.')}
    <div class="mk"><article><p class="big">${PR.length}<span class="s">/${P.D.length}</span></p>famiglie con un prezzo rilevato</article><article><p class="big">${P.eur(P.med(pr))}</p>prezzo d’ingresso mediano</article><article><p class="big">${pr.filter(x=>x<=100).length}</p>famiglie a 100 € o meno</article><article><p class="big">${D.length}</p>punti vendita in ${paesi.size} paesi</article></div>
    <h2 style="margin:26px 0 2px;font-size:20px">Le ruote dei prezzi</h2><p class="s" style="margin:0 0 12px">Come nel libro: una ruota per categoria, una per area di valore. Toccane una.</p><div class="sp"></div>
    <div class="rest"><h2 style="margin:34px 0 2px;font-size:20px">Dove si vende</h2><p class="s" style="margin:0 0 12px">In nero i paesi con un rivenditore Danese. Trascina per girare il mondo, tocca un paese.</p><div class="globe"><canvas aria-label="mappamondo della rete di vendita"></canvas><button class="chip gback" type="button">← tutto il mondo</button><div class="tot"><b>${D.length}</b>punti in ${paesi.size} paesi</div><div class="gp" aria-live="polite"></div><p class="hint">trascina · tocca un paese nero</p></div>
    <p class="s" style="margin-top:6px"><span class="rl">R</span>rete dichiarata su danesemilano.com/contacts, letta il 28/11/2026 · prezzi: negozio ufficiale e rivenditori, IVA inclusa, 26–30/11/2026</p></div>
-</div>${P.next('analisi/vision','Vision e mission')}`;
+</div>${P.nx('analisi/economia')}`;
   // ruote
   const all=()=>P.ring('tutto il catalogo','#1b1b1b',PR,{bold:1});
   const RINGS={'ruota-categoria':()=>[all(),...P.CATORD.map(c=>P.ring(c,P.catCol(c),PR.filter(p=>p.cat===c)))],'ruota-valore':()=>[all(),...P.ZONE.map(z=>P.ring(z[0],P.ZCOL[z[0]],PR.filter(p=>p.z===z[0]),{sub:P.QSUB[z[0]]||''}))]};

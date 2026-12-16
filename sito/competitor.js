@@ -28,6 +28,11 @@ P.LOGOU={'sito/loghi/alessi.svg':'alessi','sito/loghi/seletti.svg':'seletti','si
 P.logo=(id,name)=>{const L=P.LOGO[id];if(!L)return `<span class="wm">${P.esc(name)}</span>`;const im=(u,c)=>`<img class="${c}" src="${u}" alt="${c==='lg1'?P.esc(name):''}" style="--k:${P.LOGOK[P.LOGOU[u]]||1.8}">`;return Array.isArray(L)?`<span class="lgs">${L.map(u=>im(u,'lgi')).join('')}</span>`:im(L,'lg1')};
 // anteprima grande di un prodotto (al posto del riquadro che segue il mouse)
 P.pvHTML=(i,brand)=>{const v=String(i.v||i.voti).split('').map(Number),im=P.pic(i);return `<div class="pvp">${im?`<img src="${P.esc(im)}" alt="" referrerpolicy="no-referrer">`:''}</div><p class="s" style="margin:10px 0 0">${P.esc(brand||'')}</p><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),i.cd||((i.g&&i.g.categoria)||[]).join(', ')].filter(Boolean).join(' · '))}${i.prezzo?' · '+P.eur(i.prezzo):''}</p><div class="vb">${P.VAL.map(([k,n,c],j)=>`<span style="color:${c};font-weight:700">${n}</span><i><s style="width:${v[j]/3*100}%;background:${c}"></s></i><b>${v[j]}</b>`).join('')}</div>`};
+// valori del brand dal libro (pp. 144–172; 16/12, Ale: anche nel sito)
+P.VALBRAND={alessi:['Acciaio','Tavola','Fabbrica','Autori','Icona','Poesia','Responsabilità'],seletti:['Ironia','Pop','Quotidiano','Ibrido','Arte','Provocazione','Accessibilità'],
+ fornasetti:['Regolazione','Variazione','Immaginazione','Surreale','Bianco e nero','Porcellana','Artigianato','Archivio'],qeeboo:['Plastica','Personaggio','Pop','Ironia','Racconto','Accessibilità','Meraviglia','Riciclabilità'],
+ dhs:['Editore','Scandinavia','Semplicità','Funzione','Prodotto','Scoperta','Accessibilità','Durata'],artek:['Betulla','Arte e tecnica','Modernismo','Umanità','Semplicità','Componibilità','Durata','Cultura'],
+ vitra:['Autori','Originali','Classici','Architettura','Museo','Ufficio','Durata'],ird:['Radicale','Icona','Colore','Ironia','Decoro','Sperimentazione','Pop']};
 P.sec('analisi/competitor',{label:'Competitor',
  crumbs:sub=>{const out=[];if(sub[0])out.push([(P.BRAND&&P.BRAND[sub[0]])||sub[0],'analisi/competitor/'+sub[0]]);if(sub[1])out.push([P.CL[sub[1]]||sub[1],`analisi/competitor/${sub[0]}/${sub[1]}`]);if(sub[2])out.push(['confronta','']);return out},
  mount(el,sub){P.comp().then(C=>{this.C=C;P.BRAND=Object.fromEntries(C.ALL.map(a=>[a.id,a.name]));this.el=el;this.mode=null;this.update(sub);P.setCrumbs()})},
@@ -38,7 +43,7 @@ P.sec('analisi/competitor',{label:'Competitor',
   const was=this.sp.cur===sub[0];this.sp.open(sub[0]);if(was)this.inner()},
  inner(){const v=this.sub[1];if(v==='mappa'||v==='ruota')this.big(v);else this.scheda()},
  space(el){const{CO}=this.C;
-  el.innerHTML=`<div class="wrap">${P.hd('2.6 · Analisi','I competitor','Otto marchi votati con lo stesso metodo di Danese. Tocca un marchio per entrare.')}<div class="sp brands"></div></div>${P.next('analisi/mercato','Mercato')}`;
+  el.innerHTML=`<div class="wrap">${P.hd(P.kick('analisi/competitor'),'I concorrenti','Otto marchi votati con lo stesso metodo di Danese. Tocca un marchio per entrare.')}<div class="sp brands"></div></div>${P.nx('analisi/competitor')}`;
   const items=CO.map(a=>({key:a.id,title:a.name,sub:`${a.items.length} famiglie`,extra:`<p class="why">${P.esc(a.why)}</p>`,a}));
   this.sp=P.space(el.querySelector('.sp'),items,{cols:innerWidth<900?2:4,
    face:(it,f)=>{f.classList.add('logo');f.innerHTML=P.logo(it.a.id,it.a.name)},
@@ -48,7 +53,7 @@ P.sec('analisi/competitor',{label:'Competitor',
  rings(a){const{dan}=this.C,dr=c=>dan.items.filter(i=>i.cd===c&&i.prezzo>0).map(i=>i.prezzo).sort((x,y)=>x-y);
   return [P.ring('tutto '+a.name,a.col,a.items,{bold:1,ref:dan.items.map(i=>i.prezzo).filter(p=>p>0).sort((x,y)=>x-y)}),...P.CATORD.map(c=>P.ring(c,P.catCol(c),a.items.filter(i=>i.cd===c),{ref:dr(c)}))]},
  scheda(){const a=this.a,{dan}=this.C,A=this.st(a),Dn=this.st(dan),fb=this.fb;
-  fb.innerHTML=`<div class="sch"><aside class="schl"><p class="sd">${P.esc(a.desc)}</p><p class="sw"><span class="hl2">Perché lo confrontiamo:</span> ${P.esc(a.why)}.</p>
+  fb.innerHTML=`<div class="sch"><aside class="schl"><p class="sd">${P.esc(a.desc)}</p><p class="sw"><span class="hl2">Perché lo confrontiamo:</span> ${P.esc(a.why)}.</p>${P.VALBRAND[a.id]?`<p class="svb"><span class="hl2">Valori del brand:</span> ${P.VALBRAND[a.id].map(P.esc).join(', ')}.</p>`:''}
     <dl class="sn"><div><dt>caselle occupate su 49</dt><dd>${A.c}<span>Danese ${Dn.c}</span></dd></div><div><dt>prezzo d’ingresso mediano</dt><dd>${P.eur(A.med)}<span>Danese ${P.eur(Dn.med)}</span></dd></div><div><dt>baricentro: + verso utopica, − verso pratica</dt><dd>${P.f1(A.cen[1])}<span>Danese ${P.f1(Dn.cen[1])}</span></dd></div></dl>
     <p class="s"><span class="rl">R</span>prezzi: ${P.esc(a.fonte)}, letti il 30/11/2026 · <span class="rl">L</span>voti nostri${['alessi','fornasetti','artek','vitra'].includes(a.id)?', in prima versione':''}</p></aside>
    <a class="ctile" href="#/analisi/competitor/${a.id}/mappa"><h3>La mappa dei valori <span>apri ↗</span></h3><div class="tv tvd"></div><p class="s">${A.n} famiglie · colori per categoria</p></a>
@@ -85,7 +90,7 @@ P.sec('analisi/competitor',{label:'Competitor',
  confronta(el,from,kind){const{ALL}=this.C,st=P.S('cmp',{on:null,from:null,cats:new Set(P.CATORD),view:'pallini'});
   if(st.from!==from||!st.on){st.on=new Set(['danese',from]);st.from=from}
   const isMap=kind==='mappa';
-  el.innerHTML=`<div class="wrap cfr${isMap?'':' cfrw'}"><div class="cxl"><p class="kick">2.6 · Competitor</p><h1 class="cxt">${isMap?'Confronta le mappe':'Confronta i prezzi'}</h1>
+  el.innerHTML=`<div class="wrap cfr${isMap?'':' cfrw'}"><div class="cxl"><p class="kick">${P.kick('analisi/competitor')}</p><h1 class="cxt">${isMap?'Confronta le mappe':'Confronta i prezzi'}</h1>
     <p class="cxh">marchi <a href="#" id="ba">tutti</a> <a href="#" id="bn">solo Danese</a></p><div class="lgrid" id="cb">${ALL.map(a=>`<button type="button" class="lbt" data-b="${a.id}" title="${P.esc(a.name)}" style="--bc:${a.col}">${P.logo(a.id,a.name)}<span class="nb" data-nb="${a.id}"></span></button>`).join('')}</div>
     <p class="cxh">categorie <a href="#" id="ca">tutte</a></p><div class="chips" id="cc">${P.CATORD.map(c=>`<button class="chip" type="button" data-c="${P.esc(c)}"><i style="background:${P.catCol(c)}"></i>${P.esc(c)}</button>`).join('')}</div>
     ${isMap?`<p class="cxh">vista</p><div class="chips" id="cv">${['pallini','macchie','baricentri'].map(v=>`<button class="chip" type="button" data-v="${v}">${v}</button>`).join('')}</div>`:''}

@@ -389,3 +389,5 @@ html.st-g .cpair:not(.one) figure{max-width:calc(100vh - 210px);justify-self:cen
 @media(max-width:860px){html.st-g .scr>.pin>.cpair{grid-column:1;grid-row:1;padding:76px 16px 8px;gap:10px}
  html.st-g .cpair figcaption{font-size:11px;margin-bottom:4px}html.st-g .cpair figcaption b{font-size:11px}
  html.st-g .cpair.one figure{max-width:min(100%,27vh)}html.st-g .cpair:not(.one) figure{max-width:none}}
+html.st-g .scr>.pin>.vis{grid-column:1;grid-row:1;padding:96px 48px 40px;height:100%;box-sizing:border-box;position:relative}
+@media(max-width:860px){html.st-g .scr>.pin>.vis{grid-column:1;grid-row:1;padding:76px 16px 8px}}
