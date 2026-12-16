@@ -189,8 +189,12 @@ P.sec('ricerca/tipologiche',{label:'Tipologiche',
    face:(it,f)=>{f.innerHTML=`<span class="dgn"><i>${it.key}</i>${P.esc(P.TCAT[+it.key-1])}</span><span class="dgc">${it.sub}</span>`},
    full:(it,b)=>P.tavola(it.t,T,b),
    go:k=>P.go('ricerca/tipologiche/'+k)});
-  if(innerWidth<760)el.querySelector('.stage').style.setProperty('--sc',2);
-  tsp.querySelector('.sgt')?.remove();this.onR=()=>{};
+  tsp.querySelector('.sgt')?.remove();
+  // 16/12 sera (Ale): quadrati abbastanza piccoli da vedersi tutti senza scorrere (8 in fila o 4×2, il più grande che entra)
+  const stg=tsp.querySelector('.stage'),fitT=()=>{if(tsp.classList.contains('focus'))return;stg.style.width='';const W=tsp.clientWidth,H=innerHeight-(stg.getBoundingClientRect().top)-12;let best=[4,W/4];
+   for(const c of innerWidth<760?[2]:[8,4]){const sz=Math.min(W/c,H/Math.ceil(8/c));if(sz>best[1]||c===8&&sz>=150&&best[0]!==8){best=[c,sz]}}
+   const [c,sz]=innerWidth<760?[2,W/2]:best;stg.style.setProperty('--sc',c);stg.style.width=Math.floor(sz*c)+'px'};
+  requestAnimationFrame(fitT);this.onR=fitT;addEventListener('resize',fitT);
   this.update(sub)})},
  update(sub){if(!this.sp)return;if(sub[0])this.sp.open(sub[0]);else this.sp.close()},
  unmount(){removeEventListener('resize',this.onR)}});

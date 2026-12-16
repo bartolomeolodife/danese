@@ -577,3 +577,16 @@ html.st-g .tavsp.tnames .fl:hover .face{background:#000;color:#fff}
 .tnames .dgc{font:500 11px/1 var(--sans);opacity:.6}
 .icq{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:860px){.man1{grid-template-columns:1fr}.oner{column-count:1}.cn2{grid-template-columns:1fr}.cn2 article+article{border-left:0;border-top:1px solid #000;padding-left:0}.icq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* manifesto evidenziato */
+.oner mark{background:#000;color:#fff;padding:0 .15em}
+.oner u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.mleg{display:flex;flex-direction:column;gap:8px;font:400 12px/1.5 var(--sans);margin-top:18px}
+.mleg mark{background:#000;color:#fff;padding:0 .3em}.mleg u{text-decoration-thickness:2px;text-underline-offset:3px}
+/* icone in griglia con la foto */
+.icq .dgi img{position:absolute;left:15%;right:15%;top:23%;width:70%;height:54%;object-fit:contain;filter:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.icq .dgi:hover{background:#fff;color:#000}.icq .dgi:hover img{transform:scale(1.06);filter:none}
+.icq .dgi .dgn,.icq .dgi .dgc{position:relative;z-index:1}
+/* tipologiche: griglia che entra nella pagina */
+html.st-g .tavsp.tnames .stage{border-left:1px solid #000}
+html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
+.tnames .dgn{font-size:clamp(14px,1.35vw,24px)}

@@ -74,7 +74,7 @@ P.sec('ricerca/designer',{label:'Designer',
 // icone (16/12 sera, Barto): sezione a sé dopo i designer, spazio bianco e oggetti scontornati
 P.sec('ricerca/icone',{label:'Icone',
  mount(el){el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/icone'),'Icone','Le icone di Danese hanno tutte più di cinquant’anni: cinque oggetti disegnati da Bruno Munari ed Enzo Mari fra il 1957 e il 1967, ancora in catalogo ed entrati nelle collezioni di musei come il MoMA di New York.')}
-   <div class="dgr icq">${P.ICONE.map(([n,a,t],k)=>`<button type="button" class="dgi" data-k="${k}"><span class="dgn">${P.esc(n)}</span><span class="dgc">${a} · ${t}</span></button>`).join('')}</div></div>${P.nx('ricerca/icone')}`;
+   <div class="dgr icq">${P.ICONE.map(([n,a,t],k)=>`<button type="button" class="dgi" data-k="${k}"><span class="dgn">${P.esc(n)}</span><img src="mappe/img/${P.IX[n]}" alt=""><span class="dgc">${a} · ${t}</span></button>`).join('')}</div></div>${P.nx('ricerca/icone')}`;
   el.querySelector('.icq').onclick=e=>{const b=e.target.closest('.dgi');if(b)P.iconPanel(+b.dataset.k)}},
  unmount(){P.closePanel()}});
 
@@ -118,7 +118,11 @@ P.manif=(hl)=>`<blockquote class="vman"><p class="s">Manifesto attuale · danese
 // 16/12 sera (Ale): il punto di partenza è il manifesto attuale (testo del libro, p. 66), tutto in una schermata
 P.sec('ricerca/partenza',{label:'Il punto di partenza',
  mount(el){const t=P.MANIFESTO.replace('Danese Milano nel corso dei decenni','\n\nDanese Milano nel corso dei decenni').replace('Nel 2017 e 2018','\n\nNel 2017 e 2018').split('\n\n');
-  el.innerHTML=`<section class="onep man1"><div class="onel"><p class="kick">${P.kick('ricerca/partenza')}</p><h1>Manifesto<br>attuale</h1><p class="s">Il testo con cui Danese si presenta oggi sul suo sito, danesemilano.com.</p></div><div class="oner"><p>«${t.map(P.esc).join('</p><p>')}»</p></div></section>${P.nx('ricerca/partenza')}`}});
+  // evidenziazioni (16/12 sera, Ale): in nero i punti che non funzionano (ripresi in «Cosa non funziona», p. 86 del libro), sottolineate le parti importanti (nostra lettura)
+  const BAD=['Sin dalla sua fondazione negli anni Cinquanta','è un’azienda','dà valore allo spazio','L’eredità dei fondatori'];
+  const GOOD=['importanza che l’azienda assegna alla scelta degli autori','archetipi per la casa e per l’ufficio','un racconto di cultura materiale, di funzioni suggerite, di pedagogie discrete e di pratica bellezza','asciugato il catalogo generale','dalla piccola serie alla dimensione industriale'];
+  const hl=x=>{x=P.esc(x);BAD.forEach(b=>x=x.replace(b,`<mark>${b}</mark>`));GOOD.forEach(g=>x=x.replace(g,`<u>${g}</u>`));return x};
+  el.innerHTML=`<section class="onep man1"><div class="onel"><p class="kick">${P.kick('ricerca/partenza')}</p><h1>Manifesto<br>attuale</h1><p class="s">Il testo con cui Danese si presenta oggi sul suo sito, danesemilano.com.</p><p class="mleg"><span><mark>in nero</mark> i punti che non funzionano, che analizziamo in «Cosa non funziona»</span><span><u>sottolineate</u> le parti importanti</span></p></div><div class="oner"><p>«${t.map(hl).join('</p><p>')}»</p></div></section>${P.nx('ricerca/partenza')}`}});
 
 // ---------- 1.8 cosa non funziona ----------
 // 16/12 sera (Ale): pagina divisa in due, manifesto | tavole tipologiche, testi del libro (p. 86)
