@@ -18,7 +18,7 @@ P.intro=()=>{if(document.documentElement.classList.contains('st-g'))return P.int
  })};
 
 // ---------- copertina alla maniera di Gufram (prova ?stile=g, 8/12): oggetti sospesi, «percorso / pagine» ----------
-P.PAGTXT={'ricerca/danese':'Chi è Danese: un editore di oggetti, dal 1957.','ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/icone':'Cinque oggetti di Munari e Mari con più di cinquant’anni.','ricerca/designer':'Nove designer e le cinque icone del catalogo.','ricerca/identita':'Valori, marchio, caratteri, colori, cataloghi, mostre, sito e social.','ricerca/partenza':'Il manifesto e la domanda da cui siamo partiti.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','ricerca/cosa':'Perché manifesto e tavole non bastano.','ricerca/metodo':'Il quadrato dei valori, da Greimas a Semprini.','analisi':'Tutte le analisi in una pagina.','conclusioni/constatazioni':'Che cosa ci dicono le mappe: sei constatazioni.','conclusioni/vision':'Il manifesto di oggi e la nostra proposta.','fase2/scenari':'Otto scenari che stanno cambiando come viviamo.','fase2/trend':'Quattro trend per i prossimi anni.','fase2/strategie':'Per ogni categoria, dove riposizionarla e perché.'};
+P.PAGTXT={'ricerca/danese':'Chi è Danese: un editore di oggetti, dal 1957.','ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/icone':'Cinque oggetti di Munari e Mari con più di cinquant’anni.','ricerca/designer':'Nove autori che hanno disegnato per Danese.','ricerca/identita':'Valori, marchio, caratteri, colori, cataloghi, mostre, sito e social.','ricerca/partenza':'Il manifesto e la domanda da cui siamo partiti.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','ricerca/cosa':'Perché manifesto e tavole non bastano.','ricerca/metodo':'Il quadrato dei valori, da Greimas a Semprini.','analisi':'Tutte le analisi in una pagina.','conclusioni/constatazioni':'Che cosa ci dicono le mappe: sei constatazioni.','conclusioni/vision':'Il manifesto di oggi e la nostra proposta.','fase2/scenari':'Otto scenari che stanno cambiando come viviamo.','fase2/trend':'Quattro trend per i prossimi anni.','fase2/strategie':'Per ogni categoria, dove riposizionarla e perché.'};
 P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$('.ptitle');if(pt)pt.textContent='analisi danese 2026';
  // 8/12 sera (Ale): gli oggetti sono sparsi nello spazio; col cursore li spingi e li butti dove vuoi, come mischiare un mazzo di carte;
  // se non tocchi niente per qualche secondo tornano al loro posto sulla mappa dei valori, uno dopo l'altro. Spazio in 3D: il mouse gira la vista, la rotella avanza.
@@ -142,17 +142,17 @@ P.sec('ricerca/storia',{label:'Storia',
 P.SEC['ricerca/storia'].mountG=function(el,S,yr){
  const tx=(k,yrs,t,who,sum,full,caps)=>`<article class="sgt-t" id="sg-${k}" data-k="${k}"><p class="sy">${yrs}</p><h3>${t}</h3><p class="ss">${sum}</p>${full?`<button type="button" class="sl" data-k="${k}">approfondisci <b>↗</b></button>`:''}</article>`;
  const cut=t=>{t=t||'';const m=t.slice(0,300).lastIndexOf('. ');return m>120?t.slice(0,m+1):t};
- let h=tx('intro','1957 — oggi','Storia','','Quasi settant’anni in sette periodi, dagli oggetti alle mostre. Le carte con l’angolo nero si girano.',1);
- h+=(S[0].img||[]).map(f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`).join('');
+ // 16/12 sera (Barto): una riga per periodo; il primo quadrato è sempre il periodo con la data, poi i quadrati che scorrono verso destra
+ const ph=f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`;
+ const row=(k,head,cells)=>`<section class="srow" id="sg-${k}" data-k="${k}">${head}<div class="sstrip">${cells}</div><button type="button" class="snx" aria-label="scorri a destra">→</button></section>`;
+ let h=row('intro',tx('intro','1957 — oggi','Storia','','Quasi settant’anni in sette periodi, dagli oggetti alle mostre. Le carte con l’angolo nero si girano.',1),(S[0].img||[]).map(ph).join(''));
  P.PER.forEach(([a,b,t,who,sum],k)=>{const s=S[k+1]||{img:[]},now=P.D.filter(i=>yr(i)>=+a&&yr(i)<=(b==='oggi'?2026:+b)&&P.IX[i.n]);
-  h+=tx(k,`${a} — ${b==='oggi'?'oggi':b}`,t,who,P.RIASS[k],1);
-  h+=P.CTX.filter(c=>c.k===k).sort((x,y)=>x.y-y.y).map(c=>`<div class="sgc">${P.fcard(c)}</div>`).join('');
-  h+=s.img.map(f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`).join('');
-  if(now.length)h+=`<div class="sgn"><p>ancora in catalogo da questi anni</p><div>${now.slice(0,16).map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div></div>`});
- el.innerHTML=`<div class="tlbar" role="tablist"><button type="button" data-k="intro">inizio</button>${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="sgrid">${h}</div>
+  h+=row(k,tx(k,`${a} — ${b==='oggi'?'oggi':b}`,t,who,P.RIASS[k],1),
+   P.CTX.filter(c=>c.k===k).sort((x,y)=>x.y-y.y).map(c=>`<div class="sgc">${P.fcard(c)}</div>`).join('')+s.img.map(ph).join('')+(now.length?`<div class="sgn"><p>ancora in catalogo da questi anni</p><div>${now.slice(0,16).map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div></div>`:''))});
+ el.innerHTML=`<div class="tlbar" role="tablist"><button type="button" data-k="intro">inizio</button>${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="srows">${h}</div>
   <div class="wrap"><p class="s">Testi e immagini dei periodi: <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/history</a>, letta il 1/12/2026. Tra le foto ci sono carte con l’angolo nero: prodotti Danese accanto a quello che succedeva in Italia e nel mondo; cliccale per girarle.</p></div>${P.nx('ricerca/storia')}
   <div class="gmod" hidden><div class="gmb"><button type="button" class="gx" aria-label="chiudi">×</button><div class="gmc"></div></div></div><div class="glb" hidden role="dialog" aria-label="foto ingrandita"><button type="button" class="gx" aria-label="chiudi">×</button><button type="button" class="gpv2" aria-label="foto prima">←</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="gnx" aria-label="foto dopo">→</button></div>`;
- const g=el.querySelector('.sgrid'),bar=el.querySelector('.tlbar'),mod=el.querySelector('.gmod'),lb=el.querySelector('.glb');
+const g=el.querySelector('.srows'),bar=el.querySelector('.tlbar'),mod=el.querySelector('.gmod'),lb=el.querySelector('.glb');
  P.bind(g,P.BY);
  g.addEventListener('click',e=>{const fc=e.target.closest('.fc');if(fc&&!e.target.closest('a')){const on=fc.classList.toggle('on');fc.setAttribute('aria-pressed',on);return}
   const l=e.target.closest('.sl');if(l){const k=l.dataset.k,s=k==='intro'?S[0]:S[+k+1],p=k==='intro'?null:P.PER[+k];
@@ -168,7 +168,14 @@ P.SEC['ricerca/storia'].mountG=function(el,S,yr){
  this.onKey=e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')showPh(phs[(cur+1)%phs.length]);if(e.key==='ArrowLeft')showPh(phs[(cur-1+phs.length)%phs.length])};addEventListener('keydown',this.onKey);
  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=el.querySelector('#sg-'+b.dataset.k);scrollTo({top:t.getBoundingClientRect().top+scrollY-P.topH()-bar.offsetHeight-8,behavior:P.reduce?'auto':'smooth'})};
  const btns=P.$$('button',bar),io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.dataset.k;btns.forEach(x=>x.classList.toggle('on',x.dataset.k===k))}}),{rootMargin:'-30% 0px -60% 0px'});
- P.$$('.sgt-t',g).forEach(a=>io.observe(a));this.io=io};
+ P.$$('.srow',g).forEach(a=>io.observe(a));this.io=io;
+ // scorrere le righe: freccia, trascinamento col mouse
+ g.addEventListener('click',e=>{const b=e.target.closest('.snx');if(b){const st=b.parentNode.querySelector('.sstrip');st.scrollBy({left:st.clientWidth*.75,behavior:P.reduce?'auto':'smooth'})}},true);
+ P.$$('.sstrip',g).forEach(st=>{let d=null;const upd=()=>st.parentNode.classList.toggle('end',st.scrollLeft+st.clientWidth>=st.scrollWidth-4);upd();st.addEventListener('scroll',upd,{passive:true});
+  st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,l:st.scrollLeft,m:0}});
+  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=1;st.classList.add('drag')}if(d.m)st.scrollLeft=d.l-dx});
+  addEventListener('pointerup',()=>{if(d&&d.m){st.dataset.dr=1;setTimeout(()=>delete st.dataset.dr,0)}d=null;st.classList.remove('drag')});
+  st.addEventListener('click',e=>{if(st.dataset.dr){e.stopPropagation();e.preventDefault()}},true)})};
 
 // ---------- tipologiche: le 8 tavole di Barto nello spazio ----------
 P.TCAT=['Ingresso e spazi comuni','Accessori per la tavola','Accessori vari','Scrivania e oggetti personali','Sedute e tavoli','Librerie e carrelli','Lampade','Edizioni d’arte'];

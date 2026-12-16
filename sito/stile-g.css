@@ -460,3 +460,46 @@ html.st-g .scr>.pin>.vis{grid-column:1;grid-row:1;padding:96px 48px 40px;height:
  .dgr{grid-template-columns:repeat(2,minmax(0,1fr))}.icg{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tgr{--c:2!important}
  .dsd,.icd,.idd{grid-template-columns:1fr}.dsd .dsp img{max-width:220px}.dsg{grid-template-columns:repeat(3,minmax(0,1fr))}.dpb{padding:46px 16px 20px}.icb{min-height:0}.icb img{max-height:40vh}}
 .dge{border-right:1px solid #000;border-bottom:1px solid #000}@media(max-width:1100px){.dge{display:none}}
+/* storia a righe (16/12 sera, Barto): periodo a sinistra, quadrati che scorrono a destra */
+.srows{--sq:clamp(210px,20.5vw,300px);border-top:1px solid #000}
+.srow{display:flex;border-bottom:1px solid #000;position:relative;scroll-margin-top:140px}
+.srow>.sgt-t{flex:0 0 var(--sq);height:var(--sq);aspect-ratio:auto!important;border-right:1px solid #000;box-sizing:border-box;padding:18px;background:#fff;color:#000;z-index:2}
+.srow:nth-child(even)>.sgt-t{background:#000;color:#fff}
+.srow>.sgt-t .sy{font-size:clamp(26px,2.4vw,40px)}
+.srow>.sgt-t .ss{font:400 14px/20px var(--sans);margin:0}
+.srow>.sgt-t .sl{margin-top:auto}
+.sstrip{display:flex;flex:1;min-width:0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+.sstrip::-webkit-scrollbar{display:none}
+.sstrip.drag{cursor:grabbing;scroll-snap-type:none}.sstrip.drag *{pointer-events:none}
+.sstrip>*{flex:0 0 var(--sq);height:var(--sq);border-right:1px solid #000;scroll-snap-align:start;margin:0;box-sizing:border-box;overflow:hidden;position:relative;aspect-ratio:auto!important}
+.sstrip .sgc .fc{width:100%;height:100%}
+.sstrip .sgc .fc .bk{font-size:12px;line-height:16px}
+.snx{position:absolute;right:0;top:0;bottom:0;width:46px;border:0;border-left:1px solid #000;background:#fff;font-size:22px;cursor:pointer;z-index:3}
+.snx:hover{background:#000;color:#fff}.srow.end .snx{display:none}
+@media(max-width:860px){.srows{--sq:62vw}.srow>.sgt-t{flex-basis:62vw}.snx{width:36px}}
+html.st-g .next a{position:relative;overflow:hidden}
+html.st-g .next a::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--pull,0)*100%);background:#fff;transition:width .15s}
+/* designer: solo il nome (16/12 sera, Barto) */
+.dgi{justify-content:space-between;padding:18px;transition:background .25s,color .25s}
+.dgi .dgn{font:700 clamp(20px,2.1vw,32px)/1.05 var(--sans);letter-spacing:-.02em;text-transform:uppercase;color:inherit}
+.dgi .dgc{position:static;color:inherit;opacity:.6}
+.dgi:hover{background:#000;color:#fff}
+.dsi.on{background:#000;color:#fff}.dsi.on i{color:#bbb}
+.dsx{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;padding:22px 60px 22px 22px;border-right:1px solid #000;border-bottom:1px solid #000;background:#f4f4f4;position:relative}
+.dsx figure{margin:0;background:#fff;display:flex;align-items:center;justify-content:center;aspect-ratio:1}.dsx figure img{max-width:88%;max-height:88%;object-fit:contain}
+.dsx h3{font:700 22px/1.1 var(--sans);text-transform:uppercase;margin:0 0 6px}.dsx p{font:400 15px/23px var(--sans);max-width:62ch}
+.dsx-x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;border-left:1px solid #000;border-bottom:1px solid #000;background:#fff;font-size:20px;cursor:pointer}
+.icpage .icg{padding:9vh 2vw 8vh}
+/* identità: immagini più grandi (Barto) */
+.dpan.idp .dpb{max-width:1440px}
+.idd{grid-template-columns:1fr;gap:26px}
+.idt{max-width:78ch}
+.idv{width:100%}
+.idv .vi img{max-height:78vh;cursor:zoom-in}
+.idv .vg{gap:22px}.idv .vg .vi img{max-height:62vh;width:100%;object-fit:contain}
+.idv .vg.cats{--c:4!important}.idv .vg.cats .vi img{max-height:52vh}
+.idv .vval{width:min(100%,72vh);margin:0 auto}
+.idv .vcol i{aspect-ratio:2}
+.zim{position:fixed;inset:0;z-index:160;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3vh 3vw;cursor:zoom-out}
+.zim img{max-width:100%;max-height:86vh;object-fit:contain}.zim p{font:400 13px/18px var(--sans);max-width:80ch;text-align:center;margin:12px 0 0}
+@media(max-width:860px){.dsx{grid-template-columns:1fr;padding:16px 16px 16px}.idv .vg{--c:1!important}.idv .vg.cats{--c:2!important}}

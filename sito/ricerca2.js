@@ -47,23 +47,35 @@ P.DES=[['Enzo Mari','des_mari','Enzo Mari è un maestro del design italiano. Nov
  ['Mimmo Paladino','des_paladino','Mimmo Paladino è un artista italiano. Nato nel 1948 a Paduli, dove tuttora vive e lavora, è uno dei rappresentanti più noti della Transavanguardia. Le sue opere si rifanno a una vasta gamma di fonti archeologiche, mitologiche e stilistiche. Tratto caratteristico del suo lavoro è il passaggio dall’immagine al segno codificandone un alfabeto nuovo e diverso. Dall’incontro con Danese Milano nasce un percorso creativo che lo vede esprimersi col linguaggio della luce e aggiungere nuove dimensioni alla propria creatività artistica.'],
  ['Paolo Rizzatto','des_rizzatto','Paolo Rizzatto è un architetto e designer italiano. Nato nel 1941 a Milano, nel suo studio milanese lavora nel campo dell’architettura, degli interni, del design e dell’illuminazione. L’esperienza sul campo è la base del suo lavoro dove coniuga componenti storiche, tipologiche, funzionali, formali ed economiche. Ha al suo attivo anche una costante attività di docente presso Università in Italia e all’estero. La collaborazione con Danese Milano nasce dallo scopo comune di cercare nuovi concept di sviluppo studiando sempre combinazioni vincenti per la creazione di prodotti di design unici e versatili.'],
  ['Herzog & de Meuron','des_herzog','Fondata a Basilea nel 1978, Herzog & de Meuron è una partnership guidata da Jacques Herzog e Pierre de Meuron insieme a Christine Binswanger, Ascan Mergenthaler, Stefan Marbach, Esther Zumsteg e Jason Frantzen. Un team internazionale di quasi 500 collaboratori lavora su progetti in tutta Europa, nelle Americhe e in Asia. La sede principale è a Basilea con ulteriori uffici a Londra, New York, Hong Kong, Berlino e Copenhagen. Lo studio ha progettato un’ampia gamma di progetti, dalla piccola scala di una casa privata alla grande scala del design urbano. Tra i premi ricevuti vi sono il Pritzker Architecture Prize nel 2001, la Royal Gold Medal del RIBA e il Praemium Imperiale nel 2007.']];
-P.sec('ricerca/icone',{label:'Le icone',mount(){P.go('ricerca/designer')}});
 P.desPanel=n=>{const d=P.DES.find(x=>x[0]===n),L=P.D.filter(i=>(i.g.designer||[]).includes(n));
- P.panel(`<div class="dsd"><figure class="dsp"><img src="${IL+d[1]}.jpg" alt="${P.esc(n)}"></figure><div class="dsn"><h2>${P.esc(n)}</h2><p class="s">${L.length} prodotti nel catalogo Danese 2026</p></div><p class="dsb">${d[2]}</p></div>
-  <div class="dsg">${L.map(i=>`<button type="button" class="dsi" data-n="${P.esc(i.n)}"><img src="${P.pic(i)}" alt="" loading="lazy"><span>${P.esc(i.n)}<i>${P.esc(P.year(i)||'')}</i></span></button>`).join('')}</div>
-  <p class="s dsf">Biografia: danesemilano.com, pagina del designer. Tocca un prodotto per la sua scheda.</p>`,'des')};
+ const pn=P.panel(`<div class="dsd"><figure class="dsp"><img src="${IL+d[1]}.jpg" alt="${P.esc(n)}"></figure><div class="dsn"><h2>${P.esc(n)}</h2><p class="s">${L.length} prodotti nel catalogo Danese 2026</p></div><p class="dsb">${d[2]}</p></div>
+  <div class="dsg">${L.map((i,k)=>`<button type="button" class="dsi" data-p="${k}"><img src="${P.pic(i)}" alt="" loading="lazy"><span>${P.esc(i.n)}<i>${P.esc(P.year(i)||'')}</i></span></button>`).join('')}</div>
+  <p class="s dsf">Biografia: danesemilano.com, pagina del designer. Tocca un prodotto per vederne foto e descrizione.</p>`,'des');
+ // tendina sotto la riga del prodotto toccato (Barto: non la scheda generale)
+ const g=pn.querySelector('.dsg');let open=-1;
+ g.onclick=e=>{const b=e.target.closest('.dsi');const x=e.target.closest('.dsx-x');if(x||!b){if(x){g.querySelector('.dsx')?.remove();g.querySelectorAll('.dsi.on').forEach(z=>z.classList.remove('on'));open=-1}return}
+  const k=+b.dataset.p;g.querySelector('.dsx')?.remove();g.querySelectorAll('.dsi.on').forEach(z=>z.classList.remove('on'));if(k===open){open=-1;return}open=k;b.classList.add('on');
+  const i=L[k],cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,btns=[...g.querySelectorAll('.dsi')],last=btns[Math.min(btns.length-1,Math.floor(k/cols)*cols+cols-1)];
+  const x2=document.createElement('div');x2.className='dsx';
+  x2.innerHTML=`<figure><img src="${P.IX[i.n]?'mappe/img/'+P.IX[i.n]:P.pic(i)}" alt="${P.esc(i.n)}"></figure><div><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),(i.g.categoria||[]).join(', ')].filter(Boolean).join(' · '))}</p>${i.d?`<p>${P.esc(i.d)}</p>`:i.i?`<p>${P.esc(i.i)}</p>`:''}<p class="s">Descrizione: scheda del prodotto, danesemilano.com.</p></div><button type="button" class="dsx-x" aria-label="chiudi">×</button>`;
+  last.after(x2);if(!P.reduce)x2.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:260});
+  x2.scrollIntoView({block:'nearest',behavior:P.reduce?'auto':'smooth'})}};
 P.iconPanel=k=>{const[n,a,t,f]=P.ICONE[k],i=P.BY[n]||{},des=a.split(',')[0].replace('®','');
  P.panel(`<div class="icd"><figure class="icb"><img src="mappe/img/${P.IX[n]}" alt="${P.esc(n)}"></figure><div class="ict"><p class="s">icona · ${k+1} di ${P.ICONE.length}</p><h2>${P.esc(n)}</h2><p class="ica">${a}</p><p class="ty">${t}</p>${i.d?`<p class="dsb">${P.esc(i.d)}</p>`:''}
   <figure class="icf"><img src="${IL+f}.jpg" alt=""></figure>
-  <p class="ibt"><button type="button" class="chip" data-n="${P.esc(n)}">apri la scheda del prodotto</button>${P.DES.find(d=>d[0]===des)?`<button type="button" class="chip" data-des="${P.esc(des)}">chi è ${P.esc(des)}</button>`:''}</p>
-  <p class="s">Descrizione: scheda del prodotto, danesemilano.com.</p></div></div>`,'ico').querySelector('.ibt').addEventListener('click',e=>{const b=e.target.closest('[data-des]');if(b)P.desPanel(b.dataset.des)})};
-P.sec('ricerca/designer',{label:'Designer e icone',
+  ${P.DES.find(d=>d[0]===des)?`<p class="ibt"><button type="button" class="chip" data-des="${P.esc(des)}">chi è ${P.esc(des)}</button></p>`:''}
+  <p class="s">Descrizione: scheda del prodotto, danesemilano.com.</p></div></div>`,'ico').addEventListener('click',e=>{const b=e.target.closest('[data-des]');if(b)P.desPanel(b.dataset.des)})};
+// designer (16/12 sera, Barto): nel quadrato solo il nome, grande e pulito
+P.sec('ricerca/designer',{label:'Designer',
  mount(el){const of=n=>P.D.filter(i=>(i.g.designer||[]).includes(n));
-  el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/designer'),'Designer e icone','Prima chi disegna gli oggetti Danese, poi le cinque icone del catalogo. Tocca un designer o un oggetto per vedere tutto.')}
-   <h2 class="dh">Designer</h2><div class="dgr">${P.DES.map(([n,f])=>`<button type="button" class="dgi" data-d="${P.esc(n)}"><span class="dgn">${P.esc(n).replace(' ','<br>')}</span><img src="${IL+f}.jpg" alt="" loading="lazy"><span class="dgc">${of(n).length} prodotti</span></button>`).join('')}${'<span class="dge"></span>'.repeat((5-P.DES.length%5)%5)}</div>
-   <h2 class="dh">Le icone</h2><p class="dl">Le icone di Danese hanno tutte più di cinquant’anni: cinque oggetti disegnati da Bruno Munari ed Enzo Mari fra il 1957 e il 1967, ancora in catalogo ed entrati nelle collezioni di musei come il MoMA di New York.</p>
-   <div class="icg">${P.ICONE.map(([n,a],k)=>`<button type="button" class="ici" data-k="${k}"><img src="mappe/img/${P.IX[n]}" alt="${P.esc(n)}"><span><b>${P.esc(n)}</b>${a}</span></button>`).join('')}</div></div>${P.nx('ricerca/designer')}`;
-  el.querySelector('.dgr').onclick=e=>{const b=e.target.closest('.dgi');if(b)P.desPanel(b.dataset.d)};
+  el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/designer'),'Designer','Nove autori che hanno disegnato per Danese, da Munari e Mari a oggi. Tocca un nome per la biografia e i prodotti.')}
+   <div class="dgr">${P.DES.map(([n])=>`<button type="button" class="dgi" data-d="${P.esc(n)}"><span class="dgn">${P.esc(n)}</span><span class="dgc">${of(n).length} prodotti</span></button>`).join('')}${'<span class="dge"></span>'.repeat((5-P.DES.length%5)%5)}</div></div>${P.nx('ricerca/designer')}`;
+  el.querySelector('.dgr').onclick=e=>{const b=e.target.closest('.dgi');if(b)P.desPanel(b.dataset.d)}},
+ unmount(){P.closePanel()}});
+// icone (16/12 sera, Barto): sezione a sé dopo i designer, spazio bianco e oggetti scontornati
+P.sec('ricerca/icone',{label:'Icone',
+ mount(el){el.innerHTML=`<div class="wrap dpage icpage">${P.hd(P.kick('ricerca/icone'),'Icone','Le icone di Danese hanno tutte più di cinquant’anni: cinque oggetti disegnati da Bruno Munari ed Enzo Mari fra il 1957 e il 1967, ancora in catalogo ed entrati nelle collezioni di musei come il MoMA di New York.')}
+   <div class="icg">${P.ICONE.map(([n,a],k)=>`<button type="button" class="ici" data-k="${k}"><img src="mappe/img/${P.IX[n]}" alt="${P.esc(n)}"><span><b>${P.esc(n)}</b>${a}</span></button>`).join('')}</div></div>${P.nx('ricerca/icone')}`;
   el.querySelector('.icg').onclick=e=>{const b=e.target.closest('.ici');if(b)P.iconPanel(+b.dataset.k)}},
  unmount(){P.closePanel()}});
 
@@ -93,7 +105,10 @@ P.sec('ricerca/identita',{label:'Identità e comunicazione',
   const PREV={Valori:`<img src="${IL}marchio_grande.jpg" alt="">`,Marchio:`<img src="${IL}marchio_storia.jpg" alt="">`,Tipografia:'<b class="tgaa">Aa</b>',Colori:`<span class="tgc">${COL.slice(1).map(c=>`<i style="background:${c[1]}"></i>`).join('')}</span>`,Packaging:`<img src="${IL}pack_1.jpg" alt="">`,Cataloghi:`<img src="${IL}cat_1.jpg" alt="">`,Mostre:`<img src="${IL}mostre_1.jpg" alt="">`,Sito:`<img src="${IL}sito.jpg" alt="">`,Social:`<img src="${IL}social.jpg" alt="">`,Collaborazioni:`<img src="${IL}collab_1.jpg" alt="">`};
   const T=ST.slice(1).map(([t,p,v])=>({t,p,v,prev:PREV[t]||''}));
   el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/identita'),'Identità e comunicazione','Danese comunica con pochi mezzi e molta coerenza: un marchio nato dal lavoro di un artista, una sola famiglia di caratteri, poche tinte piene. Tocca un elemento per vederlo nel dettaglio.')}${P.tiles(T,5)}<p class="s" style="margin-top:14px">Immagini: archivio e sito di Danese, Danese Catalogue 2026, Danese News, instagram.com/danese.milano. Valori e palette sono una nostra ricostruzione.</p></div>${P.nx('ricerca/identita')}`;
-  P.bindTiles(el,T,(t,k)=>P.panel(`<div class="idd"><div class="idt"><p class="s">identità e comunicazione · ${k+1} di ${T.length}</p><h2>${t.t}</h2>${t.p}</div><div class="idv">${t.v}</div></div>`,'idp'))},
+  P.bindTiles(el,T,(t,k)=>{const pn=P.panel(`<div class="idd"><div class="idt"><p class="s">identità e comunicazione · ${k+1} di ${T.length}</p><h2>${t.t}</h2>${t.p}</div><div class="idv">${t.v}</div></div>`,'idp');
+   // foto grandi: un clic la apre a tutto schermo con la sua didascalia
+   pn.querySelector('.idv').addEventListener('click',e=>{const im=e.target.closest('figure img');if(!im)return;const z=document.createElement('div');z.className='zim';const c=im.closest('figure').querySelector('figcaption');
+    z.innerHTML=`<img src="${im.src}" alt=""><p>${c?c.innerHTML:''}</p>`;z.onclick=()=>z.remove();document.body.append(z)})})},
  unmount(){P.closePanel()}});
 
 // ---------- 1.6 il punto di partenza ----------

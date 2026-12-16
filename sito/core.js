@@ -238,7 +238,7 @@ P.setCrumbs=()=>{const seg=P.parse();if(!seg.length)return;const key2=seg.slice(
  {const pt=P.$('.ptitle');if(pt)pt.textContent=crumbs[crumbs.length-1][0]}
  document.title=crumbs.map(c=>c[0]).reverse().join(' · ')+' — analisi danese 2026'};
 // ordine di lettura e menu (8/12, Ale)
-P.MENU=[['ricerca','Ricerca',[['ricerca/danese','Chi è Danese'],['ricerca/storia','Storia'],['ricerca/designer','Designer e icone'],['ricerca/identita','Identità e comunicazione'],['ricerca/partenza','Il punto di partenza'],['ricerca/tipologiche','Le tavole tipologiche'],['ricerca/cosa','Cosa non funziona'],['ricerca/metodo','Il metodo']]],
+P.MENU=[['ricerca','Ricerca',[['ricerca/danese','Chi è Danese'],['ricerca/storia','Storia'],['ricerca/designer','Designer'],['ricerca/icone','Icone'],['ricerca/identita','Identità e comunicazione'],['ricerca/partenza','Il punto di partenza'],['ricerca/tipologiche','Le tavole tipologiche'],['ricerca/cosa','Cosa non funziona'],['ricerca/metodo','Il metodo']]],
  ['analisi','Analisi',[['analisi/prodotti','Analisi semiotica'],['analisi/economia','Economia Danese'],['analisi/taglio','Il taglio del 2017'],['analisi/mercato','Mercato e SWOT'],['analisi/competitor','Concorrenti']]],
  ['conclusioni','Conclusioni',[['conclusioni/constatazioni','Constatazioni'],['conclusioni/vision','Mission e vision']]],
  ['fase2','Fase 2',[['fase2/scenari','Scenari contemporanei'],['fase2/trend','Trend futuri'],['fase2/strategie','Strategie progettuali']]]];
@@ -261,3 +261,18 @@ document.addEventListener('DOMContentLoaded',()=>{
  // 9/12 (Ale): aprendo o ricaricando il sito si parte sempre dalla copertina; ?diretto tiene la pagina dell’indirizzo (link da condividere)
  if(location.hash&&location.hash!=='#/'&&!new URLSearchParams(location.search).has('diretto'))history.replaceState(null,'',location.pathname+location.search+'#/');
  P.render()});
+
+// 16/12 sera (Barto): arrivati in fondo alla pagina, sulla barra nera «passa a…», se si continua a scorrere si passa alla sezione dopo.
+// La barra si riempie mentre si spinge; serve un gesto deciso, così non si cambia pagina per sbaglio.
+(()=>{let acc=0,t=0,ty=null;const NEED=650;
+ const bar=()=>{const L=P.$$('nav.next a');return L[L.length-1]};
+ const atEnd=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+ const busy=()=>document.querySelector('.dpan,.gintro,.glb:not([hidden]),.gmod:not([hidden])');
+ const show=v=>{const a=bar();if(a)a.style.setProperty('--pull',Math.min(1,v/NEED))};
+ const go=()=>{const a=bar();acc=0;show(0);if(a)location.hash=a.getAttribute('href')};
+ addEventListener('wheel',e=>{if(e.deltaY<=0||busy()||!atEnd()||!bar()){if(acc){acc=0;show(0)}return}
+  acc+=Math.min(e.deltaY,120);show(acc);clearTimeout(t);t=setTimeout(()=>{acc=0;show(0)},450);if(acc>=NEED)go()},{passive:true});
+ addEventListener('touchstart',e=>{ty=atEnd()&&!busy()&&bar()?e.touches[0].clientY:null},{passive:true});
+ addEventListener('touchmove',e=>{if(ty==null)return;show(Math.max(0,(ty-e.touches[0].clientY)*4.5))},{passive:true});
+ addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(d*4.5>=NEED)go();else show(0)});
+ addEventListener('hashchange',()=>{acc=0})})();
