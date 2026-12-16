@@ -123,7 +123,7 @@ Posizione: x = L − C, y = U − P. Quadranti: missione (U+C, in alto a sinistr
 
 ## Come lavorare
 
-- Dal 3/12 (Ale): le parti nuove di contenuto (sezioni, pagine) si mostrano prima ad Ale e si caricano sul sito solo dopo la sua conferma. La ricerca su bilanci e scenari del 3/12 è stata tolta dal sito (revert) in attesa di decidere come fare la parte finanziaria.
+- Dal 16/12 sera (Ale): «metti sempre online» — le modifiche si pubblicano subito su `main` dopo i controlli, senza chiedere conferma e senza mandare anteprime jpg (Ale guarda direttamente il sito). Prima (dal 3/12) le parti nuove si mostravano ad Ale prima del push. La ricerca su bilanci e scenari del 3/12 è stata tolta dal sito (revert) in attesa di decidere come fare la parte finanziaria.
 
 - Prima di cambiare una pagina leggerla tutta: molto codice è in una riga sola dentro `<script>`.
 - Dopo ogni modifica: aprire la pagina in un browser headless (desktop 1440 px e telefono 390 px), controllare la console, guardare lo screenshot.
