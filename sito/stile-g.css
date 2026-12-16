@@ -637,3 +637,5 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .cq.tx p{font:400 clamp(13px,1.02vw,16px)/1.5 var(--sans);margin:0 0 .7em}
 @media(max-width:860px){.mini,.m2{grid-template-columns:1fr}.m3,.mq4{grid-template-columns:1fr}.cng{grid-template-columns:1fr 1fr}.cq.tx{grid-column:span 2;aspect-ratio:auto}.cq.qd,.cq.w2{aspect-ratio:auto}}
 .cq .dgc{position:static}.cq{position:relative}
+.tgp .asvg{width:78%;height:auto}
+.mqa{width:min(62%,180px);margin:4px auto 16px}.mqa .asvg{width:100%;height:auto;display:block}
