@@ -332,7 +332,7 @@
   /* file 001 = prima di copertina, 002 = seconda (bianca), 003–206 = le 204 pagine interne (pagine 1–204 stampate, off = 2); terza bianca e quarta = retro.jpg. Carta 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm. Si rifà tutto con strumenti/libro/aggiorna_libro.py */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 204, last: 206, off: 2, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-13b', cover: 'hd/001.jpg?v=2026-12-13b', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-13b' });
+    ver: '2026-12-16a', cover: 'hd/001.jpg?v=2026-12-16a', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-16a' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
