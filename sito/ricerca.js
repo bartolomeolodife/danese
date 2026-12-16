@@ -145,11 +145,11 @@ P.SEC['ricerca/storia'].mountG=function(el,S,yr){
  // 16/12 sera (Barto): una riga per periodo; il primo quadrato è sempre il periodo con la data, poi i quadrati che scorrono verso destra
  const ph=f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`;
  const row=(k,head,cells)=>`<section class="srow" id="sg-${k}" data-k="${k}">${head}<div class="sstrip">${cells}</div><button type="button" class="snx" aria-label="scorri a destra">→</button></section>`;
- let h=row('intro',tx('intro','1957 — oggi','Storia','','Quasi settant’anni in sette periodi, dagli oggetti alle mostre. Le carte con l’angolo nero si girano.',1),(S[0].img||[]).map(ph).join(''));
+ let h=''; // 16/12 sera (Ale): niente riquadro di riassunto generale, si parte dal primo periodo
  P.PER.forEach(([a,b,t,who,sum],k)=>{const s=S[k+1]||{img:[]},now=P.D.filter(i=>yr(i)>=+a&&yr(i)<=(b==='oggi'?2026:+b)&&P.IX[i.n]);
   h+=row(k,tx(k,`${a} — ${b==='oggi'?'oggi':b}`,t,who,P.RIASS[k],1),
    P.CTX.filter(c=>c.k===k).sort((x,y)=>x.y-y.y).map(c=>`<div class="sgc">${P.fcard(c)}</div>`).join('')+s.img.map(ph).join('')+(now.length?`<div class="sgn"><p>ancora in catalogo da questi anni</p><div>${now.slice(0,16).map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div></div>`:''))});
- el.innerHTML=`<div class="tlbar" role="tablist"><button type="button" data-k="intro">inizio</button>${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="srows">${h}</div>
+ el.innerHTML=`<div class="tlbar" role="tablist">${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="srows">${h}</div>
   <div class="wrap"><p class="s">Testi e immagini dei periodi: <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/history</a>, letta il 1/12/2026. Tra le foto ci sono carte con l’angolo nero: prodotti Danese accanto a quello che succedeva in Italia e nel mondo; cliccale per girarle.</p></div>${P.nx('ricerca/storia')}
   <div class="gmod" hidden><div class="gmb"><button type="button" class="gx" aria-label="chiudi">×</button><div class="gmc"></div></div></div><div class="glb" hidden role="dialog" aria-label="foto ingrandita"><button type="button" class="gx" aria-label="chiudi">×</button><button type="button" class="gpv2" aria-label="foto prima">←</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="gnx" aria-label="foto dopo">→</button></div>`;
 const g=el.querySelector('.srows'),bar=el.querySelector('.tlbar'),mod=el.querySelector('.gmod'),lb=el.querySelector('.glb');
