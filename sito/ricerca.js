@@ -224,4 +224,4 @@ P.tavola=(t,T,box)=>{
  tb.addEventListener('pointerover',e=>{const td=e.target.closest('[data-c]');P.$$('.hl',tb).forEach(x=>x.classList.remove('hl'));if(td){const c=td.dataset.c;P.$$(`[data-c="${c}"]`,tb).forEach(x=>x.classList.add('hl'))}
   const tr=e.target.closest('tr[data-n]');if(tr){const i=P.BY[tr.dataset.n];card.innerHTML=i?`${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}" alt="">`:''}<h3>${P.esc(i.n)}</h3><p class="s" style="margin:2px 0 6px">${P.esc(P.des(i))}${P.year(i)?', '+P.year(i):''} · ${P.esc((i.i||'').split(' · ').pop())}</p><p style="margin:0">${P.esc((i.d||'').slice(0,240))}${(i.d||'').length>240?'…':''}</p>`:''}});
  tb.addEventListener('pointerleave',()=>P.$$('.hl',tb).forEach(x=>x.classList.remove('hl')));
- tb.addEventListener('click',e=>{const tr=e.target.closest('tr[data-n]');if(tr&&P.BY[tr.dataset.n])P.open(P.BY[tr.dataset.n])})};
+ tb.addEventListener('click',e=>{const tr=e.target.closest('tr[data-n]');if(tr&&P.BY[tr.dataset.n])P.mini(P.BY[tr.dataset.n])})};
