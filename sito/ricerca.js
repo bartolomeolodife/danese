@@ -18,13 +18,13 @@ P.intro=()=>{if(document.documentElement.classList.contains('st-g'))return P.int
  })};
 
 // ---------- copertina alla maniera di Gufram (prova ?stile=g, 8/12): oggetti sospesi, «percorso / pagine» ----------
-P.PAGTXT={'ricerca/danese':'Chi è Danese: un editore di oggetti, dal 1957.','ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/icone':'Cinque oggetti di Munari e Mari con più di cinquant’anni.','ricerca/designer':'I nove autori con i loro oggetti.','ricerca/identita':'Valori, marchio, caratteri, colori, cataloghi, mostre, sito e social.','ricerca/partenza':'Il manifesto e la domanda da cui siamo partiti.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','ricerca/cosa':'Perché manifesto e tavole non bastano.','ricerca/metodo':'Il quadrato dei valori, da Greimas a Semprini.','analisi':'Tutte le analisi in una pagina.','conclusioni/constatazioni':'Che cosa ci dicono le mappe: sei constatazioni.','conclusioni/vision':'Il manifesto di oggi e la nostra proposta.','fase2/scenari':'Otto scenari che stanno cambiando come viviamo.','fase2/trend':'Quattro trend per i prossimi anni.','fase2/strategie':'Per ogni categoria, dove riposizionarla e perché.'};
+P.PAGTXT={'ricerca/danese':'Chi è Danese: un editore di oggetti, dal 1957.','ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/icone':'Cinque oggetti di Munari e Mari con più di cinquant’anni.','ricerca/designer':'Nove designer e le cinque icone del catalogo.','ricerca/identita':'Valori, marchio, caratteri, colori, cataloghi, mostre, sito e social.','ricerca/partenza':'Il manifesto e la domanda da cui siamo partiti.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','ricerca/cosa':'Perché manifesto e tavole non bastano.','ricerca/metodo':'Il quadrato dei valori, da Greimas a Semprini.','analisi':'Tutte le analisi in una pagina.','conclusioni/constatazioni':'Che cosa ci dicono le mappe: sei constatazioni.','conclusioni/vision':'Il manifesto di oggi e la nostra proposta.','fase2/scenari':'Otto scenari che stanno cambiando come viviamo.','fase2/trend':'Quattro trend per i prossimi anni.','fase2/strategie':'Per ogni categoria, dove riposizionarla e perché.'};
 P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$('.ptitle');if(pt)pt.textContent='analisi danese 2026';
  // 8/12 sera (Ale): gli oggetti sono sparsi nello spazio; col cursore li spingi e li butti dove vuoi, come mischiare un mazzo di carte;
  // se non tocchi niente per qualche secondo tornano al loro posto sulla mappa dei valori, uno dopo l'altro. Spazio in 3D: il mouse gira la vista, la rotella avanza.
  const ov=document.createElement('div');ov.className='gintro';
  ov.innerHTML=`<div class="g3"><div class="g3w"><div class="g3m"><div class="g3ax h"></div><div class="g3ax v"></div><span class="g3l t">utopica</span><span class="g3l b">pratica</span><span class="g3l l">critica</span><span class="g3l r">ludica</span><span class="g3q tl">missione</span><span class="g3q tr">progetto</span><span class="g3q bl">informazione</span><span class="g3q br">euforia</span></div><div class="g3o"></div></div></div>
-  <div class="gctr"><img class="glogo" src="danese-logo.svg" alt="Danese Milano"><h1>Danese Milano, letta da vicino.</h1><p>180 prodotti. Passa il cursore per sparpagliarli; fermati e tornano al loro posto sulla mappa dei valori. Clicca un oggetto per aprirlo.</p><a class="gstart" href="#/ricerca/storia">inizia il percorso <b>→</b></a></div>
+  <div class="gctr"><img class="glogo" src="danese-logo.svg" alt="Danese Milano"><h1>Danese Milano, letta da vicino.</h1><p>180 prodotti. Passa il cursore per sparpagliarli; fermati e tornano al loro posto sulla mappa dei valori. Clicca un oggetto per aprirlo.</p><a class="gstart" href="#/ricerca/danese">inizia il percorso <b>→</b></a></div>
   <div class="gtog"><a class="glib" href="libro/">consulta il libro</a></div>`;
  document.body.append(ov);document.body.classList.add('gcover');
  let raf=0;const off=()=>{if(P.parse().length){cancelAnimationFrame(raf);ov.remove();document.body.classList.remove('gcover');removeEventListener('hashchange',off)}};addEventListener('hashchange',off);
@@ -89,6 +89,14 @@ P.EVT=[[['1957','Trattati di Roma: nasce la Comunità economica europea.'],['195
  [['2001','Attentati dell’11 settembre.'],['2004','Nasce Facebook.'],['2007','Apple presenta l’iPhone.'],['2008','Fallisce Lehman Brothers: crisi finanziaria mondiale.']],
  [['2010','Nasce Instagram.'],['2011','Crisi del debito: lo spread, il governo Monti.'],['2015','Expo a Milano; accordo di Parigi sul clima.'],['2016','Il Regno Unito vota per uscire dall’Unione europea.']],
  [['2019','Fridays for Future: scioperi per il clima in tutto il mondo.'],['2020','Pandemia di Covid-19: l’Italia in lockdown.'],['2022','La Russia invade l’Ucraina; esce ChatGPT.']]];
+// riassunti per i riquadri della storia (16/12, Ale): il testo completo si apre con «approfondisci»
+P.RIASS=['Bruno Danese e Jacqueline Vodoz fondano l’azienda per portare l’arte nella vita di tutti i giorni, con Bruno Munari ed Enzo Mari.',
+ 'Il catalogo si apre a luce, arredo, gioco, ufficio e grafica d’artista. Arriva Angelo Mangiarotti; negozi e mostre nel mondo.',
+ 'Arriva Achille Castiglioni, ma i nuovi prodotti rallentano mentre nascono molte aziende nelle stesse categorie.',
+ 'Il decennio più difficile: cambi di proprietà e pochi prodotti nuovi. Nel 1999 l’azienda passa a Carlotta de Bevilacqua.',
+ 'Carlotta de Bevilacqua punta sulla tecnologia della luce, sulla sostenibilità e su firme internazionali.',
+ 'Una «palestra di linguaggi»: più tipologie e molti nuovi autori, da Matali Crasset a Naoto Fukasawa.',
+ 'Ron Gilad riduce il catalogo e lo riporta alla poesia e all’ironia delle origini.'];
 P.STORIA0='Danese nasce a Milano nel 1957 da Bruno Danese e Jacqueline Vodoz con un’idea semplice: portare l’arte nella quotidianità delle persone. Non è una fabbrica ma un editore di oggetti: sceglie gli autori, a cominciare da Bruno Munari ed Enzo Mari, e ne cura la produzione. In quasi settant’anni cambia proprietà e direzione: Carlotta de Bevilacqua dal 1999, Artemide dal 2014, Ron Gilad nel 2017, Giulio Iacchetti nel 2019. Questa sezione ripercorre la sua storia periodo per periodo, attraverso gli oggetti e le mostre che l’hanno raccontata.';
 // carte «nel frattempo»: prodotti Danese accanto a quello che succedeva intorno (8/12/2026, scelta di Ale). k = indice del periodo in P.PER
 const L_=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -132,12 +140,12 @@ P.sec('ricerca/storia',{label:'Storia',
 
 // storia in griglia (prova ?stile=g, 8/12, Ale: «una griglia con molte foto e a volte riquadri con la storia scritta dentro»)
 P.SEC['ricerca/storia'].mountG=function(el,S,yr){
- const tx=(k,yrs,t,who,sum,full,caps)=>`<article class="sgt-t" id="sg-${k}" data-k="${k}"><p class="sy">${yrs}</p><h3>${t}</h3>${who?`<p class="sw">${who}</p>`:''}<p class="ss">${sum}</p>${full?`<button type="button" class="sl" data-k="${k}">leggi tutto <b>↗</b></button>`:''}</article>`;
+ const tx=(k,yrs,t,who,sum,full,caps)=>`<article class="sgt-t" id="sg-${k}" data-k="${k}"><p class="sy">${yrs}</p><h3>${t}</h3><p class="ss">${sum}</p>${full?`<button type="button" class="sl" data-k="${k}">approfondisci <b>↗</b></button>`:''}</article>`;
  const cut=t=>{t=t||'';const m=t.slice(0,300).lastIndexOf('. ');return m>120?t.slice(0,m+1):t};
- let h=tx('intro','1957 — oggi','Storia','',P.STORIA0,1);
+ let h=tx('intro','1957 — oggi','Storia','','Quasi settant’anni in sette periodi, dagli oggetti alle mostre. Le carte con l’angolo nero si girano.',1);
  h+=(S[0].img||[]).map(f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`).join('');
  P.PER.forEach(([a,b,t,who,sum],k)=>{const s=S[k+1]||{img:[]},now=P.D.filter(i=>yr(i)>=+a&&yr(i)<=(b==='oggi'?2026:+b)&&P.IX[i.n]);
-  h+=tx(k,`${a} — ${b==='oggi'?'oggi':b}`,t,who,P.esc(cut(s.intro))+`<span class="sev">${(P.EVT[k]||[]).map(([y,e])=>`<span><b>${y}</b> ${e}</span>`).join('')}</span>`,1);
+  h+=tx(k,`${a} — ${b==='oggi'?'oggi':b}`,t,who,P.RIASS[k],1);
   h+=P.CTX.filter(c=>c.k===k).sort((x,y)=>x.y-y.y).map(c=>`<div class="sgc">${P.fcard(c)}</div>`).join('');
   h+=s.img.map(f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`).join('');
   if(now.length)h+=`<div class="sgn"><p>ancora in catalogo da questi anni</p><div>${now.slice(0,16).map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div></div>`});
@@ -148,7 +156,7 @@ P.SEC['ricerca/storia'].mountG=function(el,S,yr){
  P.bind(g,P.BY);
  g.addEventListener('click',e=>{const fc=e.target.closest('.fc');if(fc&&!e.target.closest('a')){const on=fc.classList.toggle('on');fc.setAttribute('aria-pressed',on);return}
   const l=e.target.closest('.sl');if(l){const k=l.dataset.k,s=k==='intro'?S[0]:S[+k+1],p=k==='intro'?null:P.PER[+k];
-   mod.querySelector('.gmc').innerHTML=`<p class="sy">${p?p[0]+' — '+p[1]:'1957 — oggi'}</p><h3>${p?p[2]:'Chi è Danese'}</h3><p class="gf">${P.esc((s&&s.intro)||'')}</p><p class="s"><span class="rl">R</span><a href="${(s&&s.u)||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com</a></p>`;mod.hidden=false;return}
+   mod.querySelector('.gmc').innerHTML=k==='intro'?`<p class="sy">1957 — oggi</p><h3>Storia</h3><p class="gf">${P.STORIA0}</p><p class="gc">«${P.esc(S[0].intro)}»</p><p class="s">Testo tra virgolette: danesemilano.com</p>`:`<p class="sy">${p[0]} — ${p[1]}</p><h3>${p[2]}</h3><p class="sw">${p[3]}</p><p class="gf">${P.esc((s&&s.intro)||'')}</p>${(P.EVT[+k]||[]).length?`<p class="gev">${P.EVT[+k].map(([y,e])=>`<span><b>${y}</b> ${e}</span>`).join('')}</p>`:''}<p class="s">Testo: <a href="${(s&&s.u)||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com</a> · eventi: linea del tempo del libro</p>`;mod.hidden=false;return}
   const z=e.target.dataset.z;if(z)showPh(z)});
  mod.onclick=e=>{if(e.target===mod||e.target.closest('.gx'))mod.hidden=true};
  // foto grande con la sua didascalia (8/12, Ale): le didascalie dell'archivio stanno con le foto, non nei riquadri di testo

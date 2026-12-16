@@ -238,7 +238,7 @@ P.setCrumbs=()=>{const seg=P.parse();if(!seg.length)return;const key2=seg.slice(
  {const pt=P.$('.ptitle');if(pt)pt.textContent=crumbs[crumbs.length-1][0]}
  document.title=crumbs.map(c=>c[0]).reverse().join(' · ')+' — analisi danese 2026'};
 // ordine di lettura e menu (8/12, Ale)
-P.MENU=[['ricerca','Ricerca',[['ricerca/danese','Chi è Danese'],['ricerca/storia','Storia'],['ricerca/icone','Le icone'],['ricerca/designer','Designer'],['ricerca/identita','Identità e comunicazione'],['ricerca/partenza','Il punto di partenza'],['ricerca/tipologiche','Le tavole tipologiche'],['ricerca/cosa','Cosa non funziona'],['ricerca/metodo','Il metodo']]],
+P.MENU=[['ricerca','Ricerca',[['ricerca/danese','Chi è Danese'],['ricerca/storia','Storia'],['ricerca/designer','Designer e icone'],['ricerca/identita','Identità e comunicazione'],['ricerca/partenza','Il punto di partenza'],['ricerca/tipologiche','Le tavole tipologiche'],['ricerca/cosa','Cosa non funziona'],['ricerca/metodo','Il metodo']]],
  ['analisi','Analisi',[['analisi/prodotti','Analisi semiotica'],['analisi/economia','Economia Danese'],['analisi/taglio','Il taglio del 2017'],['analisi/mercato','Mercato e SWOT'],['analisi/competitor','Concorrenti']]],
  ['conclusioni','Conclusioni',[['conclusioni/constatazioni','Constatazioni'],['conclusioni/vision','Mission e vision']]],
  ['fase2','Fase 2',[['fase2/scenari','Scenari contemporanei'],['fase2/trend','Trend futuri'],['fase2/strategie','Strategie progettuali']]]];
