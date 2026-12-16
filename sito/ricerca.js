@@ -18,7 +18,7 @@ P.intro=()=>{if(document.documentElement.classList.contains('st-g'))return P.int
  })};
 
 // ---------- copertina alla maniera di Gufram (prova ?stile=g, 8/12): oggetti sospesi, «percorso / pagine» ----------
-P.PAGTXT={'ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','analisi':'Tutte le analisi in una pagina.','soluzione/scenari':'Come viviamo oggi: sei cambiamenti, sei gesti.','soluzione/progetto':'Dove si apre lo spazio per un nuovo progetto.'};
+P.PAGTXT={'ricerca/storia':'Danese dal 1957 a oggi, con quello che succedeva intorno.','ricerca/tipologiche':'Il catalogo 2026 in otto tavole: chi lo usa, di che cosa è fatto.','analisi':'Tutte le analisi in una pagina.','fase2/constatazioni':'Che cosa ci dicono le mappe: sei constatazioni.','fase2/scenari':'Otto scenari che stanno cambiando come viviamo.','fase2/trend':'Quattro trend per i prossimi anni.','fase2/strategie':'Per ogni categoria, dove riposizionarla e perché.'};
 P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$('.ptitle');if(pt)pt.textContent='analisi danese 2026';
  // 8/12 sera (Ale): gli oggetti sono sparsi nello spazio; col cursore li spingi e li butti dove vuoi, come mischiare un mazzo di carte;
  // se non tocchi niente per qualche secondo tornano al loro posto sulla mappa dei valori, uno dopo l'altro. Spazio in 3D: il mouse gira la vista, la rotella avanza.

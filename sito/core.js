@@ -207,7 +207,7 @@ P.space=(el,items,o)=>{const cols=o.cols||4;
 
 // ---------- percorso, indietro, briciole ----------
 P.SEC={};P.sec=(key,s)=>P.SEC[key]=s;
-P.NAMES={ricerca:'Ricerca',analisi:'Analisi',soluzione:'Soluzione'};
+P.NAMES={ricerca:'Ricerca',analisi:'Analisi',fase2:'Fase 2'};
 P.go=h=>{location.hash='#/'+h};
 P.hist=[];
 P.parse=()=>{const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));return h.split('/').filter(Boolean)};
@@ -240,7 +240,7 @@ P.setCrumbs=()=>{const seg=P.parse();if(!seg.length)return;const key2=seg.slice(
 // ordine di lettura e menu (8/12, Ale)
 P.MENU=[['ricerca','Ricerca',[['ricerca/storia','Storia'],['ricerca/tipologiche','Le tavole tipologiche']]],
  ['analisi','Analisi',[['analisi','Indice'],['analisi/metodo','Il metodo'],['analisi/taglio','Il taglio del 2017'],['analisi/prodotti','Prodotti Danese'],['analisi/economia','Economia Danese'],['analisi/vision','Vision e mission'],['analisi/competitor','Competitor'],['analisi/mercato','Mercato e SWOT']]],
- ['soluzione','Soluzione',[['soluzione/scenari','Gli scenari'],['soluzione/progetto','Il campo di progetto']]]];
+ ['fase2','Fase 2',[['fase2/constatazioni','Constatazioni'],['fase2/scenari','Scenari contemporanei'],['fase2/trend','Trend futuri'],['fase2/strategie','Strategie progettuali']]]];
 P.ORD=P.MENU.flatMap(m=>m[2].map(x=>x[0])).filter(k=>k!=='analisi');
 P.menu=open=>{const m=P.$('#mnu'),b=P.$('.burger');if(open==null)open=m.hidden;
  if(open){const seg=P.parse(),key2=seg.slice(0,2).join('/'),cur=P.SEC[key2]?key2:seg[0];
