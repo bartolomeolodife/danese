@@ -554,3 +554,26 @@ html.st-g .next a::after{content:"";position:absolute;left:0;bottom:0;height:4px
 .cgrid>.w span{color:#000}.cgrid>div:nth-child(3) span{color:#000}
 .idv .cgrid{width:min(100%,60vh);margin:0 auto}
 .idv .cgrid span{display:block}
+/* pagine in una schermata (16/12 sera, Ale): manifesto, cosa non funziona */
+.onep{box-sizing:border-box;min-height:calc(100vh - var(--top,90px) - 64px);padding:clamp(20px,3vh,40px) var(--m,24px);display:grid;align-content:center}
+.man1{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(24px,4vw,64px);align-items:start;align-content:center}
+.onep h1{font:700 clamp(28px,3vw,48px)/1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;margin:6px 0 14px}
+.oner{column-count:2;column-gap:clamp(24px,3vw,48px);font:400 clamp(14px,1.08vw,17px)/1.55 var(--sans)}
+.oner p{margin:0 0 .8em}
+.cnf{gap:0}
+.cn2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #000;border-bottom:1px solid #000;margin-top:10px}
+.cn2 article{padding:clamp(18px,3vh,34px) clamp(18px,2.5vw,40px) clamp(18px,3vh,34px) 0}
+.cn2 article+article{border-left:1px solid #000;padding-left:clamp(18px,2.5vw,40px);padding-right:0}
+.cn2 h2{font:700 clamp(18px,1.6vw,24px)/1 var(--sans);text-transform:uppercase;margin:0 0 14px}
+.cn2 p{font:400 clamp(15px,1.2vw,19px)/1.5 var(--sans);margin:0 0 .7em;max-width:56ch}
+.cnf2{font:400 clamp(14px,1.05vw,17px)/1.55 var(--sans);max-width:110ch;margin:clamp(14px,2.5vh,26px) 0 0}
+/* tipologiche: quadrati con il nome della categoria, come i designer */
+html.st-g .tavsp.tnames .fl .face{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:18px;box-sizing:border-box;text-align:left;background:#fff;transition:background .25s,color .25s}
+html.st-g .tavsp.tnames .fl .in{place-items:stretch}
+html.st-g .tavsp.tnames .fl .nm{display:none}
+html.st-g .tavsp.tnames .fl:hover .face{background:#000;color:#fff}
+.tnames .dgn{font:700 clamp(20px,2.1vw,32px)/1.05 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
+.tnames .dgn i{display:block;font-style:normal;font-size:.55em;margin-bottom:8px;opacity:.6}
+.tnames .dgc{font:500 11px/1 var(--sans);opacity:.6}
+.icq{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:860px){.man1{grid-template-columns:1fr}.oner{column-count:1}.cn2{grid-template-columns:1fr}.cn2 article+article{border-left:0;border-top:1px solid #000;padding-left:0}.icq{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -184,12 +184,13 @@ P.sec('ricerca/tipologiche',{label:'Tipologiche',
  mount(el,sub){P.get('sito/tipologiche.json').then(T=>{this.T=T;
   el.innerHTML=`<div class="wrap">${P.hd(P.kick('ricerca/tipologiche'),'Le tavole tipologiche','Le tavole tipologiche sono il primo strumento con cui abbiamo messo in ordine il catalogo: descrivono che cosa produce Danese, per chi e in che modo. Abbiamo diviso i 180 prodotti del catalogo 2026 in otto categorie, una tavola per categoria. In ogni tavola un prodotto è una riga, e le colonne dicono chi lo usa (una persona, i bambini, la famiglia, gli ospiti, il pubblico), se ha un intento didattico, di quali materiali è fatto, come si usa (da appoggiare, a parete, da terra, da portare), se se ne possono scegliere colore e misura, quanto è sostenibile e se è una riedizione. Chi lo usa e l’intento didattico sono una nostra lettura; tutto il resto viene dalle schede del Danese Catalogue 2026. Tocca una tavola per aprirla.')}<div class="sp"></div></div>${P.nx('ricerca/tipologiche')}`;
   const items=T.tav.map((t,k)=>({key:String(k+1),title:`${k+1} ${P.TCAT[k]}`,sub:`${t.rows.length} prodotti`,t}));
-  el.querySelector('.sp').classList.add('tavsp');this.sp=P.space(el.querySelector('.sp'),items,{cols:4,
-   face:(it,f)=>{f.innerHTML=P.tvcover(it.t,T)},
+  // 16/12 sera (Ale): griglia fissa (niente «spazio | griglia»), copertina = nome della categoria impaginato come i designer
+  const tsp=el.querySelector('.sp');tsp.classList.add('tavsp','griglia','tnames');this.sp=P.space(tsp,items,{cols:4,
+   face:(it,f)=>{f.innerHTML=`<span class="dgn"><i>${it.key}</i>${P.esc(P.TCAT[+it.key-1])}</span><span class="dgc">${it.sub}</span>`},
    full:(it,b)=>P.tavola(it.t,T,b),
    go:k=>P.go('ricerca/tipologiche/'+k)});
   if(innerWidth<760)el.querySelector('.stage').style.setProperty('--sc',2);
-  const fc=()=>P.fitCovers(el);requestAnimationFrame(fc);setTimeout(fc,400);this.onR=fc;addEventListener('resize',fc);
+  tsp.querySelector('.sgt')?.remove();this.onR=()=>{};
   this.update(sub)})},
  update(sub){if(!this.sp)return;if(sub[0])this.sp.open(sub[0]);else this.sp.close()},
  unmount(){removeEventListener('resize',this.onR)}});
