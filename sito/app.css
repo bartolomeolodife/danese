@@ -927,3 +927,10 @@ body.mopen{overflow:hidden}
 .vmap{margin:0;width:min(100%,calc(100vh - 180px))}
 .gen .txt p.bio{font-size:13px;line-height:19px}
 @media(max-width:860px){.vg{gap:8px}.vg.faces{--c:3!important}.vg.icons .vi img{max-height:28vh}.vdes{grid-template-columns:1fr 2fr;gap:8px}.vpg{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));max-height:36vh}.vman{columns:1;font-size:12px;max-height:36vh}.vval{width:min(100%,36vh)}.vval>*{font-size:8px}.vcol{gap:6px}.vcol span{display:none}.vi img,.vg .vi img,.vi.tall img,.vi.sq img{max-height:34vh}.vg .vi img{max-height:15vh}.vtipo .g{font-size:13px}.vopen{left:16px;bottom:6px}}
+.ctx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid #000;margin-top:28px;padding-top:16px}
+.ctx h2{margin:0 0 10px;font-size:18px;line-height:20px;text-transform:uppercase}.ctx p{margin:0 0 10px;font-size:14px;line-height:21px}
+@media(max-width:900px){.ctx{grid-template-columns:1fr}}
+@media(max-width:860px){html.st-g .scr .txt article{max-height:calc(55vh - 60px);overflow:auto}}
+.ctx.c2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;border-top:0;padding-top:0;max-width:1200px}
+.zbar{margin:10px 0 0}.ztx{margin:0;max-width:900px;font-size:15px;line-height:22px;min-height:0}.ztx.on{margin:10px 0 6px}.ztx b{background:#000;color:#fff;padding:0 .3em;margin-right:.3em}
+@media(max-width:900px){.ctx.c2{grid-template-columns:1fr}}

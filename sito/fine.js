@@ -2,23 +2,23 @@
 P.sec('conclusioni/vision',{label:'Vision e mission',
  mount(el){const D=P.D;
   const MAN=[['m1','Sin dalla sua fondazione negli anni Cinquanta'],['m2',' Danese Milano è un’azienda che '],['m3','dà valore allo spazio'],['m4','. Lo fa con un catalogo di oggetti dirompenti.']];
-  const NOTE=[['Guarda indietro','Racconta chi è stata Danese, non dove vuole andare.'],['È un risultato, non una direzione','«Dare valore allo spazio» lo fa qualunque oggetto d’arredo: non dice che cosa Danese sceglie di fare.'],['Manca una parola: editore','Bruno Danese descriveva l’azienda come un editore: sceglie gli autori e pubblica i progetti. Nel manifesto non c’è.']];
-  const VIS=[['Progettare oggetti per il quotidiano','dalla storia','In tutti i periodi, da Munari a Iacchetti, l’oggetto Danese è un oggetto d’uso quotidiano d’autore.'],['che ci aiutano a comprendere il modo in cui viviamo,','dal taglio del 2017','Tornare alle origini non basta: Iacchetti parla del rischio delle «aziende-museo» (Domus, 2019).'],['e proporre ogni oggetto dalla criticità alla ludicità e dall’utopicità alla praticità.','dalla mappa',`Danese occupa ${P.count(D)} caselle su 49 e tutti e quattro i quadranti: pubblica progetti di ogni valore, come fa un editore.`]];
-  const MIS=[['Danese Milano edita','dal manifesto','Torna la parola del fondatore: Danese non fabbrica, sceglie e pubblica.'],['oggetti d’uso quotidiano,','dalla storia','Quello che la storia ripete sempre.'],['disegnati da autori diversi,','dalla mappa','Un editore lavora con molti autori: per questo la mappa è così ampia.'],['che rendono visibili nei gesti di ogni giorno i temi di oggi.','dagli scenari','Come Mari e Munari rispondevano ai problemi del loro tempo.']];
+  const NOTE=[['Guarda indietro','Racconta l’eredità dei fondatori.'],['Un risultato, non una direzione','Descrive un risultato, «dare valore allo spazio», ma non una direzione.'],['Manca la parola «editore»','Non usa mai la parola «editore», che secondo noi è il centro del lavoro di Danese.']];
+  const VIS=[['Progettare oggetti per il quotidiano che ci aiutano a comprendere il modo in cui viviamo,','La prima metà viene dalla storia','<p>Dalla storia prende <mark>gli oggetti quotidiani che raccontano come viviamo</mark>, a cominciare da quelli di Mari e Munari.</p>'],['e proporre ogni oggetto dalla criticità alla ludicità e dall’utopicità alla praticità.','La seconda metà viene dalla mappa','<p>Dalla mappa prende l’idea di <mark>portare ogni tipo di oggetto in tutti e quattro i valori</mark>, che oggi molte categorie e quasi tutti gli autori non toccano.</p>']];
+  const MIS=[['Danese Milano edita'],['oggetti d’uso quotidiano,'],['disegnati da autori diversi,'],['che rendono visibili nei gesti di ogni giorno i temi di oggi.']];
   // passi: [blocco 0 manifesto / 1 vision / 2 mission, frammento acceso o -1, titolo, testo a sinistra]
-  const ST=[[0,-1,'Il manifesto di oggi','<p>È la frase con cui Danese si presenta sul suo sito.</p><p class="big2">Proviamo a leggerla <mark>una parte alla volta</mark>.</p>'],
-   [0,0,'1 · '+NOTE[0][0],`<p>${NOTE[0][1]}</p><p>Un manifesto dovrebbe dire <mark>dove si va</mark>, non solo da dove si viene.</p>`],
-   [0,2,'2 · '+NOTE[1][0],`<p>«Dare valore allo spazio» lo fa <mark>qualunque oggetto d’arredo</mark>.</p><p>Non dice che cosa Danese <mark>sceglie</mark> di fare.</p>`],
-   [0,1,'3 · '+NOTE[2][0],`<p>Bruno Danese descriveva l’azienda come <mark>un editore</mark>: sceglie gli autori e pubblica i progetti.</p><p>Nel manifesto la parola non c’è: resta solo «un’azienda».</p>`],
-   [1,-1,'Per questo serve una vision','<p class="big2">La vision dice <mark>dove vuole andare</mark> Danese.</p><p>È fatta di tre parti, e ognuna viene da una cosa che abbiamo trovato nell’analisi.</p>'],
-   ...VIS.map((f,j)=>[1,j,'Viene '+f[1],`<p>${f[2].replace(/(«[^»]+»|\d+ caselle su 49|oggetto d’uso quotidiano d’autore|un editore)/,'<mark>$1</mark>')}</p>`]),
-   [2,-1,'E una mission','<p class="big2">La mission dice <mark>che cosa fa ogni giorno</mark> Danese per arrivarci.</p>'],
-   ...MIS.map((f,j)=>[2,j,'Viene '+f[1],`<p>${f[2].replace(/(sceglie e pubblica|sempre|molti autori|problemi del loro tempo)/,'<mark>$1</mark>')}</p>`])];
+  const ST=[[0,-1,'Il manifesto di oggi','<p>Alla fine dell’analisi siamo tornati al punto di partenza: il manifesto con cui Danese si presenta oggi.</p><p class="big2">All’inizio avevamo visto che <mark>non funziona per tre ragioni</mark>.</p>'],
+   [0,0,'1 · '+NOTE[0][0],`<p>${NOTE[0][1]}</p>`],
+   [0,2,'2 · '+NOTE[1][0],`<p>Descrive un risultato, «dare valore allo spazio», ma <mark>non una direzione</mark>.</p>`],
+   [0,1,'3 · '+NOTE[2][0],`<p>Non usa mai la parola <mark>«editore»</mark>, che secondo noi è il centro del lavoro di Danese.</p><p>Le constatazioni ci hanno dato gli elementi per proporre, al suo posto, una vision e una mission.</p>`],
+   [1,-1,'La vision','<p class="big2">La vision è <mark>la direzione</mark> che un’azienda si dà per il futuro.</p><p>La nostra ha due metà.</p>'],
+   ...VIS.map((f,j)=>[1,j,f[1],f[2]]),
+   [2,-1,'La mission','<p>La mission dice <mark>che cosa fa l’azienda ogni giorno</mark> per seguire quella direzione.</p><p>Qui Danese torna a definirsi <mark>un editore</mark>, che sceglie autori diversi e pubblica oggetti d’uso quotidiano legati ai temi di oggi.</p>'],
+   [2,-1,'Rispetto al manifesto','<p class="big2">Vision e mission <mark>guardano avanti</mark>, dicono dove andare e rimettono al centro il lavoro dell’editore.</p>']];
   const BL=[['il manifesto · danesemilano.com',MAN.map(m=>m[1])],['la nostra vision',VIS.map(v=>v[0])],['la nostra mission',MIS.map(v=>v[0])]];
   el.innerHTML=`<section class="scr vsc" style="--sh:62vh"><div class="pin"><div class="txt">${ST.map(([b,f,t,p],k)=>`<article data-k="${k}"><p class="kick">${P.kick('conclusioni/vision')}</p><h2>${t}</h2>${p}</article>`).join('')}</div>
     <div class="vsr"><nav class="vtab">${BL.map((b,k)=>`<button type="button" data-b="${k}">${['manifesto','vision','mission'][k]}</button>`).join('')}</nav><p class="vlab"></p><p class="vtx"></p></div>
     <nav class="prog" aria-label="passi">${ST.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${P.esc(s[2])}"></button>`).join('')}</nav>${P.arrow()}</div></section>
-   <div class="wrap" style="padding-top:10px"><p class="s"><span class="rl">R</span>Manifesto: danesemilano.com. Iacchetti: Domus, 2019. <span class="rl">L</span>Vision e mission sono una nostra proposta.</p></div>${P.nx('conclusioni/vision')}`;
+   <div class="wrap" style="padding-top:10px"><p class="s">Manifesto: danesemilano.com. Vision e mission sono una nostra proposta.</p></div>${P.nx('conclusioni/vision')}`;
   const arts=P.$$('.vsc .txt article',el),dots=P.$$('.vsc .prog button',el),lab=el.querySelector('.vlab'),tx=el.querySelector('.vtx');let cur=-1;
   const go=k=>{const[b,f]=ST[k];arts.forEach((a,j)=>a.classList.toggle('on',j===k));dots.forEach((d,j)=>d.classList.toggle('on',j===k));el.querySelector('.vsc .arrow').style.opacity=k?0:1;
    P.$$('.vtab button',el).forEach(x=>x.classList.toggle('on',+x.dataset.b===b));
