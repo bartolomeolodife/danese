@@ -731,3 +731,47 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .chi2 .chb p{font:600 clamp(22px,2.22vw,34px)/1.15 var(--sans);max-width:72.9vw}
 .chi2 .chb p.chs{font:400 clamp(15px,1.18vw,18px)/1.45 var(--sans);max-width:63.2vw;margin-top:21px;color:#000}
 @media(max-width:860px){.chi2 .chb{padding:20px 16px}.chi2 .chb p,.chi2 .chb p.chs{max-width:none}}
+/* 17/12 (Barto): concorrenti a riquadri */
+.cpgr .tgp{padding:10%}
+.cpgr .cpl{width:100%;display:flex;align-items:center;justify-content:center;container-type:inline-size;--lu:22cqw}
+.cpgr .cpl .lgs{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cpgr .tgp>svg{width:100%;height:auto}
+.cpgr .tgp .wheel{width:100%}
+.cpg{width:100%;font-family:var(--sans)}.cpg p{margin:0;padding:7px 0;border-top:.25px solid #000;font:400 12px/1.35 var(--sans)}.cpg p:first-child{border-top:0}.cpg b{display:block;font-weight:700;text-transform:uppercase;font-size:11px;margin-bottom:2px}
+.cpan .ecv>svg{width:100%;height:calc(96vh - 60px);max-height:none}
+.cpan .ecp p{font:400 15px/1.5 var(--sans)}
+.cpgb section{border-top:1px solid #000;padding:14px 0 22px}.cpgb h3{font:700 13px/1 var(--sans);text-transform:uppercase;margin:0 0 14px}
+.cpgb section>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-left:.25px solid #000}
+.cpgb button{border:0;border-right:.25px solid #000;background:#fff;height:110px;display:flex;align-items:center;justify-content:center;cursor:pointer;container-type:inline-size;--lu:20cqw}.cpgb button:hover{background:#f4f4f4}
+.cpgb .lgs{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dpan.cbpan{padding:2vh 1.5vw}.dpan.cbpan .dpb{max-width:none;min-height:96vh;box-sizing:border-box;padding:28px}
+.cbp{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2vw,32px);align-items:start;min-height:calc(96vh - 60px)}
+.cbl p{font:400 15px/1.5 var(--sans);margin:0 0 10px}.cbl .sd{font-size:17px}
+.cbh{height:70px;display:flex;align-items:center;container-type:inline-size;--lu:14cqw;margin-bottom:18px}.cbh .lgs{display:flex;gap:10px;align-items:center}
+.cbn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #000;margin:18px 0}
+.cbn div{padding:10px 10px 10px 0;border-right:.25px solid #000}.cbn div+div{padding-left:10px}.cbn div:last-child{border-right:0}
+.cbn dt{font:400 12px/1.2 var(--sans);color:#464646}.cbn dd{margin:6px 0 0;font:700 22px/1 var(--sans)}.cbn dd span{display:block;font:400 12px/1.3 var(--sans);color:#464646;margin-top:4px}
+.cbb{display:flex;gap:10px;flex-wrap:wrap}.cbb .sbtn,.cpp .sbtn{display:inline-flex;align-items:center;gap:14px;border:1px solid #000;padding:0 0 0 14px;font:700 13px/1 var(--sans);text-transform:uppercase;color:#000;text-decoration:none}
+.cbb .sbtn b,.cpp .sbtn b{border-left:1px solid #000;padding:12px 14px;font-weight:400}.cbb .sbtn:hover,.cpp .sbtn:hover{background:#000;color:#fff}
+.cbf{margin:0;border-top:1px solid #000;padding-top:10px}.cbf figcaption{display:flex;justify-content:space-between;gap:10px;font:400 12px/1.3 var(--sans);color:#464646;margin-bottom:10px}.cbf figcaption b{color:#000;font-size:14px;text-transform:uppercase}
+.cbf .cbm{width:100%;aspect-ratio:1}.cbf .wheel{width:100%;aspect-ratio:1.05}.cbf .wheel svg{width:100%;height:100%}
+@media(max-width:860px){.cbp{grid-template-columns:1fr}}
+/* 17/12 (Barto): constatazioni, mission e vision, scenari, trend, strategie a riquadri */
+.cstg .tgp,.stgt .tgp{padding:6%}
+.ctp{display:grid;grid-template-columns:1fr 1fr;gap:8%;width:100%}.ctp>div{display:flex;flex-direction:column;gap:4px}.ctp span{font:400 11px/1.2 var(--sans);color:#464646}
+.ctp svg,.stgt .tgp>svg{width:100%;height:auto}
+.fm .fl text{font:500 22px var(--sans)}
+.cspan .cpair{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.cspan .cpair.one{grid-template-columns:minmax(0,1fr);justify-items:center}
+.cspan .cpair figure{margin:0;width:100%}.cspan .cpair.one figure{max-width:min(100%,calc(96vh - 110px))}
+.cspan .cpair figcaption{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #000;padding-top:8px;margin-bottom:8px;font:400 12px/1.3 var(--sans);color:#464646}.cspan .cpair figcaption b{color:#000;text-transform:uppercase;font-size:13px}
+.cspan .cpair svg{width:100%;height:auto;max-height:calc(96vh - 110px)}
+.cspan .ect p{font:400 15px/1.5 var(--sans)}.cspan .ect p.b2{font:600 18px/1.35 var(--sans)}
+.cspan .dk{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px}.cspan .dk.f{background:#F6BDB9}.cspan .dk.r{background:#EA3323}
+.vstg .tgp{padding:9%;align-items:flex-start;justify-content:flex-start}.vtp{margin:0;font:600 clamp(15px,1.35vw,21px)/1.3 var(--sans);text-align:left}.vtp.man{font-weight:400;color:#464646}
+.vbig{display:flex;flex-direction:column;justify-content:center;min-height:calc(96vh - 110px)}.vbig .vlab{font:400 13px/1 var(--sans);color:#464646;border-top:1px solid #000;padding-top:10px;margin:0 0 18px}
+.vbig .vtx{font:600 clamp(26px,2.6vw,42px)/1.2 var(--sans);margin:0}.vbig .vtx.man{font-weight:400}
+.vno{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #000}.vno li{padding:10px 0;border-bottom:.25px solid #000;font:400 15px/1.45 var(--sans)}.vno li b{display:block;font-weight:700;margin-bottom:3px}
+.txg .tgp{padding:9%;align-items:flex-start;justify-content:flex-start}.txp{text-align:left;font-family:var(--sans)}.txp .n{font:400 12px/1 var(--sans);color:#464646;margin:0 0 14px}.txp .b{font:600 clamp(16px,1.5vw,24px)/1.2 var(--sans);margin:0}
+.dpan.txpan .dpb{max-width:760px}.txd .kick{font:400 13px/1 var(--sans);color:#464646;margin:0 0 8px}.txd .b{font:600 22px/1.3 var(--sans);margin:0 0 14px}.txd p{font:400 16px/1.55 var(--sans)}
+.txn{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #000;margin-top:22px;padding-top:12px}.txn button{border:0;background:none;font:700 13px/1 var(--sans);text-transform:uppercase;cursor:pointer;padding:6px 0}.txn button:hover{text-decoration:underline}
+.vbig .vtx{text-transform:none;letter-spacing:-.01em}

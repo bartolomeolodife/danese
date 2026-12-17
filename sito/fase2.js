@@ -36,19 +36,19 @@ P.sec('conclusioni/constatazioni',{label:'Constatazioni',
    ['Ogni autore porta un valore',`<p>A differenza di Mari e Munari, gli altri autori <mark>si concentrano quasi sempre in un’area</mark> del quadrato. Naoto Fukasawa ha 13 prodotti su 14 nella pratica, Mimmo Paladino tutti e 7 nella ludica, Marco Ferreri tutti e 5 nella pratica; anche Ron Gilad ha metà dei suoi prodotti nella ludica.</p><p>Secondo noi Danese sceglie i suoi autori anche <mark>per il valore che portano</mark> nel catalogo.</p>`,['Naoto Fukasawa',des('Naoto Fukasawa')],['Mimmo Paladino',des('Mimmo Paladino')]],
    ['Meno prodotti, più valori',`<p>Dal 2017 il catalogo di Danese ha un terzo di prodotti in meno, ma <mark>occupa più caselle</mark>. Quell’anno Ron Gilad, nuovo direttore artistico, lo riduce «senza toccare le icone»: i prodotti passano da ${PRE.length} a ${D.length}, mentre le caselle occupate salgono da ${P.count(PRE)} a ${P.count(D)} e nessuna si svuota.</p><p>Il baricentro si sposta verso l’utopica e la ludica. Dei ${T.length} prodotti tolti, ${T.filter(i=>(i.g.categoria||[])[0]==='Lampade').length} sono lampade. Il confronto somma il lavoro di Gilad (2017–2018) e quello fatto dopo, a partire dalla direzione di Giulio Iacchetti (2019–2022).</p>`,['Prima del 2017',PRE],['Oggi',D]],
    ['Verso il centro',`<p>Dal 2017 Danese si sposta <mark>verso il centro</mark> del quadrato. I prodotti tolti stavano quasi tutti verso la pratica: ${T.filter(i=>P.xy(i.v)[1]<0).length} su ${T.length} sotto l’asse orizzontale. Quelli aggiunti stanno più in alto e soprattutto verso la ludica: ${A.filter(i=>P.xy(i.v)[0]>0).length} su ${A.length} a destra dell’asse verticale.</p><p>Così oggi il catalogo tocca tutti e quattro i valori. Secondo noi è ciò che fa un editore: <mark>non si specializza in un valore, li tiene insieme</mark>.</p>`,['Tolti',T],['Aggiunti dal 2017',A]]];
-  el.innerHTML=`<section class="scr cst" style="--sh:80vh"><div class="pin"><div class="cpair"></div>
-    <div class="txt">${ST.map(([t,p],k)=>`<article data-k="${k}"><p class="kick">${P.kick('conclusioni/constatazioni')}${k?' · '+k+' di '+(ST.length-1):''}</p><h2>${t}</h2>${p}</article>`).join('')}</div>
-    <nav class="prog" aria-label="passi">${ST.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${P.esc(s[0])}"></button>`).join('')}</nav>${P.arrow()}</div></section>
-   <div class="wrap" style="padding-top:10px"><p class="s" style="max-width:80ch"><span class="rl">R</span>Prodotti e voti: data.json (cataloghi letti tra novembre e dicembre 2026; prima del 2017: sito Danese 2015–2016 su web.archive.org). <span class="rl">L</span>I voti e le letture sono nostri; i voti di Alessi, Fornasetti, Artek, Vitra e Qeeboo sono in prima versione.</p></div>${P.nx('conclusioni/constatazioni')}`;
-  const pair=el.querySelector('.cpair'),arts=P.$$('.cst .txt article',el);let cur='';
-  const go=k=>{arts.forEach((a,j)=>a.classList.toggle('on',j===k));const[, ,l,r]=ST[k],key=l[0]+r[0];if(key===cur)return;cur=key;
-   pair.innerHTML=[l,r].map(([n,L])=>{const m=P.fmap(L,{label:n});return `<figure><figcaption><b>${P.esc(n)}</b><span>${cs(L)}</span></figcaption>${m.svg}</figure>`}).join('');
-   P.$$('figure',pair).forEach((f,j)=>P.fmapTip(f,P.fmap([l,r][j][1]).cells));
-   if(!P.reduce)pair.animate([{opacity:0},{opacity:1}],{duration:350})};
-  this.stp=P.scrub(el.querySelector('.cst'),ST.length,go);
-  el.querySelector('.cst .prog').onclick=e=>{const x=e.target.closest('button');if(x)this.stp.go(+x.dataset.k)}},
- unmount(){this.stp&&this.stp.stop();P.untip()}});
+  // 17/12 (Barto): a riquadri come le altre pagine; ogni constatazione apre il pannello con il testo e le due mappe
+  const TL=ST.slice(1).map(([t,p,l,r],k)=>({t,k,prev:`<div class="ctp">${[l,r].map(([n,L])=>`<div><span>${P.esc(n)}</span>${P.fmap(L,{label:n}).svg}</div>`).join('')}</div>`}));
+  el.innerHTML=`<div class="wrap cstw">${P.hd(P.kick('conclusioni/constatazioni'),'Che cosa abbiamo constatato',`Con ${D.length} prodotti Danese occupa più caselle del quadrato di tutti i suoi concorrenti messi insieme, ma nel suo manifesto non dice dove vuole andare. Qui raccogliamo che cosa abbiamo constatato confrontando le mappe. Tocca un riquadro per il dettaglio.`)}<div class="csg"></div><p class="s mkd"><span class="rl">R</span>Prodotti e voti: data.json (cataloghi letti tra novembre e dicembre 2026; prima del 2017: sito Danese 2015–2016 su web.archive.org). <span class="rl">L</span>I voti e le letture sono nostri.</p></div>`;
+  el.querySelector('.csg').innerHTML=P.tiles(TL,3);const g=el.querySelector('.csg .tgr');g.classList.add('cstg');P.fitTiles(g,3,2);
+  P.bindTiles(el.querySelector('.csg'),TL,t=>{const[h,p,l,r]=ST[t.k+1];
+   const pn=P.panel(`<div class="ecp csp"><div class="ect"><p class="kick">constatazioni · ${t.k+1} di ${ST.length-1}</p><h2>${h}</h2>${p}</div><div class="ecv cpair">${[l,r].map(([n,L])=>`<figure><figcaption><b>${P.esc(n)}</b><span>${cs(L)}</span></figcaption>${P.fmap(L,{label:n}).svg}</figure>`).join('')}</div></div>`,'ecopan cspan');
+   P.$$('.cpair figure',pn).forEach((f,j)=>P.fmapTip(f,P.fmap([l,r][j][1]).cells))})},
+ unmount(){P.untip()}});
 
+// riquadri di solo testo (17/12, Barto): numero, titolo, frase; al clic il pannello con tutto il testo
+P.txtTiles=(box,L,cols,rows,lab)=>{const T=L.map(o=>({t:o.t,prev:`<div class="txp"><p class="n">${o.n}</p><p class="b">${P.esc(o.b)}</p></div>`,o}));
+ box.innerHTML=P.tiles(T,cols);const g=box.querySelector('.tgr');g.classList.add('txg');P.fitTiles(g,cols,rows);
+ P.bindTiles(box,T,(t,k)=>P.panel(`<div class="txd"><p class="kick">${lab} · ${t.o.n} di ${String(L.length).padStart(2,'0')}</p><h2>${P.esc(t.o.t)}</h2><p class="b">${P.esc(t.o.b)}</p><p>${P.esc(t.o.x)}</p><nav class="txn">${k>0?`<button type="button" data-k="${k-1}">← ${P.esc(L[k-1].t)}</button>`:'<span></span>'}${k<L.length-1?`<button type="button" data-k="${k+1}">${P.esc(L[k+1].t)} →</button>`:''}</nav></div>`,'txpan')&&document.querySelector('.txpan .txn').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)box.querySelector(`.tgi[data-t="${b.dataset.k}"]`).click()}))};
 // ---------- 3.2 scenari contemporanei ----------
 P.SCEN=[['Intelligenza artificiale','L’intelligenza artificiale pensa al posto nostro.','Tra chi ha meno di 30 anni, il 61% crede che l’AI renderà le persone meno creative.'],
  ['Solitudine','Siamo più soli.','Una persona su sei nel mondo si sente sola. In Italia le famiglie di una persona sola sono il 37,1%; vent’anni fa erano il 25,9%.'],
@@ -60,8 +60,9 @@ P.SCEN=[['Intelligenza artificiale','L’intelligenza artificiale pensa al posto
  ['Energia elettrica','L’energia è incerta.','Nel 2024 2,4 milioni di famiglie italiane erano in povertà energetica. Metà dell’elettricità viene dal gas: ogni crisi arriva in bolletta.']];
 P.sec('fase2/scenari',{label:'Scenari contemporanei',
  mount(el){el.innerHTML=`<div class="wrap f2">${P.hd(P.kick('fase2/scenari'),'Scenari contemporanei','Il brief del corso chiedeva di analizzare un’azienda e poi di progettare un nuovo oggetto da proporle. Dopo aver studiato Danese dall’interno, con la storia, il catalogo, i prezzi e i concorrenti, in questa seconda fase guardiamo fuori. Abbiamo analizzato otto scenari contemporanei, sociali, economici, geopolitici, ambientali e tecnologici, che stanno già cambiando il modo in cui viviamo.')}
-   <div class="scg">${P.SCEN.map(([t,b,x],k)=>`<article><p class="n">${String(k+1).padStart(2,'0')}</p><h3>${P.esc(t)}</h3><p class="b">${P.esc(b)}</p><p>${P.esc(x)}</p></article>`).join('')}</div>
-   <p class="s" style="max-width:80ch;margin-top:18px"><span class="rl">R</span>Fonti: Pew Research Center (AI); OMS, 2025 (solitudine); Istat (famiglie unipersonali); PwC e Faire (regali e lavori manuali, Stati Uniti); UCDP, Università di Uppsala (conflitti); Censis (guerra ibrida, ricchezza); Hickman e altri, The Lancet Planetary Health, 2021 (clima); direttiva (UE) 2024/1799 (riparazione); MIT Media Lab, 2025 (ChatGPT); OIPE (povertà energetica). Elenco completo nelle fonti del libro.</p></div>${P.nx('fase2/scenari')}`}});
+   <div class="scw"></div>
+   <p class="s" style="max-width:80ch;margin-top:18px"><span class="rl">R</span>Fonti: Pew Research Center (AI); OMS, 2025 (solitudine); Istat (famiglie unipersonali); PwC e Faire (regali e lavori manuali, Stati Uniti); UCDP, Università di Uppsala (conflitti); Censis (guerra ibrida, ricchezza); Hickman e altri, The Lancet Planetary Health, 2021 (clima); direttiva (UE) 2024/1799 (riparazione); MIT Media Lab, 2025 (ChatGPT); OIPE (povertà energetica). Elenco completo nelle fonti del libro.</p></div>${P.nx('fase2/scenari')}`;
+  P.txtTiles(el.querySelector('.scw'),P.SCEN.map(([t,b,x],k)=>({n:String(k+1).padStart(2,'0'),t,b,x})),4,2,'scenari contemporanei')}});
 
 // ---------- 3.3 trend futuri ----------
 P.sec('fase2/trend',{label:'Trend futuri',
@@ -70,8 +71,9 @@ P.sec('fase2/trend',{label:'Trend futuri',
    ['Rivoluzione del lavoro','L’AI entrerà in tutta la vita.','ChatGPT ha superato un miliardo di utenti a settimana. Entro il 2030 cambierà il 22% dei lavori: 170 milioni nasceranno, 92 milioni spariranno. Per l’80,8% degli italiani chi controlla l’AI comanderà il mondo.'],
    ['Instabilità','L’instabilità porterà a cercare rifugio.','Nel mondo il 58% delle persone vive ogni giorno uno stress da moderato a estremo, e il 72% teme che i prezzi continuino a salire. Chi si sente insicuro torna alla casa, a poche cose fatte bene e a marchi di cui fidarsi.']];
   el.innerHTML=`<div class="wrap f2">${P.hd(P.kick('fase2/trend'),'Trend futuri','Abbiamo analizzato quattro trend che potrebbero cambiare i prossimi anni: alcuni si vedono già nei numeri, altri sono ancora ipotesi. Li abbiamo descritti in modo neutrale e generale, senza spingerci verso previsioni troppo utopiche o troppo distopiche.')}
-   <div class="trl">${T.map(([t,b,x])=>`<article><h3>${P.esc(t)}</h3><div><p class="b">${P.esc(b)}</p><p>${P.esc(x)}</p></div></article>`).join('')}</div>
-   <p class="s" style="max-width:80ch;margin-top:18px"><span class="rl">R</span>Fonti: R. Kurzweil, The Singularity Is Near, 2005; dichiarazioni di Sam Altman ed Elon Musk, dicembre 2026; EssilorLuxottica, risultati 2025 (occhiali); OpenAI, 2026 (utenti); World Economic Forum, Future of Jobs Report 2025; Censis (AI); Euromonitor, Voice of the Consumer (stress e prezzi). <span class="rl">L</span>I trend sono una nostra lettura.</p></div>${P.nx('fase2/trend')}`}});
+   <div class="scw"></div>
+   <p class="s" style="max-width:80ch;margin-top:18px"><span class="rl">R</span>Fonti: R. Kurzweil, The Singularity Is Near, 2005; dichiarazioni di Sam Altman ed Elon Musk, dicembre 2026; EssilorLuxottica, risultati 2025 (occhiali); OpenAI, 2026 (utenti); World Economic Forum, Future of Jobs Report 2025; Censis (AI); Euromonitor, Voice of the Consumer (stress e prezzi). <span class="rl">L</span>I trend sono una nostra lettura.</p></div>${P.nx('fase2/trend')}`;
+  P.txtTiles(el.querySelector('.scw'),T.map(([t,b,x],k)=>({n:String(k+1).padStart(2,'0'),t,b,x})),4,1,'trend futuri')}});
 
 // ---------- 3.4 strategie progettuali ----------
 // la regola (14/12, revisione con il prof. Datti): il punto chiaro è il baricentro di oggi della categoria; quello rosso è dove portarla:
@@ -88,15 +90,12 @@ P.sec('fase2/strategie',{label:'Strategie progettuali',
  mount(el){const D=P.D,cat=c=>D.filter(i=>(i.g.categoria||[]).includes(c));
   const ST=[['Strategie progettuali','<p class="big2">Non proponiamo oggetti, ma <mark>strategie</mark>.</p><p>Per ogni categoria del catalogo indichiamo dove riposizionarla sul quadrato e perché. Oggi quasi tutte stanno dalla parte della pratica: sono oggetti che servono bene, ma raccontano poco. Gli scenari e i trend dicono verso quale valore portarle, per arrivare a ciò che chiede la vision: in ogni categoria, oggetti di tutti e quattro i valori.</p><p>Nella mappa il <span class="dk f"></span> punto chiaro è dove sta oggi la categoria, quello <span class="dk r"></span> rosso è dove vogliamo portarla.</p>',null],
    ...P.STRAT.map(([c,to,b,x,pr])=>[c,`<p class="b">${b}</p><p>${x}</p><p><mark>Progetti possibili:</mark> ${pr}</p>`,c])];
-  el.innerHTML=`<section class="scr cst stg" style="--sh:70vh"><div class="pin"><div class="cpair one"></div>
-    <div class="txt">${ST.map(([t,p],k)=>`<article data-k="${k}"><p class="kick">${P.kick('fase2/strategie')}${k?' · '+k+' di 8':''}</p><h2>${P.esc(t)}</h2>${p}</article>`).join('')}</div>
-    <nav class="prog" aria-label="passi">${ST.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${P.esc(s[0])}"></button>`).join('')}</nav>${P.arrow()}</div></section>
-   <div class="wrap" style="padding-top:10px"><p class="s" style="max-width:80ch"><span class="rl">L</span>Il baricentro è la media delle posizioni dei prodotti della categoria. Il punto rosso segue una regola uguale per tutte: il valore da cui si parte torna sull’asse, i valori verso cui si va arrivano a una casella oltre l’asse, l’altro asse resta com’è. I dati degli scenari sono nelle pagine precedenti.</p></div>${P.nx('fase2/strategie')}`;
-  const pair=el.querySelector('.cpair'),arts=P.$$('.stg .txt article',el);let cur=null;
-  const go=k=>{arts.forEach((a,j)=>a.classList.toggle('on',j===k));const c=ST[k][2];if(c===cur&&pair.innerHTML)return;cur=c;
-   const L=c?cat(c):D,s=c&&P.STRAT.find(z=>z[0]===c),ce=P.cent(L),m=P.fmap(L,c?{cent:ce,to:s[1](...ce),label:c}:{label:'Danese Milano'});
-   pair.innerHTML=`<figure><figcaption><b>${P.esc(c||'Danese Milano, tutte le categorie')}</b><span>${L.length} prodotti, ${P.count(L)} caselle su 49</span></figcaption>${m.svg}</figure>`;
-   P.fmapTip(pair.querySelector('figure'),m.cells);if(!P.reduce)pair.animate([{opacity:0},{opacity:1}],{duration:350})};
-  this.stp=P.scrub(el.querySelector('.stg'),ST.length,go);
-  el.querySelector('.stg .prog').onclick=e=>{const x=e.target.closest('button');if(x)this.stp.go(+x.dataset.k)}},
- unmount(){this.stp&&this.stp.stop();P.untip()}});
+  // 17/12 (Barto): a riquadri, una categoria per riquadro con la sua mappa e la freccia
+  const one=c=>{const L=cat(c),s=P.STRAT.find(z=>z[0]===c),ce=P.cent(L);return {L,m:P.fmap(L,{cent:ce,to:s[1](...ce),label:c})}};
+  const TL=P.STRAT.map(([c],k)=>({t:c,k,prev:one(c).m.svg}));
+  el.innerHTML=`<div class="wrap stgw">${P.hd(P.kick('fase2/strategie'),'Strategie progettuali','Non proponiamo oggetti, ma strategie. Per ogni categoria del catalogo indichiamo dove riposizionarla sul quadrato e perché: il punto chiaro è dove sta oggi la categoria, quello rosso è dove vogliamo portarla. Tocca un riquadro per il dettaglio.')}<div class="stgg"></div><p class="s mkd"><span class="rl">L</span>Il baricentro è la media delle posizioni dei prodotti della categoria. Il punto rosso segue una regola uguale per tutte: il valore da cui si parte torna sull’asse, i valori verso cui si va arrivano a una casella oltre l’asse, l’altro asse resta com’è.</p></div>`;
+  el.querySelector('.stgg').innerHTML=P.tiles(TL,4);const g=el.querySelector('.stgg .tgr');g.classList.add('stgt');P.fitTiles(g,4,2);
+  P.bindTiles(el.querySelector('.stgg'),TL,t=>{const[c, ,b,x,pr]=P.STRAT[t.k],{L,m}=one(c);
+   const pn=P.panel(`<div class="ecp csp"><div class="ect"><p class="kick">strategie progettuali · ${t.k+1} di 8</p><h2>${P.esc(c)}</h2><p class="b2">${b}</p><p>${x}</p><p><mark>Progetti possibili:</mark> ${pr}</p><p class="s"><span class="dk f"></span> oggi · <span class="dk r"></span> dove portarla</p></div><div class="ecv cpair one"><figure><figcaption><b>${P.esc(c)}</b><span>${L.length} prodotti, ${P.count(L)} caselle su 49</span></figcaption>${m.svg}</figure></div></div>`,'ecopan cspan');
+   P.fmapTip(pn.querySelector('.cpair figure'),m.cells)})},
+ unmount(){P.untip()}});

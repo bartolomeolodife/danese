@@ -23,7 +23,7 @@ P.S=(k,d)=>P.st[k]||(P.st[k]=d);
 
 // ---------- dati ----------
 P.J={};P.get=f=>P.J[f]||(P.J[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()}));
-P.load=()=>P.base||(P.base=Promise.all([P.get('data.json'),P.get('mappe/img/indice.json?v=1712n')]).then(([B,IX])=>{P.B=B;P.IX=IX;P.D=B.find(b=>b.id==='danese').items;P.BY=Object.fromEntries(P.D.map(i=>[i.n,i]));return P}));
+P.load=()=>P.base||(P.base=Promise.all([P.get('data.json'),P.get('mappe/img/indice.json?v=1712q')]).then(([B,IX])=>{P.B=B;P.IX=IX;P.D=B.find(b=>b.id==='danese').items;P.BY=Object.fromEntries(P.D.map(i=>[i.n,i]));return P}));
 
 // ---------- tooltip e scheda ----------
 P.tipEl=null;
@@ -256,7 +256,7 @@ P.next=(href,label,what)=>`<nav class="next"><a href="#/${href}"><span>${P.esc(w
 P.hd=(kick,title,text,right)=>`<div class="hd"><div><p class="kick">${kick}</p><h1>${title}</h1>${text?`<p>${text}</p>`:''}</div>${right||''}</div>`;
 
 document.addEventListener('DOMContentLoaded',()=>{
- P.$('.back').onclick=P.back;addEventListener('hashchange',()=>{P.menu(false);P.closeG&&P.closeG(true);P.render()});P.$('.burger').onclick=()=>P.menu();
+ P.$('.back').onclick=P.back;addEventListener('hashchange',()=>{P.menu(false);P.closeG&&P.closeG(true);P.closePanel&&P.closePanel();P.render()});P.$('.burger').onclick=()=>P.menu();
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.$('#mnu').hidden){P.menu(false);return}if(e.key==='Escape'&&!(P.cardEl&&P.cardEl.classList.contains('on'))&&P.parse().length>2)P.back()});
  // 9/12 (Ale): aprendo o ricaricando il sito si parte sempre dalla copertina; ?diretto tiene la pagina dell’indirizzo (link da condividere)
  if(location.hash&&location.hash!=='#/'&&!new URLSearchParams(location.search).has('diretto'))history.replaceState(null,'',location.pathname+location.search+'#/');

@@ -15,20 +15,16 @@ P.sec('conclusioni/vision',{label:'Vision e mission',
    [2,-1,'La mission','<p>La mission dice <mark>che cosa fa l’azienda ogni giorno</mark> per seguire quella direzione.</p><p>Qui Danese torna a definirsi <mark>un editore</mark>, che sceglie autori diversi e pubblica oggetti d’uso quotidiano legati ai temi di oggi.</p>'],
    [2,-1,'Rispetto al manifesto','<p class="big2">Vision e mission <mark>guardano avanti</mark>, dicono dove andare e rimettono al centro il lavoro dell’editore.</p>']];
   const BL=[['il manifesto · danesemilano.com',MAN.map(m=>m[1])],['la nostra vision',VIS.map(v=>v[0])],['la nostra mission',MIS.map(v=>v[0])]];
-  el.innerHTML=`<section class="scr vsc" style="--sh:62vh"><div class="pin"><div class="txt">${ST.map(([b,f,t,p],k)=>`<article data-k="${k}"><p class="kick">${P.kick('conclusioni/vision')}</p><h2>${t}</h2>${p}</article>`).join('')}</div>
-    <div class="vsr"><nav class="vtab">${BL.map((b,k)=>`<button type="button" data-b="${k}">${['manifesto','vision','mission'][k]}</button>`).join('')}</nav><p class="vlab"></p><p class="vtx"></p></div>
-    <nav class="prog" aria-label="passi">${ST.map((s,k)=>`<button type="button" data-k="${k}" aria-label="${P.esc(s[2])}"></button>`).join('')}</nav>${P.arrow()}</div></section>
-   <div class="wrap" style="padding-top:10px"><p class="s">Manifesto: danesemilano.com. Vision e mission sono una nostra proposta.</p></div>${P.nx('conclusioni/vision')}`;
-  const arts=P.$$('.vsc .txt article',el),dots=P.$$('.vsc .prog button',el),lab=el.querySelector('.vlab'),tx=el.querySelector('.vtx');let cur=-1;
-  const go=k=>{const[b,f]=ST[k];arts.forEach((a,j)=>a.classList.toggle('on',j===k));dots.forEach((d,j)=>d.classList.toggle('on',j===k));el.querySelector('.vsc .arrow').style.opacity=k?0:1;
-   P.$$('.vtab button',el).forEach(x=>x.classList.toggle('on',+x.dataset.b===b));
-   if(b!==cur){cur=b;lab.textContent=BL[b][0];tx.className='vtx'+(b?'':' man');tx.innerHTML=(b?'':'«')+BL[b][1].map((t,j)=>`<span data-f="${j}">${t}</span>`).join(b?' ':'')+(b?'':'»');tx.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:P.reduce?0:450,easing:'cubic-bezier(.2,.7,.2,1)'})}
-   tx.classList.toggle('one',f>=0);P.$$('span',tx).forEach(s=>s.classList.toggle('hl',+s.dataset.f===(b===0?[0,1,2,3][f]:f)))};
-  this.stp=P.scrub(el.querySelector('.vsc'),ST.length,go);
-  el.querySelector('.vsc .prog').onclick=e=>{const x=e.target.closest('button');if(x)this.stp.go(+x.dataset.k)};
-  el.querySelector('.vtab').onclick=e=>{const x=e.target.closest('button');if(x)this.stp.go(ST.findIndex(s=>s[0]===+x.dataset.b))};
-  el.querySelector('.vsc .arrow').onclick=()=>this.stp.go(1)},
- unmount(){this.stp&&this.stp.stop()}});
+  // 17/12 (Barto): a riquadri come le altre pagine: manifesto, vision, mission; il clic apre il pannello con la spiegazione
+  const TX=[MAN.map(m=>m[1]).join(''),VIS.map(v=>v[0]).join(' '),MIS.map(v=>v[0]).join(' ')];
+  const TL=[{t:'Il manifesto di oggi',k:0,prev:`<p class="vtp man">«${TX[0]}»</p>`},{t:'La nostra vision',k:1,prev:`<p class="vtp">${TX[1]}</p>`},{t:'La nostra mission',k:2,prev:`<p class="vtp">${TX[2]}</p>`}];
+  el.innerHTML=`<div class="wrap vsw">${P.hd(P.kick('conclusioni/vision'),'Mission e vision','Il manifesto con cui Danese si presenta oggi guarda indietro, non dice dove andare e non usa mai la parola «editore». Dalle constatazioni proponiamo, al suo posto, una vision e una mission. Tocca un riquadro per il dettaglio.')}<div class="vsg"></div><p class="s mkd">Manifesto: danesemilano.com. Vision e mission sono una nostra proposta.</p></div>`;
+  el.querySelector('.vsg').innerHTML=P.tiles(TL,3);const g=el.querySelector('.vsg .tgr');g.classList.add('vstg');P.fitTiles(g,3,1);
+  const body=[`<p>Alla fine dell’analisi siamo tornati al punto di partenza: il manifesto con cui Danese si presenta oggi. <mark>Non funziona per tre ragioni.</mark></p><ol class="vno">${NOTE.map(([t,x])=>`<li><b>${t}</b>${x}</li>`).join('')}</ol>`,
+   `<p>La vision è <mark>la direzione</mark> che un’azienda si dà per il futuro. La nostra ha due metà.</p><ol class="vno">${VIS.map(v=>`<li><b>${v[1]}</b>${v[2].replace(/<\/?p>/g,'')}</li>`).join('')}</ol>`,
+   `<p>La mission dice <mark>che cosa fa l’azienda ogni giorno</mark> per seguire quella direzione.</p><p>Qui Danese torna a definirsi <mark>un editore</mark>, che sceglie autori diversi e pubblica oggetti d’uso quotidiano legati ai temi di oggi.</p><p>Rispetto al manifesto, vision e mission guardano avanti, dicono dove andare e rimettono al centro il lavoro dell’editore.</p>`];
+  P.bindTiles(el.querySelector('.vsg'),TL,t=>P.panel(`<div class="ecp csp"><div class="ect"><p class="kick">mission e vision · ${t.k+1} di 3</p><h2>${t.t}</h2>${body[t.k]}</div><div class="ecv vbig"><p class="vlab">${BL[t.k][0]}</p><p class="vtx${t.k?'':' man'}">${t.k?'':'«'}${TX[t.k]}${t.k?'':'»'}</p></div></div>`,'ecopan cspan'))},
+ unmount(){}});
 
 // ---------- mercato ----------
 P.sec('analisi/mercato',{label:'Mercato',
