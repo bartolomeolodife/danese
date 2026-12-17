@@ -722,3 +722,5 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .chi2 .chb p{margin:0;max-width:none;text-align:left;font:600 clamp(22px,2.2vw,34px)/1.18 var(--sans)}
 .chi2 .chb p.chs{font:400 clamp(15px,1.15vw,18px)/1.5 var(--sans);color:#222;max-width:46ch;margin:0}
 @media(max-width:860px){.chi2 .chb{grid-template-columns:1fr;gap:14px}.chi.chi2{height:auto;min-height:calc(100vh - var(--top,90px) - 16px)}}
+/* 17/12 (Barto): nel manifesto le parti evidenziate in grassetto, senza blocco nero */
+.man1 mark{background:none;color:#000;font-weight:700;padding:0}
