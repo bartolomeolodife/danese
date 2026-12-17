@@ -81,7 +81,7 @@ P.sec('analisi/taglio',{label:'Il taglio del 2017',
   m.innerHTML=h+'</div><div class="blobs"></div>'+P.axes()+'<svg class="tga" viewBox="0 0 700 700" preserveAspectRatio="none"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0442a"/></marker></defs><line id="al" stroke="#e0442a" stroke-width="4" marker-end="url(#ah)"/></svg><div class="cx" id="c0" style="--cc:#aaa"><i></i></div><div class="cx" id="c1"><i></i></div>';m.dataset.maxn=Math.max(...Object.values(cells).map(L=>L.length));
   const pts=P.$$('.pt',m);setTimeout(()=>P.fit(m),60);
   m.addEventListener('pointerover',e=>{const t=e.target.closest('.pt');if(t){const[i,s]=ALL[+t.dataset.j];P.tip(e,P.itemTip(i)+(s==='t'?'<br>tolta nel 2017':s==='a'?'<br>arrivata dal 2017':''))}});m.addEventListener('pointerout',P.untip);
-  m.addEventListener('click',e=>{const t=e.target.closest('.pt');if(t){const[i,s]=ALL[+t.dataset.j];P.open(i,s==='t'?'Danese, fuori catalogo dal 2017':'Danese Milano')}});
+  m.addEventListener('click',e=>{const t=e.target.closest('.pt');if(t){const[i,s]=ALL[+t.dataset.j];P.scheda(i,s==='t'?'Danese, fuori catalogo dal 2017':'Danese Milano')}});
   const pos=(c,L)=>{const[x,y]=P.cent(L);c.style.left=(x+3.5)/7*100+'%';c.style.top=(3.5-y)/7*100+'%';return[(x+3.5)*100,(3.5-y)*100]};
   const arts=P.$$('.tg .txt article',el),dots=P.$$('.tg .prog button',el);
   const go=k=>{this.k=k;arts.forEach((a,j)=>a.classList.toggle('on',j===k));dots.forEach((d,j)=>d.classList.toggle('on',j===k));el.querySelector('.arrow').style.opacity=k?0:1;
@@ -127,7 +127,7 @@ P.sec('analisi/prodotti',{label:'Prodotti Danese',
   const show=i=>{const v=String(i.v).split('').map(Number);pvi.innerHTML=`<div class="pvp">${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}" alt="">`:''}</div><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),(i.g.categoria||[]).join(', ')].filter(Boolean).join(' · '))}</p><div class="vb">${P.VAL.map(([k,n,c],j)=>`<span style="color:${c};font-weight:700">${n}</span><i><s style="width:${v[j]/3*100}%;background:${c}"></s></i><b>${v[j]}</b>`).join('')}</div>`};
   pvi.innerHTML=pvHint;
   its.addEventListener('pointerover',e=>{const t=e.target.closest('[data-n]');if(t&&P.BY[t.dataset.n])show(P.BY[t.dataset.n])});
-  its.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&P.BY[t.dataset.n])P.open(P.BY[t.dataset.n])});
+  its.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&P.BY[t.dataset.n])P.scheda(P.BY[t.dataset.n])});
   const cellsOf=L=>{const c={};L.forEach(i=>{const k=P.xy(i.v).join(',');(c[k]=c[k]||[]).push(i)});return c};
   const gv=i=>st.G?((i.g[st.G])||[]):[];
   const draw=()=>{P.$$('[data-k="view"] .chip',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));P.$$('[data-k="G"] .chip',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.G));
