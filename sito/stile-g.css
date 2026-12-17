@@ -826,3 +826,5 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .mk3n .sbtn:hover{background:#000;color:#fff}
 @media(max-width:860px){.mk3{height:auto}.mk3a{grid-template-columns:1fr}.mk3num li{grid-template-columns:1fr}.mkx{grid-template-columns:1fr;grid-template-rows:auto}.mkx .ax{display:none}.mkch{height:auto}}
 .mk3n .sbtn[hidden]{display:none}
+/* 17/12 (Barto): il sottotitolo sotto il titolo di ogni pagina ha corpo e larghezza del ritocco fatto sui designer */
+@media(min-width:861px){html.st-g .view .hd>div>p:not(.kick){width:49.767vw;max-width:none;font-size:1.123vw;line-height:1.15}}
