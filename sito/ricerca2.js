@@ -20,11 +20,13 @@ const fig=(src,cap,cls='')=>`<figure class="vi ${cls}"><img src="${src}" alt="${
 const grid=(L,cols,cls='')=>`<div class="vg ${cls}" style="--c:${cols}">${L.map(([s,c])=>fig(s,c)).join('')}</div>`;
 
 // pannello di dettaglio (16/12, Ale: pagine pulite, poche informazioni; al clic si apre tutto il dettaglio)
-P.panel=(html,cls='')=>{P.closePanel();const d=document.createElement('div');d.className='dpan '+cls;d.setAttribute('role','dialog');
+P.panel=(html,cls='',stack)=>{if(!stack)P.closePanel();const d=document.createElement('div');d.className='dpan '+cls+(stack?' stk':'');d.setAttribute('role','dialog');
  d.innerHTML=`<div class="dpb"><button type="button" class="dpx" aria-label="chiudi">×</button><div class="dpc">${html}</div></div>`;
  document.body.append(d);document.body.classList.add('dpo');
- d.onclick=e=>{if(e.target===d||e.target.closest('.dpx'))P.closePanel()};P.bind(d,P.BY);
- P._pk=e=>{if(e.key==='Escape')P.closePanel()};addEventListener('keydown',P._pk);
+ const shut=()=>{if(stack){d.remove();removeEventListener('keydown',pk)}else P.closePanel()};
+ d.onclick=e=>{if(e.target===d||e.target.closest('.dpx')===d.querySelector('.dpx')&&e.target.closest('.dpx'))shut()};P.bind(d,P.BY);
+ const pk=e=>{if(e.key==='Escape'&&[...document.querySelectorAll('.dpan')].pop()===d){e.stopImmediatePropagation();shut()}};
+ if(stack)addEventListener('keydown',pk,true);else{P._pk=e=>{if(e.key==='Escape'&&document.querySelectorAll('.dpan').length===1)P.closePanel()};addEventListener('keydown',P._pk)}
  if(!P.reduce)d.querySelector('.dpb').animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
  d.querySelector('.dpx').focus();return d};
 P.closePanel=()=>{if(P._onClose){try{P._onClose()}catch(e){}P._onClose=null}P.$$('.dpan').forEach(x=>x.remove());document.body.classList.remove('dpo');P._pk&&removeEventListener('keydown',P._pk);P.untip&&P.untip()};
@@ -34,7 +36,7 @@ P.mini=i=>P.panel(`<div class="mini"><figure><img src="${P.IX[i.n]?'mappe/img/'+
 P.scheda=(i,brand)=>{const v=String(i.v||i.voti||'').split('').map(Number),sc=P.IX[i.n]?'mappe/img/'+P.IX[i.n]:P.pic(i),ph=i.p||sc,uff=!!i.p;
  P.panel(`<div class="mini sch"><figure class="${uff?'uff':''}"><img src="${P.esc(ph)}" alt="${P.esc(i.n)}" referrerpolicy="no-referrer" onerror="if(this.dataset.f!=='1'){this.dataset.f='1';this.parentNode.classList.remove('uff');this.src='${P.esc(sc)}'}"></figure><div><p class="s">${P.esc(brand||'Danese Milano')}</p><h2>${P.esc(i.n)}</h2><p class="sdes">${P.esc([P.des(i),P.year(i)].filter(Boolean).join(' · '))}</p>
   <div class="gpvb">${P.VAL.map(([k,n],j)=>`<span>${n}</span><i><s style="width:${(v[j]||0)/3*100}%"></s></i><b>${v[j]||0}</b>`).join('')}</div>
-  ${i.d?`<p class="dsb">${P.esc(i.d)}</p>`:i.i?`<p class="dsb">${P.esc(i.i)}</p>`:''}${i.u&&!i.s?`<a class="sbtn" href="${P.esc(i.u)}" target="_blank" rel="noopener">vedi sul sito ufficiale <b>↗</b></a>`:''}<p class="s">${uff?'Foto e descrizione: danesemilano.com. ':''}Voti: nostra lettura.</p></div></div>`,'minip');};
+  ${i.d?`<p class="dsb">${P.esc(i.d)}</p>`:i.i?`<p class="dsb">${P.esc(i.i)}</p>`:''}${i.u&&!i.s?`<a class="sbtn" href="${P.esc(i.u)}" target="_blank" rel="noopener">vedi sul sito ufficiale <b>↗</b></a>`:''}<p class="s">${uff?(brand&&!/^Danese/.test(brand)?'Foto e descrizione: sito di '+P.esc(brand)+'. ':'Foto e descrizione: danesemilano.com. '):''}Voti: nostra lettura.</p></div></div>`,'minip',!!document.querySelector('.dpan'));};
 // griglia di riquadri che entra nella finestra senza scorrere (lato del quadrato = il più grande che sta)
 P.fitTiles=(g,cols,rows)=>{if(!g)return;const f=()=>{g.style.width='';if(innerWidth<=860)return;const W=g.clientWidth,H=innerHeight-g.getBoundingClientRect().top-16,s=Math.min(W/cols,H/rows);g.style.width=Math.floor(s*cols)+'px'};requestAnimationFrame(f);addEventListener('resize',f)};
 // griglia di riquadri: ogni riquadro ha titolo e anteprima, al clic apre il pannello

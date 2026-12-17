@@ -828,3 +828,8 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .mk3n .sbtn[hidden]{display:none}
 /* 17/12 (Barto): il sottotitolo sotto il titolo di ogni pagina ha corpo e larghezza del ritocco fatto sui designer */
 @media(min-width:861px){html.st-g .view .hd>div>p:not(.kick){width:49.767vw;max-width:none;font-size:1.123vw;line-height:1.15}}
+/* 17/12 (Barto): via il titoletto numerato sopra il titolo di ogni pagina */
+html.st-g .view .kick{display:none!important}
+.cpall{margin:0}.hd .cpall .sbtn{display:inline-flex;align-items:center;gap:14px;border:1px solid #000;padding:0 0 0 14px;font:700 13px/1 var(--sans);text-transform:uppercase;color:#000;text-decoration:none;white-space:nowrap}
+.hd .cpall .sbtn b{border-left:1px solid #000;padding:12px 14px;font-weight:400}.hd .cpall .sbtn:hover{background:#000;color:#fff}
+.dpan.stk{z-index:160;background:rgba(255,255,255,.6)}

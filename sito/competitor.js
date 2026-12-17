@@ -54,7 +54,7 @@ P.sec('analisi/competitor',{label:'Competitor',
  // 17/12 (Barto): pagina a riquadri come la Ricerca; un marchio apre il pannello con scheda, mappa e ruota
  tiles(el){const{CO}=this.C,self=this;
   const T=CO.map(a=>({t:a.name,k:'b:'+a.id,prev:`<span class="cpl">${P.logo(a.id,a.name)}</span>`}));
-  el.innerHTML=`<div class="wrap cpt">${P.hd(P.kick('analisi/competitor'),'I concorrenti','Abbiamo confrontato Danese con otto marchi vicini per tipo di oggetti o per valori: per ognuno abbiamo rilevato i prezzi e dato i voti a ogni prodotto, con lo stesso metodo usato per Danese. Tocca un riquadro per il dettaglio.')}<div class="cpw"></div></div>`;
+  el.innerHTML=`<div class="wrap cpt">${P.hd(P.kick('analisi/competitor'),'I concorrenti','Abbiamo confrontato Danese con otto marchi vicini per tipo di oggetti o per valori: per ognuno abbiamo rilevato i prezzi e dato i voti a ogni prodotto, con lo stesso metodo usato per Danese. Tocca un riquadro per il dettaglio.',`<p class="cpall"><a class="sbtn" href="#/analisi/competitor/tutti/mappa/confronta">confronta tutti i marchi <b>→</b></a></p>`)}<div class="cpw"></div></div>`;
   el.querySelector('.cpw').innerHTML=P.tiles(T,4);const g=el.querySelector('.cpw .tgr');g.classList.add('cpgr');P.fitTiles(g,4,2);
   P.bindTiles(el.querySelector('.cpw'),T,t=>self.brand(CO.find(a=>a.id===t.k.slice(2))))},
  brand(a){if(!a)return;const{dan,ALL}=this.C,A=this.st(a),Dn=this.st(dan);
@@ -103,10 +103,10 @@ P.sec('analisi/competitor',{label:'Competitor',
   if(P.flipRect&&!P.reduce){const r0=P.flipRect,r1=bv.getBoundingClientRect();bv.style.transformOrigin='0 0';bv.style.transform=`translate(${r0.left-r1.left}px,${r0.top-r1.top}px) scale(${r0.width/r1.width})`;bv.style.opacity=.3;bv.getBoundingClientRect();bv.style.transition='transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s';bv.style.transform='none';bv.style.opacity=1}
   P.flipRect=null;
   if(v==='ruota'){const R=this.rings(a),wd=fb.querySelector('.wheel'),tb=fb.querySelector('.wt');let on=null;const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
-   P.wheel(wd,R,{c1:a.name,c2:'filo nero: Danese',onRing:sel,onItem:p=>P.open(p,a.name),hover:1,sel:()=>on,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
+   P.wheel(wd,R,{c1:a.name,c2:'filo nero: Danese',onRing:sel,onItem:p=>P.scheda(p,a.name),hover:1,sel:()=>on,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
   let G='categoria';const off={categoria:new Set(),designer:new Set()},mp=fb.querySelector('.mp'),lg=fb.querySelector('.leg'),pvi=fb.querySelector('.pvi'),BY=Object.fromEntries(a.items.map(i=>[i.n,i]));
   mp.addEventListener('pointerover',e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])pvi.innerHTML=P.pvHTML(BY[t.dataset.n],a.name)});
-  mp.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])P.open(BY[t.dataset.n],a.name)});
+  mp.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])P.scheda(BY[t.dataset.n],a.name)});
   const gv=i=>G==='categoria'?[i.cd]:i.g.designer;
   const draw=()=>{P.$$('[data-g]',fb).forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===G));const vals={};a.items.forEach(i=>gv(i).forEach(v=>v&&(vals[v]=(vals[v]||0)+1)));
    const keys=Object.keys(vals).sort((x,y)=>G==='categoria'?P.CATORD.indexOf(x)-P.CATORD.indexOf(y):vals[y]-vals[x]),cm={};keys.forEach((k,j)=>cm[k]=G==='categoria'?P.catCol(k):(j<11?P.PAL[j+1]||P.PAL[0]:'#c4c4c4'));
@@ -119,7 +119,7 @@ P.sec('analisi/competitor',{label:'Competitor',
   fb.querySelector('.bs').onclick=e=>{const x=e.target.closest('[data-a]');if(x){e.preventDefault();const O=off[G];if(x.dataset.a==='all')O.clear();else P.$$('.leg [data-v]',fb).forEach(b=>O.add(b.dataset.v));draw();return}const b=e.target.closest('.leg button');if(b){const O=off[G];O.has(b.dataset.v)?O.delete(b.dataset.v):O.add(b.dataset.v);draw()}};
   draw()},
  confronta(el,from,kind){const{ALL}=this.C,st=P.S('cmp',{on:null,from:null,cats:new Set(P.CATORD),view:'pallini'});
-  if(st.from!==from||!st.on){st.on=new Set(['danese',from]);st.from=from}
+  if(st.from!==from||!st.on){st.on=new Set(from==='tutti'?ALL.map(a=>a.id):['danese',from]);st.from=from}
   const isMap=kind==='mappa';
   el.innerHTML=`<div class="wrap cfr${isMap?'':' cfrw'}"><div class="cxl"><p class="kick">${P.kick('analisi/competitor')}</p><h1 class="cxt">${isMap?'Confronta le mappe':'Confronta i prezzi'}</h1>
     <p class="cxh">marchi <a href="#" id="ba">tutti</a> <a href="#" id="bn">solo Danese</a></p><div class="lgrid" id="cb">${ALL.map(a=>`<button type="button" class="lbt" data-b="${a.id}" title="${P.esc(a.name)}" style="--bc:${a.col}">${P.logo(a.id,a.name)}<span class="nb" data-nb="${a.id}"></span></button>`).join('')}</div>
@@ -134,7 +134,7 @@ P.sec('analisi/competitor',{label:'Competitor',
    ALL.forEach(a=>{const s=el.querySelector(`[data-nb="${a.id}"]`);if(s)s.textContent=a.items.filter(i=>st.cats.has(i.cd)).length});
    if(!isMap){const R=sets.sort((x,y)=>(y.id==='danese')-(x.id==='danese')).map(s=>P.ring(s.name,s.col,s.items,{bold:s.id==='danese'}));
     cm.innerHTML='<div class="wheel"></div>';const wd=cm.querySelector('.wheel'),tb=el.querySelector('#ct');let k0=null;const sel=k=>{k0=k0===k?null:k;P.dimRings(wd,k0);P.wtable(tb,R,k0)};
-    P.wheel(wd,R,{c1:st.cats.size===8?'tutte le categorie':st.cats.size===1?[...st.cats][0]:st.cats.size+' categorie',c2:'prezzo d’ingresso',onRing:sel,onItem:p=>P.open(p,(ALL.find(a=>a.id===(p.brand||'danese'))||{}).name),hover:1,sel:()=>k0,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
+    P.wheel(wd,R,{c1:st.cats.size===8?'tutte le categorie':st.cats.size===1?[...st.cats][0]:st.cats.size+' categorie',c2:'prezzo d’ingresso',onRing:sel,onItem:p=>P.scheda(p,(ALL.find(a=>a.id===(p.brand||'danese'))||{}).name),hover:1,sel:()=>k0,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
    const note=el.querySelector('#cnote');note.innerHTML=st.view==='pallini'?(sets.length===1?'un solo marchio acceso: colori per <b>categoria</b>':'più marchi accesi: colori per <b>marchio</b>'):st.view==='macchie'?'macchie: dove si addensano i prodotti di ogni marchio; Danese è il contorno nero':'baricentri: il punto medio di ogni marchio';
    if(st.view==='macchie'){cm.innerHTML=P.blob(sets.map(s=>s.id==='danese'?{...s,line:1,col:'#000'}:s),{size:600,fs:13,lw:2.2});return}
    const S=600,pad=18,c=(S-2*pad)/7;let s=P.blob([],{size:S,fs:13}).replace('</svg>','');
@@ -145,7 +145,7 @@ P.sec('analisi/competitor',{label:'Competitor',
     L.forEach(([t,i],j)=>{s+=`<circle class="cp" cx="${(x0+(j%kk)*(r*2+1)).toFixed(1)}" cy="${(y0+Math.floor(j/kk)*(r*2+1)).toFixed(1)}" r="${r.toFixed(2)}" fill="${one?P.catCol(i.cd):t.col}" data-t="${t.id}" data-i="${P.esc(i.n)}"/>`})}
    cm.innerHTML=s+'</svg>'};
   if(isMap){cm.addEventListener('pointerover',e=>{const t=e.target.closest('circle[data-i]');if(t){const a=ALL.find(x=>x.id===t.dataset.t),i=a.items.find(x=>x.n===t.dataset.i);pvi.innerHTML=P.pvHTML(i,a.name)}});
-   cm.addEventListener('click',e=>{const t=e.target.closest('circle[data-i]');if(t){const a=ALL.find(x=>x.id===t.dataset.t);P.open(a.items.find(x=>x.n===t.dataset.i),a.name)}})}
+   cm.addEventListener('click',e=>{const t=e.target.closest('circle[data-i]');if(t){const a=ALL.find(x=>x.id===t.dataset.t);P.scheda(a.items.find(x=>x.n===t.dataset.i),a.name)}})}
   el.querySelector('#cb').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;st.on.has(b.dataset.b)?st.on.delete(b.dataset.b):st.on.add(b.dataset.b);draw()};
   el.querySelector('#ba').onclick=e=>{e.preventDefault();st.on=new Set(ALL.map(a=>a.id));draw()};el.querySelector('#bn').onclick=e=>{e.preventDefault();st.on=new Set(['danese']);draw()};
   el.querySelector('#cc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(st.cats.size===8){st.cats=new Set([c])}else st.cats.has(c)?st.cats.delete(c):st.cats.add(c);if(!st.cats.size)st.cats=new Set(P.CATORD);draw()};
