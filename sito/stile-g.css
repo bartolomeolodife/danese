@@ -857,3 +857,5 @@ html.st-g .back .dal,html.st-g .fwd .dar{width:22px;height:12px}
 html.st-g .vbig .vtx{max-width:32ch}
 /* 17/12 (Barto): tolta la banda degli anni sopra la storia */
 html.st-g .view .tlbar{display:none!important}
+/* 17/12 (Barto): manifesto senza i due sottotitoli sotto il titolo */
+.man1 .onel>p.s,.man1 .onel>.mleg{display:none}
