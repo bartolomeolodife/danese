@@ -661,3 +661,17 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .ecopan .ecof{grid-template-columns:minmax(0,1fr) clamp(240px,20vw,300px);height:auto}.ecopan .ecof .wheel{height:min(72vh,680px);width:100%;max-height:none;aspect-ratio:auto}
 .ecopan .ecv .globe{width:100%;aspect-ratio:1.2;max-height:76vh}
 @media(max-width:860px){.ecopan .ecof{grid-template-columns:1fr}.ecopan .ecof .wheel{height:auto;aspect-ratio:1}}
+/* 17/12 (Barto): ruote e mappamondo quasi a schermo intero nella tendina di economia */
+.dpan.ecopan{padding:2vh 1.5vw}
+.dpan.ecopan .dpb{max-width:none;min-height:96vh;box-sizing:border-box;padding:28px 28px 22px}
+.ecopan .ecp{grid-template-columns:minmax(260px,24vw) minmax(0,1fr);gap:clamp(20px,2vw,36px);align-items:center;min-height:calc(96vh - 50px)}
+.ecopan .ect p{font-size:14px;line-height:1.5}
+.ecopan .ecof{grid-template-columns:minmax(0,1fr) clamp(240px,19vw,300px);align-items:center}
+.ecopan .ecof .wheel{height:calc(96vh - 60px);max-height:none;width:100%}
+.ecopan .ecv .globe{width:100%;height:calc(96vh - 60px);aspect-ratio:auto;max-height:none}
+@media(max-width:860px){.ecopan .ecp{grid-template-columns:1fr;min-height:0}.ecopan .ecof{grid-template-columns:1fr}.ecopan .ecof .wheel{height:auto;aspect-ratio:1}.ecopan .ecv .globe{height:auto;aspect-ratio:1}}
+.ecopan.ecw .ecp{grid-template-columns:minmax(300px,30vw) minmax(0,1fr)}
+.ecopan.ecw .ecof{display:block}
+.ecopan.ecw .ecof .wheel{height:calc(96vh - 60px);width:100%}
+.ecopan.ecw .ect p{font-size:13.5px;line-height:1.45}
+.ecopan .ewt{margin-top:18px}.ecopan .ewt .wt{width:100%}
