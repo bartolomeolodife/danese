@@ -639,3 +639,7 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .cq .dgc{position:static}.cq{position:relative}
 .tgp .asvg{width:78%;height:auto}
 .mqa{width:min(62%,180px);margin:4px auto 16px}.mqa .asvg{width:100%;height:auto;display:block}
+
+/* metodo: croce e disegni come nel libro (17/12) */
+.tgp .xsvg{width:62%;height:auto}.mqa .xsvg{width:100%;height:auto;display:block}
+.mdis{margin:auto 0 0;display:flex;flex-direction:column;gap:10px;padding-top:18px}.mdis span{display:flex;align-items:flex-end;justify-content:center;height:clamp(110px,15vw,210px)}.mdis span img{display:block;max-height:100%;height:auto}.mdis figcaption{font:400 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:.02em;text-align:center}.mdis figcaption b{font-weight:700}
