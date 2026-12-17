@@ -852,3 +852,5 @@ html.st-g .view .kick{display:none!important}
 .txn button{display:inline-flex;align-items:center;gap:8px}
 html.st-g .back .dal,html.st-g .fwd .dar{width:22px;height:12px}
 .sbtn .dar,.sbtn .dal{width:20px;height:11px}
+/* 17/12 (Barto): manifesto in una sola colonna più larga, interlinea più stretta */
+.man1 .oner{column-count:1;max-width:min(100%,56vw);line-height:1.4}
