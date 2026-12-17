@@ -855,3 +855,5 @@ html.st-g .back .dal,html.st-g .fwd .dar{width:22px;height:12px}
 /* 17/12 (Barto): manifesto in una sola colonna più larga, interlinea più stretta */
 .man1 .oner{column-count:1;max-width:min(100%,56vw);line-height:1.4}
 html.st-g .vbig .vtx{max-width:32ch}
+/* 17/12 (Barto): tolta la banda degli anni sopra la storia */
+html.st-g .view .tlbar{display:none!important}
