@@ -775,3 +775,15 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .dpan.txpan .dpb{max-width:760px}.txd .kick{font:400 13px/1 var(--sans);color:#464646;margin:0 0 8px}.txd .b{font:600 22px/1.3 var(--sans);margin:0 0 14px}.txd p{font:400 16px/1.55 var(--sans)}
 .txn{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #000;margin-top:22px;padding-top:12px}.txn button{border:0;background:none;font:700 13px/1 var(--sans);text-transform:uppercase;cursor:pointer;padding:6px 0}.txn button:hover{text-decoration:underline}
 .vbig .vtx{text-transform:none;letter-spacing:-.01em}
+/* 17/12 (Barto): tendina del marchio con schede mappa / ruota / prezzi / baricentro / macchie */
+.cbp{grid-template-columns:minmax(280px,.75fr) minmax(0,2fr)}
+.cbr{display:flex;flex-direction:column;min-height:calc(96vh - 60px)}
+.cbt{flex-wrap:wrap;gap:16px;border-bottom:.25px solid #000;padding-bottom:8px;margin-bottom:6px}
+.cbc{font:400 12px/1.3 var(--sans);color:#464646;margin:0 0 8px}
+.cbv{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;gap:24px}
+.cbv .cbm{height:calc(96vh - 150px);aspect-ratio:1;max-width:100%}
+.cbv>svg{height:calc(96vh - 150px);width:auto;max-width:100%}
+.cbv-ruota,.cbv-prezzi{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,20vw,300px);align-items:center}
+.cbv .wheel{height:calc(96vh - 150px);width:100%}.cbv .wheel svg{width:100%;height:100%}
+@media(max-width:860px){.cbv .cbm,.cbv>svg,.cbv .wheel{height:auto;width:100%}.cbv-ruota,.cbv-prezzi{grid-template-columns:1fr}}
+.cbv .cbm.sq{width:auto;height:calc(96vh - 150px);aspect-ratio:1;flex:none}

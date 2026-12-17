@@ -52,45 +52,34 @@ P.sec('analisi/competitor',{label:'Competitor',
   if(this.mode!=='tiles'){this.mode='tiles';this.tiles(el)}
   if(sub[0]){const a=this.C.CO.find(x=>x.id===sub[0]);if(a)this.brand(a)}},
  // 17/12 (Barto): pagina a riquadri come la Ricerca; un marchio apre il pannello con scheda, mappa e ruota
- tiles(el){const{CO,ALL,dan}=this.C,self=this;
-  const G=[['per catalogo',['alessi','seletti','fornasetti','qeeboo']],['per valori',['dhs','artek','vitra']],['prova del metodo',['ird']]];
-  const nm=id=>(ALL.find(a=>a.id===id)||{}).name||id;
-  const allRings=()=>ALL.map(a=>P.ring(a.name,a.col,a.items,{bold:a.id==='danese'}));
-  const bari=(S=600)=>{const pad=18,c=(S-2*pad)/7;let s=P.blob([],{size:S,fs:13}).replace('</svg>','');
-   ALL.forEach(t=>{const[x,y]=P.cent(t.items),X=pad+(x+3.5)*c,Y=pad+(3.5-y)*c,col=t.id==='danese'?'#000':t.col;s+=`<g stroke="${col}" stroke-width="2.4"><circle cx="${X}" cy="${Y}" r="8" fill="#fff"/><line x1="${X-13}" x2="${X+13}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y-13}" y2="${Y+13}"/></g><text x="${X+11}" y="${Y-10}" font-size="13" font-weight="700" fill="${col}">${P.esc(t.name)}</text>`});return s+'</svg>'};
-  const blobs=()=>P.blob(ALL.map(a=>a.id==='danese'?{...a,line:1,col:'#000'}:a),{size:600,fs:13,lw:2.2});
-  const T=[...CO.map(a=>({t:a.name,k:'b:'+a.id,prev:`<span class="cpl">${P.logo(a.id,a.name)}</span>`})),
-   {t:'Perché questi concorrenti',k:'perche',prev:`<div class="cpg">${G.map(([g,L])=>`<p><b>${g}</b>${L.map(nm).join(', ')}</p>`).join('')}</div>`},
-   {t:'I prezzi a confronto',k:'prezzi',prev:'<div class="wheel"></div>'},
-   {t:'I baricentri',k:'bari',prev:bari(300)},
-   {t:'Le mappe a confronto',k:'mappe',prev:blobs()}];
+ tiles(el){const{CO}=this.C,self=this;
+  const T=CO.map(a=>({t:a.name,k:'b:'+a.id,prev:`<span class="cpl">${P.logo(a.id,a.name)}</span>`}));
   el.innerHTML=`<div class="wrap cpt">${P.hd(P.kick('analisi/competitor'),'I concorrenti','Abbiamo confrontato Danese con otto marchi vicini per tipo di oggetti o per valori: per ognuno abbiamo rilevato i prezzi e dato i voti a ogni prodotto, con lo stesso metodo usato per Danese. Tocca un riquadro per il dettaglio.')}<div class="cpw"></div></div>`;
-  el.querySelector('.cpw').innerHTML=P.tiles(T,6);const g=el.querySelector('.cpw .tgr');g.classList.add('cpgr');P.fitTiles(g,6,2);
-  P.wheel(g.querySelector('[data-t="9"] .wheel'),allRings(),{small:1,c1:'tutti i marchi'});
-  const txt={perche:['Perché questi concorrenti',`<p>Abbiamo scelto i concorrenti in tre gruppi, secondo che cosa hanno in comune con Danese.</p><p>Alessi, Seletti, Fornasetti e Qeeboo sono <mark>concorrenti per catalogo</mark>: fanno oggetti dello stesso tipo.</p><p>Design House Stockholm, Artek e Vitra sono <mark>concorrenti per valori</mark>: per come si presentano e per gli obiettivi che dichiarano, sono vicini a Danese.</p><p>Italian Radical Design, che riunisce Gufram, Memphis e Meritalia, non è un concorrente ma <mark>una prova del metodo</mark>: sono marchi che ci aspettavamo sul lato ludico del quadrato, e se i voti li avessero messi altrove il metodo non avrebbe funzionato.</p>`],
-   prezzi:['I prezzi a confronto',`<p>Un anello per azienda, quello esterno è Danese. Si parte da 0 € in alto e si gira in senso orario fino a 35.000 €, il prezzo più alto che abbiamo trovato: La Cova di Gufram. Ogni tacca è un prodotto al suo prezzo d’ingresso; il cerchio bianco è la mediana.</p><p>Danese sta tutta nel primo tratto: <mark>la metà dei suoi oggetti costa meno di 275 €</mark>. Hanno una mediana più bassa Alessi (70 €), Seletti (106 €) e Design House Stockholm (190 €), vicina Fornasetti (300 €) e Qeeboo (399 €), più alta Artek (599 €), Vitra (703 €) e Italian Radical Design (3.530 €).</p>`,'#/analisi/competitor/alessi/ruota/confronta','confronta per categoria →'],
-   bari:['I baricentri',`<p>Per ogni marchio abbiamo calcolato il baricentro: la media delle posizioni di tutti i suoi oggetti sul quadrato. Tutti cadono nella metà bassa e verso destra, tra pratica e ludica: nessuno sta dalla parte dell’utopica o della critica.</p><p><mark>Danese è quello che si avvicina di più al centro</mark>, a meno di una casella di distanza. Artek e Design House Stockholm si allontanano verso la pratica, Vitra ancora più in basso; Alessi, Seletti, Fornasetti e Qeeboo verso la ludica, e Italian Radical Design è il più spostato di tutti in quella direzione.</p><p><span class="rl">L</span>Secondo noi il baricentro vicino al centro non significa che Danese sia neutra: significa che il suo catalogo tiene insieme tutti e quattro i valori, senza che uno prevalga sugli altri.</p>`,'#/analisi/competitor/alessi/mappa/confronta','confronta le mappe →'],
-   mappe:['Le mappe a confronto',`<p>Ogni macchia mostra dove si addensano i prodotti di un marchio sul quadrato dei valori; Danese è il contorno nero.</p><p>Le macchie dei concorrenti stanno quasi tutte <mark>tra la pratica e la ludica</mark>; quella di Danese è la più larga e tocca anche l’utopica e la critica.</p>`,'#/analisi/competitor/alessi/mappa/confronta','confronta le mappe →']};
-  P.bindTiles(el.querySelector('.cpw'),T,t=>{
-   if(t.k.startsWith('b:'))return self.brand(CO.find(a=>a.id===t.k.slice(2)));
-   const[h,b,lk,lt]=txt[t.k];
-   const pn=P.panel(`<div class="ecp cpp"><div class="ect"><p class="kick">i concorrenti</p><h2>${h}</h2>${b}${lk?`<p><a class="sbtn" href="${lk}">${lt.replace(' →','')} <b>→</b></a></p>`:''}<p class="s"><span class="rl">R</span>prezzi letti il 30/11/2026 · <span class="rl">L</span>voti nostri</p></div><div class="ecv cpv">${t.k==='perche'?`<div class="cpgb">${G.map(([g,L])=>`<section><h3>${g}</h3><div>${L.map(id=>`<button type="button" data-b="${id}">${P.logo(id,nm(id))}</button>`).join('')}</div></section>`).join('')}</div>`:t.k==='prezzi'?'<div class="eco ecof"><div class="wheel"></div><div><table class="wt sm"></table></div></div>':t.k==='bari'?bari(640):blobs()}</div></div>`,'ecopan cpan');
-   P.$$('a.sbtn',pn).forEach(x=>x.addEventListener('click',()=>P.closePanel()));
-   P.$$('[data-b]',pn).forEach(x=>x.onclick=()=>self.brand(CO.find(a=>a.id===x.dataset.b)));
-   if(t.k==='prezzi'){const R=allRings(),wd=pn.querySelector('.wheel'),tb=pn.querySelector('.wt');let on=null;const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
-    P.wheel(wd,R,{c1:'tutti i marchi',c2:'prezzo d’ingresso',onRing:sel,hover:1,sel:()=>on,onHover:P.hoverRow(tb),onItem:p=>{const a=ALL.find(x=>x.id===(p.brand||'danese'));P.scheda(p,a&&a.name)}});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)}}})},
- brand(a){if(!a)return;const{dan}=this.C,A=this.st(a),Dn=this.st(dan);
-  const pn=P.panel(`<div class="cbp"><div class="cbl"><div class="cbh">${P.logo(a.id,a.name)}</div><p class="sd">${P.esc(a.desc)}</p><p><b>Perché lo confrontiamo:</b> ${P.esc(a.why)}.</p>${a.com?`<p><b>Designer in comune con Danese:</b> ${P.esc(a.com)}</p>`:''}${P.VALBRAND[a.id]?`<p><b>Valori del brand:</b> ${P.VALBRAND[a.id].map(P.esc).join(', ')}.</p>`:''}
-    <dl class="cbn"><div><dt>famiglie</dt><dd>${A.n}<span>Danese ${Dn.n}</span></dd></div><div><dt>caselle su 49</dt><dd>${A.c}<span>Danese ${Dn.c}</span></dd></div><div><dt>prezzo mediano</dt><dd>${P.BOOKMED[a.id]?P.BOOKMED[a.id]+' €':P.eur(A.med)}<span>Danese 275 €</span></dd></div></dl>
-    <p class="cbb"><a class="sbtn" href="#/analisi/competitor/${a.id}/mappa/confronta">confronta le mappe <b>→</b></a> <a class="sbtn" href="#/analisi/competitor/${a.id}/ruota/confronta">confronta i prezzi <b>→</b></a></p>
+  el.querySelector('.cpw').innerHTML=P.tiles(T,4);const g=el.querySelector('.cpw .tgr');g.classList.add('cpgr');P.fitTiles(g,4,2);
+  P.bindTiles(el.querySelector('.cpw'),T,t=>self.brand(CO.find(a=>a.id===t.k.slice(2))))},
+ brand(a){if(!a)return;const{dan,ALL}=this.C,A=this.st(a),Dn=this.st(dan);
+  const grp=['alessi','seletti','fornasetti','qeeboo'].includes(a.id)?'per catalogo: fa oggetti dello stesso tipo di Danese':['dhs','artek','vitra'].includes(a.id)?'per valori: per come si presenta e per gli obiettivi che dichiara, è vicino a Danese':'prova del metodo: ci aspettavamo che stesse sul lato ludico del quadrato, e se i voti l’avessero messo altrove il metodo non avrebbe funzionato';
+  const mk=P.BOOKMED[a.id]||P.eur(A.med).replace(' €','');
+  // baricentri e macchie: solo Danese e il marchio
+  const two=[{...dan,col:'#000'},a];
+  const bari=()=>{const S=640,pad=18,c=(S-2*pad)/7;let s=P.blob([],{size:S,fs:13}).replace('</svg>','');
+   two.forEach(t=>{const[x,y]=P.cent(t.items),X=pad+(x+3.5)*c,Y=pad+(3.5-y)*c;s+=`<g stroke="${t.col}" stroke-width="2.6"><circle cx="${X}" cy="${Y}" r="9" fill="#fff"/><line x1="${X-15}" x2="${X+15}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y-15}" y2="${Y+15}"/></g><text x="${X+13}" y="${Y-12}" font-size="15" font-weight="700" fill="${t.col}">${P.esc(t.name)}</text>`});return s+'</svg>'};
+  const TABS=[['mappa','La mappa dei valori','colori per categoria · tocca un pallino'],['ruota','La ruota dei prezzi','per categoria · filo nero: Danese nella stessa categoria'],['prezzi','I prezzi con Danese','un anello per marchio, da 0 € in alto'],['bari','Il baricentro','la media delle posizioni dei prodotti'],['macchie','Le macchie','dove si addensano i prodotti; Danese è il contorno nero']];
+  const pn=P.panel(`<div class="cbp"><div class="cbl"><div class="cbh">${P.logo(a.id,a.name)}</div><p class="sd">${P.esc(a.desc)}</p><p><b>Perché lo confrontiamo:</b> ${grp}.</p>${a.com?`<p><b>Designer in comune con Danese:</b> ${P.esc(a.com)}</p>`:''}${P.VALBRAND[a.id]?`<p><b>Valori del brand:</b> ${P.VALBRAND[a.id].map(P.esc).join(', ')}.</p>`:''}
+    <dl class="cbn"><div><dt>famiglie</dt><dd>${A.n}<span>Danese ${Dn.n}</span></dd></div><div><dt>caselle su 49</dt><dd>${A.c}<span>Danese ${Dn.c}</span></dd></div><div><dt>prezzo mediano</dt><dd>${mk} €<span>Danese 275 €</span></dd></div></dl>
+    <p>Il baricentro di ${P.esc(a.name)} sta a ${P.f1(A.cen[0])} sull’asse critica–ludica e a ${P.f1(A.cen[1])} su quello pratica–utopica; quello di Danese a ${P.f1(Dn.cen[0])} e ${P.f1(Dn.cen[1])}, il più vicino al centro di tutti i marchi.</p>
+    <p class="cbb"><a class="sbtn" href="#/analisi/competitor/${a.id}/mappa/confronta">confronta con tutti i marchi <b>→</b></a></p>
     <p class="s"><span class="rl">R</span>prezzi: ${P.esc(a.fonte)}, letti il 30/11/2026 · <span class="rl">L</span>voti nostri${['alessi','fornasetti','artek','vitra','qeeboo'].includes(a.id)?', in prima versione':''}</p></div>
-   <figure class="cbf"><figcaption><b>La mappa dei valori</b><span>colori per categoria · tocca un pallino</span></figcaption><div class="cbm"></div></figure>
-   <figure class="cbf"><figcaption><b>La ruota dei prezzi</b><span>filo nero: Danese nella stessa categoria</span></figcaption><div class="wheel"></div></figure></div>`,'cbpan');
+   <div class="cbr"><nav class="vtab cbt">${TABS.map(([k,t],j)=>`<button type="button" data-v="${k}"${j?'':' class="on"'}>${t}</button>`).join('')}</nav><p class="cbc"></p><div class="cbv"></div></div></div>`,'cbpan');
   P.$$('a.sbtn',pn).forEach(x=>x.addEventListener('click',()=>P.closePanel()));
-  const BY=Object.fromEntries(a.items.map(i=>[i.n,i])),mp=pn.querySelector('.cbm');
-  P.dots(mp,a.items,{col:i=>P.catCol(i.cd),brand:a.name,nobind:true});setTimeout(()=>P.fit(mp),60);
-  mp.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])P.scheda(BY[t.dataset.n],a.name)});
-  P.wheel(pn.querySelector('.cbf .wheel'),this.rings(a),{small:1,c1:a.name,hover:1,onItem:p=>P.scheda(p,a.name)})},
+  const BY=Object.fromEntries(a.items.map(i=>[i.n,i])),cv=pn.querySelector('.cbv'),cap=pn.querySelector('.cbc'),self=this;
+  const show=v=>{P.$$('.cbt button',pn).forEach(b=>b.classList.toggle('on',b.dataset.v===v));cap.textContent=TABS.find(t=>t[0]===v)[2];cv.className='cbv cbv-'+v;
+   if(v==='mappa'){cv.innerHTML='<div class="cbm"></div>';const mp=cv.firstChild;P.dots(mp,a.items,{col:i=>P.catCol(i.cd),brand:a.name,nobind:true});setTimeout(()=>P.fit(mp),60);mp.onclick=e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])P.scheda(BY[t.dataset.n],a.name)}}
+   else if(v==='ruota'||v==='prezzi'){cv.innerHTML='<div class="wheel"></div><table class="wt sm"></table>';const R=v==='ruota'?self.rings(a):[P.ring('Danese','#000',dan.items,{bold:1}),P.ring(a.name,a.col,a.items)],wd=cv.querySelector('.wheel'),tb=cv.querySelector('.wt');let on=null;const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
+    P.wheel(wd,R,{c1:v==='ruota'?a.name:'Danese e '+a.name,c2:'prezzo d’ingresso',onRing:sel,hover:1,sel:()=>on,onHover:P.hoverRow(tb),onItem:p=>P.scheda(p,p.brand&&p.brand!=='danese'?a.name:'Danese Milano')});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)}}
+   else if(v==='bari')cv.innerHTML=bari();
+   else cv.innerHTML=P.blob(two.map(t=>t.id==='danese'?{...t,line:1}:t),{size:640,fs:13,lw:2.4})};
+  pn.querySelector('.cbt').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};show('mappa')},
  st(x){const pr=x.items.map(i=>i.prezzo).filter(p=>p>0);return{n:x.items.length,c:P.count(x.items),cen:P.cent(x.items),med:P.med(pr),np:pr.length}},
  rings(a){const{dan}=this.C,dr=c=>dan.items.filter(i=>i.cd===c&&i.prezzo>0).map(i=>i.prezzo).sort((x,y)=>x-y);
   return [P.ring('tutto '+a.name,a.col,a.items,{bold:1,ref:dan.items.map(i=>i.prezzo).filter(p=>p>0).sort((x,y)=>x-y)}),...P.CATORD.map(c=>P.ring(c,P.catCol(c),a.items.filter(i=>i.cd===c),{ref:dr(c)}))]},
