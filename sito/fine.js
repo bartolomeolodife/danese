@@ -40,15 +40,28 @@ P.sec('analisi/mercato',{label:'Mercato',
   const pct=v=>{if(!Array.isArray(v))return[v,/^\+/.test(v)?1:/^[−-]/.test(v)?-1:0];const d=Math.round((v[1]-v[0])/v[0]*100);return[(d>0?'+':'−')+Math.abs(d)+'%',Math.sign(d)]};
   const how=['','Crescono','Faticano','Crescono molto'],HC={1:'up',2:'up','-1':'dn'};
   const card=b=>{const[n,c]=pct(b[2]),ext=b[5][0]!=='#';return `<a class="mkc${b[0]==='Danese'?' me':''}" href="${b[5]}"${ext?' target="_blank" rel="noopener"':''}><span class="mkl">${b[1]&&P.LOGO&&P.LOGO[b[1]]?P.logo(b[1],b[0]):`<span class="wm">${P.esc(b[0])}</span>`}</span><b class="${c>0?'up':c<0?'dn':''}">${n}</b><span class="mkw">${P.esc(b[3])}</span><span class="mkt">${P.esc(b[4])}</span><span class="mks"><span class="rl">R</span>${P.esc(b[6])}</span></a>`};
-  el.innerHTML=`<section class="mkh"><p class="kick">${P.kick('analisi/mercato')} · dati letti il 3/12/2026</p><h1>Danese non pubblica le sue vendite. <mark>Guardiamo il mercato intorno.</mark></h1>
-    <div class="mkn"><a href="https://www.bain.com/insights/finding-a-new-longevity-for-luxury/" target="_blank" rel="noopener"><b>51 mld €</b><span>il design d’alta gamma per la casa nel mondo nel 2025, <mark>+1% soltanto</mark></span><i>Bain-Altagamma</i></a>
-     <a href="${BIP}" target="_blank" rel="noopener"><b>3,1 → 3,5</b><span>miliardi: luce e decorazione in Italia, 2025 → 2030</span><i>Bip 2026</i></a>
-     <a href="${BIP}" target="_blank" rel="noopener"><b>31%</b><span>dell’arredo in Italia si compra online, <mark>era il 14% nel 2018</mark></span><i>Bip 2026</i></a>
-     <a href="https://areapress.salonemilano.it/26_08_aprile_it/Nota_Economica_FederlegnoArredo_64a_edizione_Salone_del_Mobile_Milano.pdf" target="_blank" rel="noopener"><b>−28,5%</b><span>export di mobili verso gli USA, gennaio 2026 su 2024</span><i>FederlegnoArredo</i></a></div></section>
-   <section class="mkx"><div class="mkxh"><h2>Il mercato si divide in tre.</h2><p><span class="rl">L</span>Crescono <mark>chi sta in alto</mark> e <mark>chi sta in basso</mark>. Nel mezzo, dove sta Danese, quasi tutti perdono. Sono indizi, non prove: ogni numero porta alla sua fonte.</p></div>
-    ${L.map(([t,s,k,B])=>`<div class="mkr${k<0?' mid':''}"><header><h3>${t}</h3><p>${s}</p><p class="hw ${HC[k]}">${k<0?'↓':'↑'} ${how[k<0?2:k===1?1:3]}</p></header><div class="mkcs">${B.map(card).join('')}</div></div>`).join('')}
-    <p class="s"><span class="rl">L</span>Le percentuali sono calcolate da noi sui due valori scritti sotto, presi dalla fonte.</p></section>
-   <div class="wrap"><h2 class="h2b" style="margin-top:20px">La SWOT di Danese</h2><p class="lead">La sintesi di tutta l’analisi. Tocca un riquadro per aprirlo, o un incrocio per vedere da quali punti nasce.</p><div id="sw"></div></div>${P.nx('analisi/mercato')}`;
-  Promise.all([P.get('sito/swot.json'),P.get('prezzi.json'),P.get('mercato.json')]).then(([SW,PZ,M])=>P.swot(el.querySelector('#sw'),SW,PZ,M));
-  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.35});P.$$('.mkh,.mkxh,.mkr',el).forEach(x=>io.observe(x));this.io=io},
- unmount(){this.io&&this.io.disconnect()}});
+  const NUM=[['51 mld €','il design d’alta gamma per la casa nel mondo nel 2025, <mark>+1% soltanto</mark>','Bain-Altagamma','https://www.bain.com/insights/finding-a-new-longevity-for-luxury/'],
+   ['3,1 → 3,5 mld €','luce e decorazione in Italia, dal 2025 al 2030','Bip 2026',BIP],
+   ['31%','dell’arredo in Italia si compra online, <mark>era il 14% nel 2018</mark>','Bip 2026',BIP],
+   ['−28,5%','export di mobili verso gli USA, gennaio 2026 su gennaio 2024','FederlegnoArredo','https://areapress.salonemilano.it/26_08_aprile_it/Nota_Economica_FederlegnoArredo_64a_edizione_Salone_del_Mobile_Milano.pdf']];
+  const TXT=['Le aziende che vendono progetti grandi e contract, e i fondi che comprano aziende del settore, <mark>crescono</mark>.','È la fascia degli oggetti di design da 200 a 500 € in negozio, <mark>dove sta Danese</mark>: qui quasi tutti perdono ricavi o margini.','Gli oggetti piccoli, poco cari ed emotivi, da regalo e da collezione, <mark>crescono molto</mark>.'];
+  const line=b=>{const[n,c]=pct(b[2]);return `<li><span>${P.esc(b[0])}</span><b class="${c>0?'up':c<0?'dn':''}">${n}</b></li>`};
+  const SWN={S:'Forze',W:'Debolezze',O:'Opportunità',T:'Minacce'};
+  el.innerHTML=`<div class="wrap mkp">${P.hd(P.kick('analisi/mercato'),'Mercato e SWOT','Danese non pubblica le sue vendite: guardiamo il mercato intorno. Crescono la fascia alta e quella bassa; nel mezzo, dove sta Danese, quasi tutti perdono. Sotto, la SWOT. Tocca un riquadro per il dettaglio.')}<div class="mkg"></div><p class="s mkd">Dati letti il 3/12/2026. <span class="rl">R</span> dato da una fonte, <span class="rl">L</span> nostra lettura.</p></div>`;
+  Promise.all([P.get('sito/swot.json'),P.get('prezzi.json'),P.get('mercato.json')]).then(([SW,PZ,M])=>{
+   const {S,X,head}=P.swotData(SW,PZ,M);
+   const T=[{t:'Il mercato in numeri',k:'n',prev:`<div class="mkpn">${NUM.map(n=>`<p><b>${n[0]}</b><span>${n[1].replace(/<[^>]+>/g,'')}</span></p>`).join('')}</div>`},
+    ...L.map(([t,sub,k,B],j)=>({t:t+(k<0?' · Danese':''),k:'f'+j,prev:`<div class="mkpf${k<0?' mid':''}"><p class="hw">${k<0?'↓ faticano':k===1?'↑ crescono':'↑ crescono molto'}</p><p class="sb">${P.esc(sub)}</p><ul>${B.slice(0,6).map(line).join('')}</ul></div>`})),
+    ...'SWOT'.split('').map(l=>({t:SWN[l],k:l,prev:`<div class="mkps"><ol>${[1,2,3,4,5].map(n=>`<li><i>${l}${n}</i>${P.esc(head(S[l+n]||''))}</li>`).join('')}</ol></div>`}))];
+   el.querySelector('.mkg').innerHTML=P.tiles(T,4);const g=el.querySelector('.mkg .tgr');g.classList.add('mkt');P.fitTiles(g,4,2);
+   const sw=l=>{const tabs=`<nav class="vtab swt">${'SWOT'.split('').map(x=>`<button type="button" data-l="${x}"${x===l?' class="on"':''}>${SWN[x]}</button>`).join('')}<button type="button" data-l="X"${l==='X'?' class="on"':''}>Incroci</button></nav>`;
+    const body=l==='X'?`<h2>Gli incroci</h2><p class="lead2">Incrociando i punti nascono quattro indicazioni per il progetto. Ognuna dice da quali punti viene.</p><div class="swx">${X.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p><p class="s">da ${x[2].join(' · ')}</p></div>`).join('')}</div>`
+     :`<h2>${SWN[l]}</h2><ol class="swl">${[1,2,3,4,5].map(n=>`<li><i>${l}${n}</i><div>${S[l+n]||''}</div></li>`).join('')}</ol>`;
+    return `<div class="swp">${tabs}${body}<p class="s">Tolti i punti basati sulle classifiche dei più venduti, non attendibili.</p></div>`};
+   const open=(html,cls)=>{const pn=P.panel(html,cls);const nv=pn.querySelector('.swt');if(nv)nv.onclick=e=>{const b=e.target.closest('button');if(b)openSW(b.dataset.l)};return pn};
+   const openSW=l=>open(sw(l),'mkpan');
+   P.bindTiles(el.querySelector('.mkg'),T,t=>{
+    if(t.k==='n')return open(`<div class="mkn2"><p class="kick">il mercato in numeri</p><h2>Il design per la casa cresce poco</h2><p class="lead2">Il design d’alta gamma è fermo. Crescono la luce e la decorazione e la vendita online, mentre i dazi frenano l’export verso gli Stati Uniti.</p><div class="mknn">${NUM.map(n=>`<a href="${n[3]}" target="_blank" rel="noopener"><b>${n[0]}</b><span>${n[1]}</span><i><span class="rl">R</span>${n[2]}</i></a>`).join('')}</div></div>`,'mkpan');
+    if(t.k[0]==='f'){const j=+t.k[1],[tt,sub,k,B]=L[j];return open(`<div class="mkf2"><p class="kick">il mercato si divide in tre · ${j+1} di 3</p><h2>${tt}: ${P.esc(sub)}</h2><p class="lead2"><span class="rl">L</span>${TXT[j]} Sono indizi, non prove: ogni numero porta alla sua fonte.</p><div class="mkcs">${B.map(card).join('')}</div><p class="s"><span class="rl">L</span>Le percentuali sono calcolate da noi sui due valori scritti sotto, presi dalla fonte.</p></div>`,'mkpan')}
+    openSW(t.k)})})},
+ unmount(){}});

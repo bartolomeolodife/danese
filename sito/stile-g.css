@@ -353,7 +353,7 @@ html.st-g .tavcard .tc{display:none}
 /* 8/12 (Ale): titolo e logo al centro; quando gli oggetti tornano sulla mappa il titolo si fa da parte */
 .gctr{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(560px,86vw);text-align:center;border:0;background:none;padding:0;pointer-events:none;opacity:calc((1 - var(--ord,0)) * (1 - var(--zf,0)));transition:opacity .5s}
 .gctr .glogo{width:88px;display:block;margin:0 auto 20px}
-.gctr h1{font-size:clamp(30px,3.8vw,56px);line-height:1;margin:0 0 12px}
+.gctr h1{font-size:clamp(24px,2.5vw,38px);line-height:1;margin:0 0 12px}
 .gctr p{max-width:44ch;margin:0 auto 18px;background:rgba(255,255,255,.85)}
 .gctr .gstart{pointer-events:auto}
 @media(max-width:860px){.g3w{top:47%}.gctr .glogo{width:64px}}
@@ -683,3 +683,42 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .gctr{width:max-content;max-width:92vw}.gctr h1{white-space:nowrap}.gctr .glogo{width:100%;height:auto;margin:0 auto clamp(14px,2vw,28px)}
 @media(max-width:860px){.gctr .glogo{width:100%}}
 .chi p.chs{font:400 clamp(16px,1.3vw,20px)/1.5 var(--sans);letter-spacing:0;max-width:68ch;margin:24px 0 0;color:#222}
+/* 17/12 (Barto): Mercato e SWOT a riquadri, senza scorrere */
+.mkt .tgp{align-items:stretch;justify-content:flex-start;padding:7% 8%}
+.mkt .tgp>div{width:100%;display:flex;flex-direction:column;font-family:var(--sans)}
+.mkpn{justify-content:space-between}.mkpn p{margin:0;border-top:.25px solid #000;padding:7px 0 0;display:flex;flex-direction:column;gap:2px}.mkpn p:first-child{border-top:0;padding-top:0}
+.mkpn b{font:700 clamp(14px,1.25vw,19px)/1.1 var(--sans)}.mkpn span{font:400 11.5px/1.3 var(--sans);color:#464646;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mkpf .hw{font:700 13px/1 var(--sans);text-transform:uppercase;margin:0;color:var(--up)}.mkpf.mid .hw{color:var(--dn)}
+.mkpf .sb{font:400 12px/1.35 var(--sans);color:#464646;margin:6px 0 10px}
+.mkpf ul,.mkps ol{list-style:none;margin:0;padding:0}
+.mkpf li{display:flex;justify-content:space-between;gap:8px;font:400 12.5px/1 var(--sans);padding:6px 0;border-top:.25px solid #000}
+.mkpf li b{font-weight:700}.mkpf li b.up{color:var(--up)}.mkpf li b.dn{color:var(--dn)}
+.mkps li{display:flex;gap:10px;font:400 12.5px/1.3 var(--sans);padding:6px 0;border-top:.25px solid #000}.mkps li:first-child{border-top:0;padding-top:0}
+.mkps li i,.swl li>i{font-style:normal;font-weight:700;color:#999;min-width:20px}
+.mkp .mkd{margin-top:8px}
+.dpan.mkpan .dpb{max-width:min(1240px,94vw)}
+.mkpan .lead2{font:400 16px/1.5 var(--sans);max-width:70ch;margin:0 0 20px}
+.mkpan .kick{font:400 13px/1 var(--sans);color:#464646;margin:0 0 6px}
+.mknn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #000}
+.mknn a{display:flex;flex-direction:column;gap:8px;padding:16px 16px 14px 0;color:#000;text-decoration:none;border-right:.25px solid #000;padding-left:16px}.mknn a:first-child{padding-left:0}.mknn a:last-child{border-right:0}
+.mknn b{font:700 clamp(22px,2vw,30px)/1 var(--sans)}.mknn span{font:400 14px/1.45 var(--sans)}.mknn i{font-style:normal;font-size:12px;color:#464646;margin-top:auto;text-decoration:underline}
+.mkpan mark{background:#000;color:#fff;padding:0 .15em}
+.mkpan .mkcs{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border-top:1px solid #000;border-left:1px solid #000;margin-bottom:14px}
+.mkpan .mkc{opacity:1;transform:none}
+.mkpan .mkc b{font-size:clamp(22px,1.8vw,28px)}
+.swt{margin-bottom:24px;border-bottom:.25px solid #000;padding-bottom:10px}
+.swl{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid #000}
+.swl li{display:flex;gap:16px;padding:12px 0;border-bottom:.25px solid #000;font:400 15px/1.5 var(--sans)}
+.swl li small{display:block;font-size:12px;color:#464646;margin-top:4px}.swl li .rl{margin-right:6px}
+.swx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #000;border-left:1px solid #000;margin-bottom:16px}
+.swx>div{border-right:1px solid #000;border-bottom:1px solid #000;padding:16px 18px}
+.swx h3{font:700 16px/1 var(--sans);margin:0 0 8px}.swx p{font:400 15px/1.45 var(--sans);margin:0 0 6px}
+@media(max-width:860px){.mknn{grid-template-columns:1fr 1fr}.mknn a{border-bottom:.25px solid #000}.swx{grid-template-columns:1fr}}
+/* 17/12 (Barto): Chi è Danese = logo al centro, filetto, testi a bandiera a sinistra */
+.chi.chi2{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;padding:0 16px;height:calc(100vh - var(--top,90px) - 16px);min-height:0;box-sizing:border-box}
+.chi2 .chl{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.chi2 .chl img{width:clamp(150px,14vw,220px)}
+.chi2 .chb{border-top:.25px solid #000;padding:18px 0 20px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,72px);align-items:start}
+.chi2 .chb p{margin:0;max-width:none;text-align:left;font:600 clamp(22px,2.2vw,34px)/1.18 var(--sans)}
+.chi2 .chb p.chs{font:400 clamp(15px,1.15vw,18px)/1.5 var(--sans);color:#222;max-width:46ch;margin:0}
+@media(max-width:860px){.chi2 .chb{grid-template-columns:1fr;gap:14px}.chi.chi2{height:auto;min-height:calc(100vh - var(--top,90px) - 16px)}}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>impagina al volo · analisi danese 2026</title>
+<style>
+@font-face{font-family:Jost;font-weight:400;src:url(sito/font/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;src:url(sito/font/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:600;src:url(sito/font/jost-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:700;src:url(sito/font/jost-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#ececec;font:500 13px/1.3 Jost,Helvetica,sans-serif;color:#000}
+button,select,input{font:inherit}
+.bar{position:fixed;left:0;right:0;top:0;height:52px;background:#fff;border-bottom:1px solid #000;display:flex;align-items:center;gap:6px;padding:0 10px;z-index:10;overflow-x:auto;white-space:nowrap}
+.bar b.t{font-weight:700;text-transform:uppercase;margin-right:8px}
+.bar .sep{width:1px;height:26px;background:#000;margin:0 6px;flex:none}
+.bar button,.bar select,.bar label.btn{height:32px;border:1px solid #000;background:#fff;padding:0 10px;cursor:pointer;text-transform:lowercase;display:inline-flex;align-items:center;gap:4px;flex:none}
+.bar button:hover,.bar label.btn:hover{background:#000;color:#fff}
+.bar button.on{background:#000;color:#fff}
+.bar input[type=number]{width:58px;height:32px;border:1px solid #000;padding:0 6px}
+.bar .lab{color:#464646;font-size:12px}
+.wrap{position:absolute;top:52px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:20px}
+.stage{position:relative;background:#fff;box-shadow:0 0 0 1px #000;transform-origin:0 0;flex:none}
+.holder{position:relative}
+.grid{position:absolute;inset:0;pointer-events:none;display:none;padding:0 16px;gap:16px;grid-template-columns:repeat(12,1fr)}
+.grid i{background:rgba(255,0,80,.06);border-left:1px solid rgba(255,0,80,.18);border-right:1px solid rgba(255,0,80,.18)}
+.showgrid .grid{display:grid}
+.ghost{position:absolute;border:1px solid #000;pointer-events:none;opacity:.25;font:700 14px/1 Jost;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
+.el{position:absolute;cursor:move;user-select:none}
+.el.sel{outline:1px dashed #2747c4;outline-offset:0}
+.el .h{display:none;position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;background:#2747c4;cursor:nwse-resize}
+.el.sel .h{display:block}
+.el.txt{white-space:pre-wrap;word-wrap:break-word;line-height:1.2}
+.el.txt[contenteditable=true]{cursor:text;user-select:text;outline:2px solid #2747c4}
+.el.rule{background:#000}
+.el.box{border:1px solid #000}
+.el img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.help{position:fixed;right:10px;bottom:10px;background:#fff;border:1px solid #000;padding:10px 12px;font-size:12px;line-height:1.5;max-width:300px;z-index:9}
+.help b{text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;display:none;z-index:20}
+.guide{position:absolute;background:#ff0050;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b class="t">impagina</b>
+  <select id="tpl" title="pagina di partenza"><option value="chi">chi è Danese</option><option value="vuota">pagina vuota</option></select>
+  <span class="sep"></span>
+  <button data-add="titolo">+ titolo</button>
+  <button data-add="testo">+ testo</button>
+  <button data-add="filetto">+ filetto</button>
+  <button data-add="verticale">+ filetto verticale</button>
+  <button data-add="riquadro">+ riquadro</button>
+  <button data-add="logo">+ logo</button>
+  <label class="btn">+ immagine<input type="file" id="file" accept="image/*" hidden></label>
+  <span class="sep"></span>
+  <span class="lab">corpo</span><input type="number" id="fs" min="6" max="300" step="1" title="dimensione del testo in px (a 1440)">
+  <select id="fw" title="peso"><option value="400">regular</option><option value="500">medium</option><option value="600">semibold</option><option value="700">bold</option></select>
+  <button id="al" title="allineamento">bandiera sx</button>
+  <button id="up" title="maiuscolo">Aa</button>
+  <span class="lab">spessore</span><input type="number" id="sw" min="0.25" max="20" step="0.25" title="spessore del filetto in px">
+  <button id="dup">duplica</button>
+  <button id="del">elimina</button>
+  <span class="sep"></span>
+  <button id="gr">griglia 12</button>
+  <button id="sn" class="on">aggancia</button>
+  <button id="ph">telefono</button>
+  <span class="sep"></span>
+  <button id="reset">ricomincia</button>
+  <button id="copy">copia per Claude</button>
+</div>
+<div class="wrap"><div class="holder"><div class="stage" id="st"><div class="grid">${''}</div></div></div></div>
+<div class="help" onclick="this.remove()" title="clic per chiudere"><b>come si usa</b> · clic per chiudere<br>Trascina per spostare, quadratino blu per ridimensionare. Doppio clic su un testo per scriverlo. Frecce = 1 px (con Maiusc 10 px). Canc elimina. Quando ti piace: «copia per Claude» e incolla in chat (o manda uno screenshot).</div>
+<div class="toast" id="toast"></div>
+<script>
+const ST=document.getElementById('st');
+let W=1440,H=900,els=[],sel=null,snap=true,phone=false;
+const grid=ST.querySelector('.grid');grid.innerHTML='<i></i>'.repeat(12);
+const LS='impagina-v1';
+const id=()=>Math.random().toString(36).slice(2,8);
+const ghosts=()=>phone?[[16,16,44,44,'←'],[68,16,254,44,'chi è danese'],[330,16,44,44,'→']]:[[16,16,44,44,'←'],[490,16,460,44,'chi è danese'],[1305,16,119,44,'storia →']];
+const TPL={
+ chi:()=>phone?[
+  {t:'logo',x:120,y:200,w:150,h:150},
+  {t:'rule',x:16,y:560,w:358,h:.25},
+  {t:'text',x:16,y:578,w:358,h:120,fs:22,fw:600,tx:'Danese nasce a Milano nel 1957 da Bruno Danese e Jacqueline Vodoz con un’idea semplice: portare l’arte nella quotidianità delle persone.'},
+  {t:'text',x:16,y:710,w:358,h:100,fs:14,fw:400,tx:'Non è una fabbrica ma un editore di oggetti: come una casa editrice con i libri, sceglie gli autori, a cominciare da Bruno Munari ed Enzo Mari, ne cura la produzione e li pubblica con il suo marchio.'}]:[
+  {t:'logo',x:618,y:300,w:204,h:204},
+  {t:'rule',x:16,y:733,w:1408,h:.25},
+  {t:'text',x:16,y:752,w:780,h:110,fs:32,fw:600,tx:'Danese nasce a Milano nel 1957 da Bruno Danese e Jacqueline Vodoz con un’idea semplice: portare l’arte nella quotidianità delle persone.'},
+  {t:'text',x:860,y:752,w:450,h:110,fs:17,fw:400,tx:'Non è una fabbrica ma un editore di oggetti: come una casa editrice con i libri, sceglie gli autori, a cominciare da Bruno Munari ed Enzo Mari, ne cura la produzione e li pubblica con il suo marchio.'}],
+ vuota:()=>[]};
+function save(){try{localStorage.setItem(LS,JSON.stringify({tpl:tpl.value,phone,els}))}catch(e){}}
+function load(){try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j&&j.els){tpl.value=j.tpl||'chi';phone=!!j.phone;els=j.els;return true}}catch(e){}return false}
+function fit(){W=phone?390:1440;H=phone?844:900;ST.style.width=W+'px';ST.style.height=H+'px';const r=document.querySelector('.wrap').getBoundingClientRect(),k=Math.min((r.width-40)/W,(r.height-40)/H,1.2);ST.style.transform=`scale(${k})`;ST.parentNode.style.width=W*k+'px';ST.parentNode.style.height=H*k+'px';ST.dataset.k=k;
+ grid.style.padding=phone?'0 16px':'0 16px';grid.style.gridTemplateColumns=`repeat(${phone?4:12},1fr)`;grid.innerHTML='<i></i>'.repeat(phone?4:12);document.getElementById('ph').classList.toggle('on',phone)}
+function render(){ST.querySelectorAll('.el,.ghost').forEach(n=>n.remove());
+ ghosts().forEach(([x,y,w,h,t])=>{const g=document.createElement('div');g.className='ghost';Object.assign(g.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});g.textContent=t;ST.appendChild(g)});
+ els.forEach(e=>{const n=document.createElement('div');n.className='el '+(e.t==='text'?'txt':e.t==='rule'||e.t==='vrule'?'rule':e.t==='box'?'box':'img');n.dataset.id=e.id;
+  Object.assign(n.style,{left:e.x+'px',top:e.y+'px',width:e.w+'px',height:(e.t==='text'?'auto':e.h+'px'),minHeight:e.t==='text'?'10px':''});
+  if(e.t==='rule')n.style.height=Math.max(.25,e.h)+'px';if(e.t==='vrule')n.style.width=Math.max(.25,e.w)+'px';
+  if(e.t==='text'){n.textContent=e.tx;n.style.fontSize=e.fs+'px';n.style.fontWeight=e.fw;n.style.textAlign=e.al||'left';n.style.textTransform=e.up?'uppercase':'none';n.style.lineHeight=e.fs>24?1.15:1.45}
+  if(e.t==='logo'){n.innerHTML='<img src="danese-logo.svg" alt="">'}
+  if(e.t==='img'){n.innerHTML=`<img src="${e.src}" alt="">`}
+  const h=document.createElement('span');h.className='h';n.appendChild(h);
+  if(e.id===sel)n.classList.add('sel');ST.appendChild(n)});
+ tools();save()}
+const tpl=document.getElementById('tpl'),fs=document.getElementById('fs'),fw=document.getElementById('fw'),al=document.getElementById('al'),up=document.getElementById('up'),sw=document.getElementById('sw');
+const cur=()=>els.find(e=>e.id===sel);
+function tools(){const e=cur(),t=e&&e.t==='text',r=e&&(e.t==='rule'||e.t==='vrule');fs.disabled=fw.disabled=al.disabled=up.disabled=!t;sw.disabled=!r;
+ if(t){fs.value=e.fs;fw.value=e.fw;al.textContent={left:'bandiera sx',center:'centrato',right:'bandiera dx'}[e.al||'left'];up.classList.toggle('on',!!e.up)}
+ if(r)sw.value=e.t==='rule'?e.h:e.w}
+function add(t,extra={}){const c={titolo:{t:'text',fs:40,fw:700,up:1,tx:'Titolo'},testo:{t:'text',fs:16,fw:400,tx:'Testo. Doppio clic per scrivere.'},filetto:{t:'rule',w:600,h:.25},verticale:{t:'vrule',w:.25,h:400},riquadro:{t:'box',w:300,h:300},logo:{t:'logo',w:200,h:200}}[t]||{};
+ const e=Object.assign({id:id(),x:100,y:120,w:400,h:60},c,extra);els.push(e);sel=e.id;render()}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
+document.getElementById('file').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=400,h=Math.round(400*im.height/im.width);add('img',{t:'img',src:r.result,w,h})};im.src=r.result};r.readAsDataURL(f);ev.target.value=''};
+fs.oninput=()=>{const e=cur();if(e){e.fs=+fs.value||e.fs;render()}};fw.onchange=()=>{const e=cur();if(e){e.fw=+fw.value;render()}};
+al.onclick=()=>{const e=cur();if(!e)return;e.al={left:'center',center:'right',right:'left'}[e.al||'left'];render()};
+up.onclick=()=>{const e=cur();if(!e)return;e.up=!e.up;render()};
+sw.oninput=()=>{const e=cur();if(!e)return;const v=Math.max(.25,+sw.value||.25);if(e.t==='rule')e.h=v;else e.w=v;render()};
+document.getElementById('dup').onclick=()=>{const e=cur();if(!e)return;const c=Object.assign({},e,{id:id(),x:e.x+20,y:e.y+20});els.push(c);sel=c.id;render()};
+const del=()=>{els=els.filter(e=>e.id!==sel);sel=null;render()};document.getElementById('del').onclick=del;
+document.getElementById('gr').onclick=ev=>{ST.classList.toggle('showgrid');ev.target.classList.toggle('on')};
+document.getElementById('sn').onclick=ev=>{snap=!snap;ev.target.classList.toggle('on',snap)};
+document.getElementById('ph').onclick=()=>{phone=!phone;els=TPL[tpl.value]().map(e=>Object.assign({id:id()},e));sel=null;fit();render()};
+tpl.onchange=()=>{els=TPL[tpl.value]().map(e=>Object.assign({id:id()},e));sel=null;render()};
+document.getElementById('reset').onclick=()=>{els=TPL[tpl.value]().map(e=>Object.assign({id:id()},e));sel=null;render()};
+// trascinare e ridimensionare, con aggancio a margini, centro, colonne e altri elementi
+function lines(skip){const xs=[0,16,W/2,W-16,W],ys=[0,H/2,H,76];if(!phone){const cw=(W-32-11*16)/12;for(let i=0;i<12;i++){xs.push(16+i*(cw+16),16+i*(cw+16)+cw)}}
+ els.forEach(e=>{if(e.id===skip)return;const n=ST.querySelector(`[data-id="${e.id}"]`),h=n?n.offsetHeight:e.h;xs.push(e.x,e.x+e.w,e.x+e.w/2);ys.push(e.y,e.y+h,e.y+h/2)});return{xs,ys}}
+function clearG(){ST.querySelectorAll('.guide').forEach(g=>g.remove())}
+function guide(v,x){const g=document.createElement('div');g.className='guide';Object.assign(g.style,v?{left:x+'px',top:0,width:'1px',height:H+'px'}:{top:x+'px',left:0,height:'1px',width:W+'px'});ST.appendChild(g)}
+function snapv(v,arr,th){let b=null;arr.forEach(a=>{if(Math.abs(a-v)<th&&(b===null||Math.abs(a-v)<Math.abs(b-v)))b=a});return b}
+ST.addEventListener('pointerdown',ev=>{const n=ev.target.closest('.el');if(!n){sel=null;render();return}
+ if(n.isContentEditable)return;sel=n.dataset.id;const e=cur();ST.querySelectorAll('.el').forEach(x=>x.classList.toggle('sel',x===n));tools();
+ const k=+ST.dataset.k,sx=ev.clientX,sy=ev.clientY,ox=e.x,oy=e.y,ow=e.w,oh=e.h,rs=ev.target.classList.contains('h'),L=lines(e.id),th=6/k;
+ ev.preventDefault();
+ const mv=m=>{let dx=(m.clientX-sx)/k,dy=(m.clientY-sy)/k;clearG();
+  if(rs){let w=Math.max(e.t==='vrule'?.25:10,ow+dx),h=Math.max(e.t==='rule'?.25:10,oh+dy);if(e.t==='rule')h=oh;if(e.t==='vrule')w=ow;
+   if(e.t==='logo'||e.t==='img'){h=w*oh/ow}
+   if(snap&&!m.altKey){const s=snapv(e.x+w,L.xs,th);if(s!==null){w=s-e.x;guide(1,s)}}
+   e.w=Math.round(w*4)/4;e.h=Math.round(h*4)/4}
+  else{let x=ox+dx,y=oy+dy;const nh=n.offsetHeight;
+   if(snap&&!m.altKey){for(const [off] of [[0],[e.w/2],[e.w]]){const s=snapv(x+off,L.xs,th);if(s!==null){x=s-off;guide(1,s);break}}
+    for(const off of [0,nh/2,nh]){const s=snapv(y+off,L.ys,th);if(s!==null){y=s-off;guide(0,s);break}}}
+   e.x=Math.round(x);e.y=Math.round(y)}
+  n.style.left=e.x+'px';n.style.top=e.y+'px';n.style.width=e.w+'px';if(e.t!=='text')n.style.height=Math.max(.25,e.h)+'px'};
+ const upf=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',upf);clearG();render()};
+ addEventListener('pointermove',mv);addEventListener('pointerup',upf)});
+ST.addEventListener('dblclick',ev=>{const n=ev.target.closest('.el.txt');if(!n)return;const e=els.find(x=>x.id===n.dataset.id);n.contentEditable='true';n.querySelector('.h')&&n.querySelector('.h').remove();n.focus();
+ n.onblur=()=>{e.tx=n.innerText.replace(/\n$/,'');n.contentEditable='false';render()}});
+addEventListener('keydown',ev=>{if(document.activeElement&&(document.activeElement.isContentEditable||document.activeElement.tagName==='INPUT'))return;const e=cur();if(!e)return;
+ const s=ev.shiftKey?10:1,K={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[ev.key];
+ if(K){e.x+=K[0];e.y+=K[1];render();ev.preventDefault()}if(ev.key==='Delete'||ev.key==='Backspace'){del();ev.preventDefault()}});
+// esporta
+const toast=t=>{const d=document.getElementById('toast');d.textContent=t;d.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>d.style.display='none',2200)};
+document.getElementById('copy').onclick=()=>{const desc=els.map(e=>{const n=ST.querySelector(`[data-id="${e.id}"]`),h=n?n.offsetHeight:e.h;const o={tipo:{text:'testo',rule:'filetto',vrule:'filetto verticale',box:'riquadro',logo:'logo',img:'immagine'}[e.t],x:e.x,y:e.y,w:e.w,h:Math.round(h*4)/4,'x%':+(e.x/W*100).toFixed(1),'y%':+(e.y/H*100).toFixed(1),'w%':+(e.w/W*100).toFixed(1)};
+  if(e.t==='text')Object.assign(o,{corpo:e.fs,peso:e.fw,allineamento:e.al||'left',maiuscolo:!!e.up,testo:e.tx});if(e.t==='img')o.immagine='(caricata da Barto)';return o});
+ const out='IMPAGINAZIONE · pagina «'+tpl.options[tpl.selectedIndex].text+'» · '+(phone?'telefono 390×844':'computer 1440×900')+'\n'+JSON.stringify(desc,null,1);
+ (navigator.clipboard?navigator.clipboard.writeText(out):Promise.reject()).then(()=>toast('copiato: incollalo in chat'),()=>{const t=document.createElement('textarea');t.value=out;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('copiato: incollalo in chat')}catch(e){toast('copia non riuscita: fai uno screenshot')}t.remove()})};
+addEventListener('resize',fit);
+if(!load())els=TPL.chi().map(e=>Object.assign({id:id()},e));
+fit();render();
+</script>
+</body>
+</html>

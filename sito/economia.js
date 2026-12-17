@@ -81,7 +81,7 @@ P.globe=(wrap,W,ISO,M,onPick,onBack)=>{const cv=wrap.querySelector('canvas'),ctx
   stop(){run=false;cancelAnimationFrame(raf);ro.disconnect()}};
  return api};
 
-P.swot=(el,ST,PZ,M)=>{const D=P.D,FC=P.B.find(b=>b.id==='danese_fc').items,R=t=>`<span class="rl">${t}</span>`;
+P.swotData=(ST,PZ,M)=>{const D=P.D,FC=P.B.find(b=>b.id==='danese_fc').items,R=t=>`<span class="rl">${t}</span>`;
  const fond=D.filter(i=>(i.g.epoca||[]).includes('Fondatori (Mari, Munari)')),four=P.B.filter(b=>b.id!=='danese_fc'&&b.id!=='danese'&&['missione','progetto','informazione','euforia'].every(q=>b.items.some(i=>P.quad(i.v)===q))).map(b=>b.name);
  const pr=PZ.prodotti.filter(p=>p.prezzo>0),v=pr.map(p=>p.prezzo),a16=pr.find(p=>p.famiglia==='16 Animali'),eu=M.dealers.filter(d=>d.continente==='Europa').length,it=M.dealers.filter(d=>d.paese==='Italia').length;
  const MI=D.filter(i=>!P.isArt(i)&&P.quad(i.v)==='missione'),lamp=FC.filter(i=>(i.g.categoria||[]).includes('Lampade')).length;
@@ -96,6 +96,8 @@ P.swot=(el,ST,PZ,M)=>{const D=P.D,FC=P.B.find(b=>b.id==='danese_fc').items,R=t=>
   W5:`${R('R')}<b>Nessun conto proprio.</b> I conti sono quelli di Artemide S.p.A., in perdita nel 2024 (−1,3 milioni su 70,7). Delle ${FC.length} famiglie tolte dal 2017, ${lamp} erano lampade passate ad Artemide.<small><a href="https://topaziende.quotidiano.net/?p=156956" target="_blank" rel="noopener">Top Aziende (QN)</a></small>`});
  const Q=[['Forze','S'],['Debolezze','W'],['Opportunità','O'],['Minacce','T']],head=x=>(x.match(/<b>(.*?)<\/b>/)||['',''])[1].replace(/\.$/,'');
  const X=[['S + O','Il metodo di Mari e Munari per un oggetto piccolo che fa usare la testa.',['S1','S3','O2','O3']],['W + O','Una fascia di prezzo più bassa e un oggetto nel quadrante missione.',['W2','W4','O2']],['S + T','Contro il rischio museo: un oggetto nuovo per un problema di oggi.',['S1','S4','T3']],['W + T','Il mezzo del mercato soffre: la novità deve stare in un’altra fascia.',['W2','T1','T4']]];
+ return {S,Q,X,head}};
+P.swot=(el,ST,PZ,M)=>{const {S,Q,X,head}=P.swotData(ST,PZ,M);
  el.innerHTML=`<div class="swot">${Q.map(([t,l])=>`<section data-l="${l}"><h3>${t}<span>${l}</span></h3><p class="heads">${[1,2,3,4,5].map(n=>head(S[l+n]||'')).join(' · ')}</p><ol><div>${[1,2,3,4,5].map(n=>`<li id="sw-${l}${n}"><b style="font-size:11px;color:#999;margin-right:4px">${l}${n}</b>${S[l+n]||''}</li>`).join('')}</div></ol></section>`).join('')}</div>
   <div class="chips" style="margin-top:12px"><span class="s">incroci</span>${X.map((x,k)=>`<button class="chip" type="button" data-k="${k}">${x[0]}</button>`).join('')}</div><p id="swx" class="s" style="margin:8px 0 0;min-height:18px"></p>
   <p class="s"><span class="rl">L</span>Tolti i punti basati sulle classifiche dei più venduti, non attendibili.</p>`;

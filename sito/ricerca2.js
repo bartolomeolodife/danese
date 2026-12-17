@@ -43,7 +43,7 @@ P.bindTiles=(el,L,body)=>{el.querySelector('.tgr').onclick=e=>{const b=e.target.
 
 // ---------- 1.1 chi è Danese (16/12, Ale: solo il logo e la frase, grande) ----------
 P.sec('ricerca/danese',{label:'Chi è Danese',
- mount(el){el.innerHTML=`<section class="chi"><img src="danese-logo.svg" alt="Danese Milano"><p>Danese nasce a Milano nel 1957 da Bruno Danese e Jacqueline Vodoz con un’idea semplice: portare l’arte nella quotidianità delle persone.</p><p class="chs">Non è una fabbrica ma un editore di oggetti: come una casa editrice con i libri, sceglie gli autori, a cominciare da Bruno Munari ed Enzo Mari, ne cura la produzione e li pubblica con il suo marchio.</p></section>${P.nx('ricerca/danese')}`}});
+ mount(el){el.innerHTML=`<section class="chi chi2"><div class="chl"><img src="danese-logo.svg" alt="Danese Milano"></div><div class="chb"><p>Danese nasce a Milano nel 1957 da Bruno Danese e Jacqueline Vodoz con un’idea semplice: portare l’arte nella quotidianità delle persone.</p><p class="chs">Non è una fabbrica ma un editore di oggetti: come una casa editrice con i libri, sceglie gli autori, a cominciare da Bruno Munari ed Enzo Mari, ne cura la produzione e li pubblica con il suo marchio.</p></div></section>${P.nx('ricerca/danese')}`}});
 
 // ---------- 1.3 designer e icone (16/12, Ale: una sezione sola, prima i designer poi le icone) ----------
 P.ICONE=[['Cubo','Bruno Munari®, 1957','posacenere','cubo'],['16 Animali','Enzo Mari, 1957','puzzle','16-animali'],['Formosa','Enzo Mari, 1963','calendario perpetuo da parete','formosa'],['Timor','Enzo Mari, 1967','calendario perpetuo da tavolo','timor'],['Falkland','Bruno Munari®, 1964','lampada a sospensione','falkland']];
