@@ -27,7 +27,7 @@ P.panel=(html,cls='')=>{P.closePanel();const d=document.createElement('div');d.c
  P._pk=e=>{if(e.key==='Escape')P.closePanel()};addEventListener('keydown',P._pk);
  if(!P.reduce)d.querySelector('.dpb').animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.7,.2,1)'});
  d.querySelector('.dpx').focus();return d};
-P.closePanel=()=>{P.$$('.dpan').forEach(x=>x.remove());document.body.classList.remove('dpo');P._pk&&removeEventListener('keydown',P._pk);P.untip&&P.untip()};
+P.closePanel=()=>{if(P._onClose){try{P._onClose()}catch(e){}P._onClose=null}P.$$('.dpan').forEach(x=>x.remove());document.body.classList.remove('dpo');P._pk&&removeEventListener('keydown',P._pk);P.untip&&P.untip()};
 // scheda piccola di un prodotto: solo foto e descrizione (16/12 sera, Ale: niente voti prima di averli spiegati)
 P.mini=i=>P.panel(`<div class="mini"><figure><img src="${P.IX[i.n]?'mappe/img/'+P.IX[i.n]:P.pic(i)}" alt="${P.esc(i.n)}"></figure><div><h2>${P.esc(i.n)}</h2><p class="s">${P.esc([P.des(i),P.year(i),(i.g.categoria||[]).join(', ')].filter(Boolean).join(' · '))}</p>${i.d?`<p class="dsb">${P.esc(i.d)}</p>`:i.i?`<p class="dsb">${P.esc(i.i)}</p>`:''}<p class="s">Descrizione: scheda del prodotto, danesemilano.com.</p></div></div>`,'minip');
 // scheda prodotto (17/12, Barto): una foto sola, quella ufficiale ad alta qualità del sito Danese (se manca, lo scontorno), nome, designer e anno, voti, descrizione

@@ -1,37 +1,38 @@
 // economia Danese: due ruote nello spazio, mappamondo, SWOT
 P.sec('analisi/economia',{label:'Economia Danese',
- crumbs:sub=>{if(sub[0]==='ruota-categoria')return[['ruota per categoria','']];if(sub[0]==='ruota-valore')return[['ruota per valore','']];if(sub[0]==='mondo'&&sub[1])return[['rete di vendita','analisi/economia'],[P.ISONAME&&P.ISONAME[sub[1]]||sub[1],'']];return[]},
- mount(el,sub){Promise.all([P.get('prezzi.json'),P.get('mercato.json'),P.get('sito/world.json'),P.get('sito/iso.json'),P.get('sito/swot.json')]).then(([PZ,M,W,ISO,SW])=>{
-  const PR=PZ.prodotti.filter(p=>p.prezzo>0).map(p=>Object.assign({},P.BY[p.famiglia]||{},{n:p.famiglia,v:p.voti,prezzo:p.prezzo,cat:p.categoria,z:P.zona(p.x,p.y)})),pr=PR.map(p=>p.prezzo);
-  const D=M.dealers,paesi=new Set(D.map(d=>d.paese));
-  el.innerHTML=`<div class="wrap">${P.hd(P.kick('analisi/economia'),'Economia Danese','In questa sezione guardiamo dove si comprano gli oggetti Danese e quanto costano. Per ogni prodotto abbiamo cercato il prezzo d’ingresso, cioè il prezzo della versione più economica, IVA inclusa: lo abbiamo trovato per 135 prodotti su 180, sul negozio ufficiale e presso i rivenditori. Per la rete di vendita abbiamo usato l’elenco di rivenditori, agenti e distributori pubblicato sul sito di Danese. Ogni numero ha la sua fonte e la data della rilevazione; dove un dato manca, lo diciamo.')}
-   <div class="mk"><article><p class="big">${PR.length}<span class="s">/${P.D.length}</span></p>prodotti con un prezzo rilevato</article><article><p class="big">${P.eur(P.med(pr))}</p>prezzo d’ingresso mediano</article><article><p class="big">${pr.filter(x=>x<=100).length}</p>prodotti a 100 € o meno</article><article><p class="big">${D.length}</p>contatti di vendita in ${paesi.size} paesi</article></div>
-   <div class="rest"><h2 style="margin:34px 0 8px;font-size:20px">La rete di vendita</h2><div class="ctx c2"><p>Danese si vende quasi solo in Europa, e soprattutto in Italia. In modo diretto vende in due posti: lo showroom di Milano, in piazza San Nazaro in Brolo, e il negozio online. Tutto il resto passa da altri: sul suo sito Danese elenca 391 contatti in 37 paesi, fra rivenditori, agenti e distributori. Fuori dall’Europa ce ne sono solo 14, tra Nord America, Asia, Oceania e Cile; in Nord America tutti appartengono alla rete di Artemide, che lì distribuisce il marchio. I rivenditori sono negozi di arredamento e di design, grandi negozi online e tre bookshop di museo.</p><p>In Europa i contatti sono <mark>377 su 391</mark>; Italia (191), Germania (42), Svizzera (37) e Francia (33) da sole ne hanno 303. Sul mappamondo in nero i paesi con almeno un contatto: trascina per girarlo, tocca un paese.</p></div>
-   <div class="globe"><canvas aria-label="mappamondo della rete di vendita"></canvas><button class="chip gback" type="button">← tutto il mondo</button><div class="tot"><b>${D.length}</b>punti in ${paesi.size} paesi</div><div class="gp" aria-live="polite"></div><p class="hint">trascina · tocca un paese nero</p></div>
-   <p class="s" style="margin-top:6px"><span class="rl">R</span>rete dichiarata su danesemilano.com/contacts, letta il 28/11/2026 · prezzi: negozio ufficiale e rivenditori, IVA inclusa, 26–30/11/2026</p></div>
-   <h2 style="margin:34px 0 8px;font-size:20px">Le ruote dei prezzi</h2><div class="ctx c2"><p><b>Per categoria.</b> Il prezzo di un oggetto Danese dipende soprattutto da che cosa è: <mark>i mobili costano molto più degli oggetti</mark>. Librerie e carrelli hanno un prezzo mediano di 990 €, sedute e tavoli di 589 €, mentre gli oggetti per la scrivania si fermano a 113 €. Nella ruota ogni anello è una categoria, e quello esterno è tutto il catalogo. Si parte da 0 € in alto e si gira in senso orario fino a 3.000 €. Ogni tacca è un prodotto al suo prezzo d’ingresso; il colore è più scuro dove ci sono più prodotti allo stesso prezzo, e il cerchio bianco è la mediana, cioè il prezzo che divide i prodotti in due metà uguali. Hanno un prezzo 135 prodotti su 180: mancano soprattutto quelli contract e le novità 2025–2026. La metà costa meno di 275 €; si va dai 35 € di Ellice ai 2.960 € di Paros H.</p><p><b>Per valori.</b> Rispetto alle categorie, <mark>i valori cambiano poco il prezzo</mark>: le mediane delle aree vanno da 230 € dell’utopica a 295 € della ludica e della pratica. Cambia invece quanto si allargano i prezzi: gli oggetti utopici e quelli del progetto non superano i 430 €, mentre la ludica arriva ai 2.960 € di Paros H. La ruota usa gli stessi prezzi, divisi per le nove aree del quadrato dei valori. Critica e missione restano vuote: Petronio, l’unico prodotto nell’area della critica, non ha un prezzo, e nella missione non c’è nessun prodotto.</p></div><p class="s" style="margin:0 0 12px">Tocca una ruota per aprirla.</p><div class="sp"></div>
-</div>${P.nx('analisi/economia')}`;
-  // ruote
+ // 17/12 (Barto): impaginata come la Ricerca: tre riquadri (rete di vendita col mappamondo che gira, ruota per categoria, ruota per valori); al clic il pannello con il testo del libro (pp. 130–137) e la grafica grande
+ mount(el){Promise.all([P.get('prezzi.json'),P.get('mercato.json'),P.get('sito/world.json'),P.get('sito/iso.json')]).then(([PZ,M,W,ISO])=>{
+  const PR=PZ.prodotti.filter(p=>p.prezzo>0).map(p=>Object.assign({},P.BY[p.famiglia]||{},{n:p.famiglia,v:p.voti,prezzo:p.prezzo,cat:p.categoria,z:P.zona(p.x,p.y)}));
+  const D=M.dealers;P.ISONAME=Object.fromEntries(D.map(d=>[d.iso,d.paese]));
   const all=()=>P.ring('tutto il catalogo','#1b1b1b',PR,{bold:1});
-  const RINGS={'ruota-categoria':()=>[all(),...P.CATORD.map(c=>P.ring(c,P.catCol(c),PR.filter(p=>p.cat===c)))],'ruota-valore':()=>[all(),...P.ZONE.map(z=>P.ring(z[0],P.ZCOL[z[0]],PR.filter(p=>p.z===z[0]),{sub:P.QSUB[z[0]]||''}))]};
-  const items=[{key:'ruota-categoria',title:'Per categoria',sub:'8 anelli'},{key:'ruota-valore',title:'Per area di valore',sub:'9 anelli'}];
-  el.querySelector('.sp').classList.add('wheels');this.sp=P.space(el.querySelector('.sp'),items,{cols:2,
-   face:(it,f)=>{f.classList.add('wheel');P.wheel(f,RINGS[it.key](),{small:1,c1:'Danese',c2:it.title.toLowerCase()})},
-   full:(it,box)=>{const R=RINGS[it.key]();box.innerHTML=`<div class="eco ecof"><div class="wheel"></div><div><table class="wt sm"></table><p class="s" style="margin-top:10px">Tocca un anello o una riga per isolarlo; passa sulle tacche per i prodotti, cliccale per la scheda. Il cerchio bianco è la mediana. Il colore è più scuro dove i prezzi si addensano.</p>${it.key==='ruota-valore'?`<svg viewBox="0 0 140 140" width="120" style="margin-top:8px">${[-3,-2,-1,0,1,2,3].flatMap(y=>[-3,-2,-1,0,1,2,3].map(x=>`<rect x="${(x+3)*20}" y="${(3-y)*20}" width="19" height="19" fill="${P.ZCOL[P.zona(x,y)]}"/>`)).join('')}</svg><p class="s">le nove aree sulla mappa</p>`:''}</div></div>`;
-    const wd=box.querySelector('.wheel'),tb=box.querySelector('.wt');let on=null;
-    const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
-    P.wheel(wd,R,{c1:'Danese',c2:it.title.toLowerCase(),onRing:sel,onItem:p=>P.open(p),hover:1,sel:()=>on,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)}},
-   go:k=>P.go('analisi/economia/'+k)});
-  // mappamondo
-  P.ISONAME=Object.fromEntries(D.map(d=>[d.iso,d.paese]));
-  this.globe=P.globe(el.querySelector('.globe'),W,ISO,M,iso=>P.go('analisi/economia/mondo/'+iso),()=>P.go('analisi/economia'));
-  this.update(sub);P.setCrumbs();
+  const RINGS={cat:()=>[all(),...P.CATORD.map(c=>P.ring(c,P.catCol(c),PR.filter(p=>p.cat===c)))],val:()=>[all(),...P.ZONE.map(z=>P.ring(z[0],P.ZCOL[z[0]],PR.filter(p=>p.z===z[0]),{sub:P.QSUB[z[0]]||''}))]};
+  const SRCP='<span class="rl">R</span>prezzo d’ingresso = la versione più economica, IVA inclusa; negozio ufficiale e rivenditori, rilevati il 26–30/11/2026.';
+  const T=[
+   {k:'rete',t:'La rete di vendita',
+    tx:`<p>Danese si vende quasi solo in Europa, e soprattutto in Italia. In modo diretto vende in due posti: lo showroom di Milano, in piazza San Nazaro in Brolo, e il negozio online. Tutto il resto passa da altri: sul suo sito Danese elenca <mark>391 contatti in 37 paesi</mark>, fra rivenditori, agenti e distributori.</p><p>Fuori dall’Europa ce ne sono solo 14, tra Nord America, Asia, Oceania e Cile; in Nord America tutti appartengono alla rete di Artemide, che lì distribuisce il marchio. I rivenditori sono negozi di arredamento e di design, grandi negozi online e tre bookshop di museo.</p><p>In Europa i contatti sono <mark>377 su 391</mark>; Italia (191), Germania (42), Svizzera (37) e Francia (33) da sole ne hanno 303. Sul mappamondo in nero i paesi con almeno un contatto: trascinalo per girarlo, tocca un paese.</p>`,
+    src:'<span class="rl">R</span>rete dichiarata su danesemilano.com/contacts, letta il 28/11/2026.'},
+   {k:'cat',t:'La ruota dei prezzi per categoria',
+    tx:`<p>Il prezzo di un oggetto Danese dipende soprattutto da che cosa è: <mark>i mobili costano molto più degli oggetti</mark>. Librerie e carrelli hanno un prezzo mediano di 990 €, sedute e tavoli di 589 €, mentre gli oggetti per la scrivania si fermano a 113 €.</p><p>Nella ruota ogni anello è una categoria, e quello esterno è tutto il catalogo. Si parte da 0 € in alto e si gira in senso orario fino a 3.000 €. Ogni tacca è un prodotto al suo prezzo d’ingresso; il colore è più scuro dove ci sono più prodotti allo stesso prezzo, e il cerchio bianco è la mediana, cioè il prezzo che divide i prodotti in due metà uguali.</p><p>Hanno un prezzo 135 prodotti su 180: mancano soprattutto quelli contract e le novità 2025–2026. La metà costa meno di 275 €; si va dai 35 € di Ellice ai 2.960 € di Paros H.</p>`,src:SRCP},
+   {k:'val',t:'La ruota dei prezzi per valori',
+    tx:`<p>Rispetto alle categorie, <mark>i valori cambiano poco il prezzo</mark>: le mediane delle aree vanno da 230 € dell’utopica a 295 € della ludica e della pratica. Cambia invece quanto si allargano i prezzi: gli oggetti utopici e quelli del progetto non superano i 430 €, mentre la ludica arriva ai 2.960 € di Paros H.</p><p>La ruota usa gli stessi prezzi, divisi per le nove aree del quadrato dei valori. Critica e missione restano vuote: Petronio, l’unico prodotto nell’area della critica, non ha un prezzo, e nella missione non c’è nessun prodotto.</p>`,src:SRCP}];
+  const gHTML='<div class="globe"><canvas aria-label="mappamondo della rete di vendita"></canvas><span class="chip gback">← tutto il mondo</span><div class="tot"></div><div class="gp" aria-live="polite"></div><p class="hint">trascina · tocca un paese nero</p></div>';
+  el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('analisi/economia'),'Economia Danese','In questa sezione guardiamo dove si comprano gli oggetti Danese e quanto costano. Tocca un riquadro per vederlo nel dettaglio.')}
+   <div class="tgr ecg" style="--c:3">${T.map((t,i)=>`<button type="button" class="tgi" data-t="${i}"><span class="tgp">${t.k==='rete'?gHTML:'<span class="wheel"></span>'}</span><span class="tgt">${t.t}</span></button>`).join('')}</div></div>`;
+  const tiles=el.querySelectorAll('.tgi');
+  this.globe=P.globe(tiles[0].querySelector('.globe'),W,ISO,M,()=>{},()=>{});
+  ['cat','val'].forEach((k,i)=>P.wheel(tiles[i+1].querySelector('.wheel'),RINGS[k](),{small:1,c1:'Danese',c2:k==='cat'?'per categoria':'per valori'}));
+  P.fitTiles(el.querySelector('.ecg'),3,1);
+  P.bindTiles(el,T,(t,n)=>{
+   const head=`<p class="s">economia danese · ${n+1} di ${T.length}</p><h2>${t.t}</h2>${t.tx}<p class="s">${t.src}</p>`;
+   if(t.k==='rete'){const pn=P.panel(`<div class="ecp"><div class="ect">${head}</div><div class="ecv">${gHTML}</div></div>`,'ecopan');
+    let g;const pick=iso=>g.select(iso),back=()=>g.reset();g=P.globe(pn.querySelector('.globe'),W,ISO,M,pick,back);P._onClose=()=>g.stop();return}
+   const R=RINGS[t.k](),pn=P.panel(`<div class="ecp"><div class="ect">${head}</div><div class="ecv"><div class="eco ecof"><div class="wheel"></div><div><table class="wt sm"></table><p class="s" style="margin-top:10px">Tocca un anello o una riga per isolarlo; passa sulle tacche per i prodotti, cliccale per la scheda.</p></div></div></div></div>`,'ecopan');
+   const wd=pn.querySelector('.wheel'),tb=pn.querySelector('.wt');let on=null;
+   const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
+   P.wheel(wd,R,{c1:'Danese',c2:t.k==='cat'?'per categoria':'per valori',onRing:sel,onItem:p=>P.scheda?P.scheda(p):P.open(p),hover:1,sel:()=>on,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)}});
+  P.setCrumbs();
  })},
- update(sub){if(!this.sp)return;
-  if(sub[0]&&sub[0].startsWith('ruota'))this.sp.open(sub[0]);else this.sp.close();
-  if(sub[0]==='mondo'&&sub[1]){this.globe.select(sub[1]);P.$('.globe').scrollIntoView({behavior:P.reduce?'auto':'smooth',block:'center'})}else this.globe.reset();
-  },
- unmount(){this.globe&&this.globe.stop();this.sp=null}});
+ unmount(){this.globe&&this.globe.stop();P._onClose&&P._onClose();P._onClose=null}});
 
 P.globe=(wrap,W,ISO,M,onPick,onBack)=>{const cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d'),gp=wrap.querySelector('.gp'),bk=wrap.querySelector('.gback'),tot=wrap.querySelector('.tot'),hint=wrap.querySelector('.hint');
  const feats=topojson.feature(W,W.objects.countries).features,byId=Object.fromEntries(feats.map(f=>[f.id,f]));

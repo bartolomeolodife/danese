@@ -262,17 +262,5 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(location.hash&&location.hash!=='#/'&&!new URLSearchParams(location.search).has('diretto'))history.replaceState(null,'',location.pathname+location.search+'#/');
  P.render()});
 
-// 16/12 sera (Barto): arrivati in fondo alla pagina, sulla barra nera «passa a…», se si continua a scorrere si passa alla sezione dopo.
-// La barra si riempie mentre si spinge; serve un gesto deciso, così non si cambia pagina per sbaglio.
-(()=>{let acc=0,t=0,ty=null;const NEED=650;
- const bar=()=>{const L=P.$$('nav.next a');return L[L.length-1]};
- const atEnd=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-3;
- const busy=()=>document.querySelector('.dpan,.gintro,.glb:not([hidden]),.gmod:not([hidden])');
- const show=v=>{const a=bar();if(a)a.style.setProperty('--pull',Math.min(1,v/NEED))};
- const go=()=>{const a=bar();acc=0;show(0);if(a)location.hash=a.getAttribute('href')};
- addEventListener('wheel',e=>{if(e.deltaY<=0||busy()||!atEnd()||!bar()){if(acc){acc=0;show(0)}return}
-  acc+=Math.min(e.deltaY,120);show(acc);clearTimeout(t);t=setTimeout(()=>{acc=0;show(0)},450);if(acc>=NEED)go()},{passive:true});
- addEventListener('touchstart',e=>{ty=atEnd()&&!busy()&&bar()?e.touches[0].clientY:null},{passive:true});
- addEventListener('touchmove',e=>{if(ty==null)return;show(Math.max(0,(ty-e.touches[0].clientY)*4.5))},{passive:true});
- addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(d*4.5>=NEED)go();else show(0)});
- addEventListener('hashchange',()=>{acc=0})})();
+// 17/12 (Barto): tolti la barra nera «passa a…» in fondo alle pagine e il passaggio alla sezione dopo scorrendo; si va avanti con la freccia in alto.
+P.nx=()=>'';

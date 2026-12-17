@@ -632,7 +632,7 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .cq.nm,.cq.qd{justify-content:space-between}
 .cq.nm .dgn,.cq.qd .dgn{font:700 clamp(20px,2.1vw,34px)/1.05 var(--sans);letter-spacing:-.02em;text-transform:uppercase}
 .cq .dgc{font:500 11px/1.2 var(--sans);opacity:.6}
-.cq.qd{grid-column:span 2;aspect-ratio:2;background:#000;color:#fff}.cq.qd .dgc{opacity:.7}
+.cq.qd{grid-column:span 2;aspect-ratio:2;background:#fff;color:#000}.cq.qd .dgc{opacity:.6}
 .cq.w2{grid-column:span 2;aspect-ratio:2;justify-content:center}
 .cq.tx p{font:400 clamp(13px,1.02vw,16px)/1.5 var(--sans);margin:0 0 .7em}
 @media(max-width:860px){.mini,.m2{grid-template-columns:1fr}.m3,.mq4{grid-template-columns:1fr}.cng{grid-template-columns:1fr 1fr}.cq.tx{grid-column:span 2;aspect-ratio:auto}.cq.qd,.cq.w2{aspect-ratio:auto}}
@@ -646,3 +646,18 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 
 /* scheda prodotto con una foto sola (17/12) */
 .sch figure.uff img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}.sch .sdes{font:700 15px/1.3 var(--sans);margin:4px 0 16px}.sch .gpvb{margin:0 0 18px}.sch .dsb{font:400 15px/1.55 var(--sans)}
+
+/* economia rimpaginata (17/12) */
+.ecg .tgp{position:relative}.ecg .tgp .globe{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-height:none;border:0;background:none}.ecg .tgp .globe canvas{pointer-events:none}.ecg .tgp .globe .gp,.ecg .tgp .globe .gback,.ecg .tgp .globe .hint,.ecg .tgp .globe .tot{display:none}
+.ecg .tgp .wheel{display:block;width:86%;margin:auto}
+.dpan.ecopan .dpb{max-width:min(1400px,94vw)}
+.ecp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,3vw,48px);align-items:start}
+.ect h2{font:700 clamp(24px,2.3vw,36px)/1.05 var(--sans);text-transform:uppercase;letter-spacing:-.01em;margin:4px 0 16px}
+.ect p{font:400 15px/1.55 var(--sans);margin:0 0 .8em}.ect p.s{font-size:12px;color:#555;margin-top:14px}
+.ect mark{background:#000;color:#fff;padding:0 .15em}
+.ecv .globe{aspect-ratio:1.15;max-height:78vh;border:1px solid #000}
+.ecv .eco.ecof{margin:0}
+@media(max-width:860px){.ecp{grid-template-columns:1fr}}
+.ecopan .ecof{grid-template-columns:minmax(0,1fr) clamp(240px,20vw,300px);height:auto}.ecopan .ecof .wheel{height:min(72vh,680px);width:100%;max-height:none;aspect-ratio:auto}
+.ecopan .ecv .globe{width:100%;aspect-ratio:1.2;max-height:76vh}
+@media(max-width:860px){.ecopan .ecof{grid-template-columns:1fr}.ecopan .ecof .wheel{height:auto;aspect-ratio:1}}
