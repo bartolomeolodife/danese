@@ -724,3 +724,10 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 @media(max-width:860px){.chi2 .chb{grid-template-columns:1fr;gap:14px}.chi.chi2{height:auto;min-height:calc(100vh - var(--top,90px) - 16px)}}
 /* 17/12 (Barto): nel manifesto le parti evidenziate in grassetto, senza blocco nero */
 .man1 mark{background:none;color:#000;font-weight:700;padding:0}
+/* 17/12 (Barto, da impagina.html): filetto a tutta larghezza al 75% dell'altezza, testi uno sotto l'altro a sinistra */
+.chi.chi2{padding:0;height:calc(100vh - var(--top,90px));margin:0 calc(50% - 50vw);width:100vw}
+.chi2 .chl{padding-top:0}
+.chi2 .chb{display:block;min-height:25.3vh;padding:25px 5.4vw 20px;border-top:.25px solid #000}
+.chi2 .chb p{font:600 clamp(22px,2.22vw,34px)/1.15 var(--sans);max-width:72.9vw}
+.chi2 .chb p.chs{font:400 clamp(15px,1.18vw,18px)/1.45 var(--sans);max-width:63.2vw;margin-top:21px;color:#000}
+@media(max-width:860px){.chi2 .chb{padding:20px 16px}.chi2 .chb p,.chi2 .chb p.chs{max-width:none}}
