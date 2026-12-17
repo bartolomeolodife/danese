@@ -859,3 +859,11 @@ html.st-g .vbig .vtx{max-width:32ch}
 html.st-g .view .tlbar{display:none!important}
 /* 17/12 (Barto): manifesto senza i due sottotitoli sotto il titolo */
 .man1 .onel>p.s,.man1 .onel>.mleg{display:none}
+/* 17/12 sera (Barto): in alto a destra solo la freccia di Danese, senza il nome della pagina dopo */
+html.st-g .fwd .fwl{display:none!important}
+html.st-g .fwd{width:44px;min-width:0}html.st-g .fwd .fwa{border-left:0!important;margin:0 auto}
+/* «inizia il percorso» solo scritta, nel suo riquadro */
+.gstart b{display:none!important}.gstart{padding-right:22px!important}
+/* tavole tipologiche: un prodotto scontornato per categoria, come nelle icone */
+.tnames .tim{position:absolute;left:18%;right:18%;top:26%;width:64%;height:50%;object-fit:contain;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tnames .card:hover .tim,.tnames button:hover .tim{transform:scale(1.05)}

@@ -24,7 +24,7 @@ P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$(
  // se non tocchi niente per qualche secondo tornano al loro posto sulla mappa dei valori, uno dopo l'altro. Spazio in 3D: il mouse gira la vista, la rotella avanza.
  const ov=document.createElement('div');ov.className='gintro';
  ov.innerHTML=`<div class="g3"><div class="g3w"><div class="g3m"><div class="g3ax h"></div><div class="g3ax v"></div><span class="g3l t">utopica</span><span class="g3l b">pratica</span><span class="g3l l">critica</span><span class="g3l r">ludica</span><span class="g3q tl">missione</span><span class="g3q tr">progetto</span><span class="g3q bl">informazione</span><span class="g3q br">euforia</span></div><div class="g3o"></div></div></div>
-  <div class="gctr"><img class="glogo" src="danese-logo.svg" alt="Danese Milano"><h1>letta da vicino</h1><a class="gstart" href="#/ricerca/danese">inizia il percorso <b>→</b></a></div>
+  <div class="gctr"><img class="glogo" src="danese-logo.svg" alt="Danese Milano"><h1>letta da vicino</h1><a class="gstart" href="#/ricerca/danese">inizia il percorso</a></div>
   <div class="gtog"><a class="glib" href="libro/">consulta il libro</a></div>`;
  document.body.append(ov);document.body.classList.add('gcover');
  let raf=0;const off=()=>{if(P.parse().length){cancelAnimationFrame(raf);ov.remove();document.body.classList.remove('gcover');removeEventListener('hashchange',off)}};addEventListener('hashchange',off);
@@ -179,6 +179,8 @@ const g=el.querySelector('.srows'),bar=el.querySelector('.tlbar'),mod=el.querySe
 
 // ---------- tipologiche: le 8 tavole di Barto nello spazio ----------
 P.TCAT=['Ingresso e spazi comuni','Accessori per la tavola','Accessori vari','Scrivania e oggetti personali','Sedute e tavoli','Librerie e carrelli','Lampade','Edizioni d’arte'];
+// 17/12 (Barto): un prodotto scontornato per categoria nelle copertine delle tavole, come nelle icone
+P.TFOTO=['Sicilia','Bambù','Cubo','Timor','Abchair','Livorno','Bali','The Alphabet'];
 P.sec('ricerca/tipologiche',{label:'Tipologiche',
  crumbs:sub=>sub[0]?[[P.TCAT[+sub[0]-1]||'',`ricerca/tipologiche/${sub[0]}`]]:[],
  mount(el,sub){P.get('sito/tipologiche.json').then(T=>{this.T=T;
@@ -186,7 +188,7 @@ P.sec('ricerca/tipologiche',{label:'Tipologiche',
   const items=T.tav.map((t,k)=>({key:String(k+1),title:`${k+1} ${P.TCAT[k]}`,sub:`${t.rows.length} prodotti`,t}));
   // 16/12 sera (Ale): griglia fissa (niente «spazio | griglia»), copertina = nome della categoria impaginato come i designer
   const tsp=el.querySelector('.sp');tsp.classList.add('tavsp','griglia','tnames');this.sp=P.space(tsp,items,{cols:4,
-   face:(it,f)=>{f.innerHTML=`<span class="dgn"><i>${it.key}</i>${P.esc(P.TCAT[+it.key-1])}</span><span class="dgc">${it.sub}</span>`},
+   face:(it,f)=>{const ph=P.TFOTO[+it.key-1];f.innerHTML=`<span class="dgn"><i>${it.key}</i>${P.esc(P.TCAT[+it.key-1])}</span>${P.IX&&P.IX[ph]?`<img class="tim" src="mappe/img/${P.IX[ph]}" alt="${P.esc(ph)}">`:''}<span class="dgc">${it.sub}</span>`},
    full:(it,b)=>P.tavola(it.t,T,b),
    go:k=>P.go('ricerca/tipologiche/'+k)});
   tsp.querySelector('.sgt')?.remove();
