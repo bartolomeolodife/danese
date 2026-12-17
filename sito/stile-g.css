@@ -787,3 +787,6 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 .cbv .wheel{height:calc(96vh - 150px);width:100%}.cbv .wheel svg{width:100%;height:100%}
 @media(max-width:860px){.cbv .cbm,.cbv>svg,.cbv .wheel{height:auto;width:100%}.cbv-ruota,.cbv-prezzi{grid-template-columns:1fr}}
 .cbv .cbm.sq{width:auto;height:calc(96vh - 150px);aspect-ratio:1;flex:none}
+/* 17/12 (Barto): niente evidenziazioni nei testi delle pagine e delle tendine */
+.view mark,.dpan mark{background:none!important;color:inherit!important;padding:0!important;box-shadow:none!important}
+.view mark::before,.view mark::after,.dpan mark::before,.dpan mark::after{display:none!important}

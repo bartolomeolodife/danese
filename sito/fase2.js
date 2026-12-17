@@ -9,7 +9,7 @@ P.fmap=(items,o={})=>{const S=700,c=S/7,X=x=>(x+3.5)*c,Y=y=>(3.5-y)*c,cells={};
  const mx=o.max||Math.max(1,...Object.values(cells).map(L=>L.length));
  let s=`<svg class="fm" viewBox="-34 -34 ${S+68} ${S+68}" role="img" aria-label="${P.esc(o.label||'mappa dei valori')}">`;
  for(const k in cells){const[x,y]=k.split(',').map(Number),n=cells[k].length;
-  s+=`<g class="fc" data-k="${k}"><rect x="${X(x)-c/2+1}" y="${Y(y)-c/2+1}" width="${c-2}" height="${c-2}" fill="#ececec"/><circle cx="${X(x)}" cy="${Y(y)}" r="${Math.max(5,Math.sqrt(n/mx)*c*.46)}" fill="#000"/></g>`}
+  s+=`<g class="fc" data-k="${k}"><rect x="${X(x)-c/2+1}" y="${Y(y)-c/2+1}" width="${c-2}" height="${c-2}" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="${Math.max(5,Math.sqrt(n/mx)*c*.46)}" fill="#000"/></g>`}
  s+=`<line x1="0" y1="${S/2}" x2="${S}" y2="${S/2}" stroke="#000" stroke-width="1.5"/><line x1="${S/2}" y1="0" x2="${S/2}" y2="${S}" stroke="#000" stroke-width="1.5"/>
   <g class="fl"><text x="${S/2}" y="-14" text-anchor="middle">utopica</text><text x="${S/2}" y="${S+26}" text-anchor="middle">pratica</text>
   <text transform="translate(-14 ${S/2}) rotate(-90)" text-anchor="middle">critica</text><text transform="translate(${S+14} ${S/2}) rotate(90)" text-anchor="middle">ludica</text></g>`;
