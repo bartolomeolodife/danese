@@ -42,8 +42,21 @@ P.tiles=(L,cols)=>`<div class="tgr" style="--c:${cols}">${L.map((t,k)=>`<button 
 P.bindTiles=(el,L,body)=>{el.querySelector('.tgr').onclick=e=>{const b=e.target.closest('.tgi');if(b)body(L[+b.dataset.t],+b.dataset.t)}};
 
 // ---------- 1.1 chi è Danese (16/12, Ale: solo il logo e la frase, grande) ----------
+// 17/12 (Barto): in «Chi è Danese» le foto delle icone e della storia arrivano dal fondo verso chi guarda, dietro il logo
+P.chiFly=box=>{if(!box)return;const ic=['cubo','16-animali','formosa','timor','falkland','bambu','putrella','ponza','sumatra','elliott'].map(n=>({s:'mappe/img/'+n+'.webp',c:1}));
+ const st=[1,3,5,7,8,10,12,14,17,20,23,26,29,32,35,38,41,44,47,50,53,56,59,62,65].map(n=>({s:'storia/img/h'+n+'.jpg'}));
+ const L=[];for(let k=0;k<Math.max(ic.length,st.length);k++){if(st[k])L.push(st[k]);if(ic[k])L.push(ic[k])}
+ const f=document.createElement('div');f.className='chf';box.prepend(f);if(P.reduce)return;
+ let k=0;const D=10000,GAP=700;
+ const one=t0=>{const it=L[k++%L.length],im=document.createElement('img');im.src=it.s;im.alt='';im.className=it.c?'cut':'ph';
+  const a=Math.random()*Math.PI*2,r=.34+Math.random()*.2,x=Math.cos(a)*r*100,y=Math.sin(a)*r*70;
+  im.style.left=`calc(50% + ${x.toFixed(1)}%)`;im.style.top=`calc(50% + ${y.toFixed(1)}%)`;f.append(im);
+  const an=im.animate([{transform:'translate(-50%,-50%) translateZ(-2600px)',opacity:0},{opacity:0,offset:.25},{opacity:1,offset:.45},{opacity:1,offset:.82},{transform:'translate(-50%,-50%) translateZ(760px)',opacity:0}],{duration:D,easing:'cubic-bezier(.45,0,.85,.55)'});
+  if(t0)an.currentTime=t0;an.onfinish=()=>im.remove()};
+ for(let j=1;j<=13;j++)one(D-j*GAP);
+ const tick=()=>{if(!document.body.contains(f))return;one(0);setTimeout(tick,GAP)};setTimeout(tick,GAP)};
 P.sec('ricerca/danese',{label:'Chi è Danese',
- mount(el){el.innerHTML=`<section class="chi chi2"><div class="chl"><img src="danese-logo.svg" alt="Danese Milano"></div><div class="chb"><p>Danese nasce a Milano nel 1957 da Bruno Danese e Jacqueline Vodoz con un’idea semplice: portare l’arte nella quotidianità delle persone.</p><p class="chs">Non è una fabbrica ma un editore di oggetti: come una casa editrice con i libri, sceglie gli autori, a cominciare da Bruno Munari ed Enzo Mari, ne cura la produzione e li pubblica con il suo marchio.</p></div></section>${P.nx('ricerca/danese')}`}});
+ mount(el){el.innerHTML=`<section class="chi chi2"><div class="chl"><img src="danese-logo.svg" alt="Danese Milano"></div><div class="chb"><p>Danese nasce a Milano nel 1957 da Bruno Danese e Jacqueline Vodoz con un’idea semplice: portare l’arte nella quotidianità delle persone.</p><p class="chs">Non è una fabbrica ma un editore di oggetti: come una casa editrice con i libri, sceglie gli autori, a cominciare da Bruno Munari ed Enzo Mari, ne cura la produzione e li pubblica con il suo marchio.</p></div></section>${P.nx('ricerca/danese')}`;P.chiFly(el.querySelector('.chl'))}});
 
 // ---------- 1.3 designer e icone (16/12, Ale: una sezione sola, prima i designer poi le icone) ----------
 P.ICONE=[['Cubo','Bruno Munari®, 1957','posacenere','cubo'],['16 Animali','Enzo Mari, 1957','puzzle','16-animali'],['Formosa','Enzo Mari, 1963','calendario perpetuo da parete','formosa'],['Timor','Enzo Mari, 1967','calendario perpetuo da tavolo','timor'],['Falkland','Bruno Munari®, 1964','lampada a sospensione','falkland']];

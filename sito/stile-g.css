@@ -790,3 +790,10 @@ html.st-g .tavsp.tnames{margin-left:0;margin-right:0}
 /* 17/12 (Barto): niente evidenziazioni nei testi delle pagine e delle tendine */
 .view mark,.dpan mark{background:none!important;color:inherit!important;padding:0!important;box-shadow:none!important}
 .view mark::before,.view mark::after,.dpan mark::before,.dpan mark::after{display:none!important}
+/* 17/12 (Barto): foto che volano dal fondo dietro il logo di Chi è Danese */
+.chi2 .chl{position:relative;overflow:hidden}
+.chi2 .chl>img{position:relative;z-index:2}
+.chf{position:absolute;inset:0;perspective:900px;perspective-origin:50% 50%;transform-style:preserve-3d;pointer-events:none;z-index:1}
+.chf img{position:absolute;width:clamp(90px,9vw,150px);height:auto;will-change:transform,opacity}
+.chf img.ph{width:clamp(110px,11vw,180px)}
+.chi2 .chl>img{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 22px #fff)}
