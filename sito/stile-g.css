@@ -941,3 +941,4 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .txg .tgt{font-size:clamp(16px,1.5vw,24px);padding:14px 16px}.txp .n{display:none}
 .txg .tgt{font-size:clamp(14px,1.22vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1200px){.txg .tgt{white-space:normal}}
+.tnames .dgc{display:none}
