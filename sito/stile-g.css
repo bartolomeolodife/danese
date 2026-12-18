@@ -1040,3 +1040,13 @@ body.dpo .vlib{visibility:hidden}
 .ttop .tgp{flex:1;min-height:0;height:auto;padding:2% 8% 8%!important;aspect-ratio:auto!important}
 .ttop .tgp>*{max-height:100%}
 .ttop .tgp svg{max-height:100%;width:auto;max-width:100%}
+.ttop .tgt{font-size:clamp(17px,1.7vw,26px)}
+/* 18/12 Barto: scheda prodotto (analisi semiotica e altre) più grande */
+.dpan:has(.sch) .dpb{max-width:min(1500px,94vw);margin-top:4vh;padding:44px}
+.sch{gap:clamp(28px,3vw,56px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.sch figure{min-height:min(68vh,700px)}
+.sch h2{font-size:clamp(30px,2.6vw,46px)!important}
+.sch .sdes{font-size:clamp(16px,1.2vw,20px)!important}
+.sch .dsb,.sch p{font-size:clamp(16px,1.15vw,19px);line-height:1.5}
+.sch .gpvb{font-size:clamp(13px,1vw,16px)}
+@media(max-width:860px){.sch{grid-template-columns:1fr}.sch figure{min-height:0}.dpan:has(.sch) .dpb{padding:46px 16px 20px}}
