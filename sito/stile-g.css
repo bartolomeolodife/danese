@@ -937,3 +937,7 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 @media(max-width:860px){.dpan.full{padding:0}.dpan.full .dpb{height:auto;border:0}.pnx{top:auto;bottom:0;transform:none;position:sticky;margin-left:auto}}
 .dpan.full .dsi{min-height:0;min-width:0;overflow:hidden}
 .dpan.full .dsg{gap:0}.dpan.full .dsi{width:var(--ds,120px);height:var(--ds,120px);box-sizing:border-box}.dpan.full .dsi img{min-height:0;height:0;flex:1 1 0}
+/* 18/12 Barto: scenari e trend, titoli dei riquadri più grandi, senza numeri grigi */
+.txg .tgt{font-size:clamp(16px,1.5vw,24px);padding:14px 16px}.txp .n{display:none}
+.txg .tgt{font-size:clamp(14px,1.22vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1200px){.txg .tgt{white-space:normal}}
