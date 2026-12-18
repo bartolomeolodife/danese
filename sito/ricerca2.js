@@ -92,7 +92,7 @@ P.iconPanel=k=>{const[n,a,t,f]=P.ICONE[k],i=P.BY[n]||{},des=a.split(',')[0].repl
 P.sec('ricerca/designer',{label:'Designer',
  mount(el){const of=n=>P.D.filter(i=>(i.g.designer||[]).includes(n));
   el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/designer'),'Designer','Non sono tutti gli autori di Danese: sono i nove che abbiamo selezionato perché hanno più prodotti nel catalogo 2026 (più Giulio Iacchetti, direttore artistico dal 2019). Tocca un nome per la biografia e i prodotti.')}
-   <div class="dgr">${P.DES.map(([n])=>`<button type="button" class="dgi" data-d="${P.esc(n)}"><span class="dgn">${P.esc(n)}</span><span class="dgc">${of(n).length} prodotti</span></button>`).join('')}${'<span class="dge"></span>'.repeat((5-P.DES.length%5)%5)}</div></div>${P.nx('ricerca/designer')}`;
+   <div class="dgr">${P.DES.map(([n,f])=>`<button type="button" class="dgi" data-d="${P.esc(n)}"><span class="dgn">${P.esc(n)}</span><img class="dgp" src="sito/img-libro/${f}.jpg" alt=""><span class="dgc">${of(n).length} prodotti</span></button>`).join('')}${'<span class="dge"></span>'.repeat((5-P.DES.length%5)%5)}</div></div>${P.nx('ricerca/designer')}`;
   el.querySelector('.dgr').onclick=e=>{const b=e.target.closest('.dgi');if(b)P.desPanel(b.dataset.d)}},
  unmount(){P.closePanel()}});
 // icone (16/12 sera, Barto): sezione a sé dopo i designer, spazio bianco e oggetti scontornati
