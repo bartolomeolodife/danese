@@ -1027,3 +1027,7 @@ body.dpo .vlib{visibility:hidden}
 .swz .swl li div{font-size:15px;line-height:1.45}
 @media(max-width:860px){.swg{grid-template-columns:1fr}.mkrc{height:70vw}}
 .pnx{z-index:150}body:not(.dpo) .pnx{display:none}
+/* 18/12 Barto: copertine della storia come i designer (stessa distanza dai filetti, stesso corpo del titolo) */
+.stgr .tgp{padding:18px!important}
+.stq{font:700 clamp(20px,2.1vw,32px)/1.05 var(--sans)!important;letter-spacing:-.02em}
+.stgr .tgp img.stim{bottom:6%;height:62%!important;width:auto!important;aspect-ratio:1}
