@@ -867,3 +867,8 @@ html.st-g .fwd{width:44px;min-width:0}html.st-g .fwd .fwa{border-left:0!importan
 /* tavole tipologiche: un prodotto scontornato per categoria, come nelle icone */
 .tnames .tim{position:absolute;left:18%;right:18%;top:26%;width:64%;height:50%;object-fit:contain;pointer-events:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tnames .card:hover .tim,.tnames button:hover .tim{transform:scale(1.05)}
+/* 18/12 (Barto): frecce centrate nei due riquadri in alto */
+html.st-g .back,html.st-g .fwd{padding:0!important;justify-content:center!important;align-items:center!important;gap:0!important}
+html.st-g .back>span{display:none!important}
+html.st-g .back b,html.st-g .fwd .fwa{width:auto!important;height:auto!important;margin:0!important;padding:0!important;display:flex!important;align-items:center;justify-content:center;border:0!important;line-height:0}
+html.st-g .back .dal,html.st-g .fwd .dar{display:block}
