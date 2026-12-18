@@ -974,3 +974,11 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .stv{grid-template-rows:repeat(2,calc((95vh - 128px)/2));grid-auto-columns:calc((95vh - 128px)/2)}
 .stv .sgc{grid-row:span 1;grid-column:span 1;overflow:hidden}
 @media(max-width:860px){.stp{height:auto}.stv{grid-template-rows:repeat(2,42vw);grid-auto-columns:42vw;height:auto}}
+/* 18/12 Barto: tendine del metodo più grandi, testi in proporzione alle grafiche */
+.dpan.met .dpb{max-width:none;min-height:95vh;box-sizing:border-box;padding:36px 76px 32px}
+.met>h2,.dpan.met .dpc>h2{font-size:clamp(30px,2.8vw,48px)}
+.met .mtx p,.dpan.met .mtx p{font-size:clamp(17px,1.4vw,23px);line-height:1.45;max-width:70ch}
+.dpan.met .m3 .msq{width:min(100%,30vw)}
+.dpan.met .m3>div{padding:clamp(18px,1.8vw,32px)}
+.dpan.met .m3 h3,.dpan.met .mqc h3{font-size:clamp(20px,1.7vw,30px)}
+.dpan.met .m3 p,.dpan.met .mqc p{font-size:clamp(15px,1.2vw,20px);line-height:1.45}
