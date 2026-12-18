@@ -988,3 +988,5 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 body.dpo .vlib{visibility:hidden}
 /* 18/12 Barto: in copertina solo i due assi e gli oggetti, niente nomi dei valori né dei quadranti */
 .g3 .g3l,.g3 .g3q{display:none!important}
+/* 18/12 Barto: nelle copertine dei riquadri solo gli assi, senza i nomi dei valori */
+.tgp .fm .fl,.tgp .mcell .al{display:none}
