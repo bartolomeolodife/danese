@@ -891,3 +891,4 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .cq.w2 p,.cq.w2.tx p{font-size:clamp(15px,3.2cqw,30px);line-height:1.32}
 /* 18/12 (Barto): concorrenti, solo i riquadri con i loghi, senza la striscia col nome */
 .cpgr .tgt{display:none!important}.cpgr .tgp{border-bottom:0!important}
+.hd .cpall .sbtn,.cbb .sbtn{padding:12px 14px!important}

@@ -54,7 +54,7 @@ P.sec('analisi/competitor',{label:'Competitor',
  // 17/12 (Barto): pagina a riquadri come la Ricerca; un marchio apre il pannello con scheda, mappa e ruota
  tiles(el){const{CO}=this.C,self=this;
   const T=CO.map(a=>({t:a.name,k:'b:'+a.id,prev:`<span class="cpl">${P.logo(a.id,a.name)}</span>`}));
-  el.innerHTML=`<div class="wrap cpt">${P.hd(P.kick('analisi/competitor'),'I concorrenti','Abbiamo confrontato Danese con otto marchi vicini per tipo di oggetti o per valori: per ognuno abbiamo rilevato i prezzi e dato i voti a ogni prodotto, con lo stesso metodo usato per Danese. Tocca un riquadro per il dettaglio.',`<p class="cpall"><a class="sbtn" href="#/analisi/competitor/tutti/mappa/confronta">confronta tutti i marchi <b>→</b></a></p>`)}<div class="cpw"></div></div>`;
+  el.innerHTML=`<div class="wrap cpt">${P.hd(P.kick('analisi/competitor'),'I concorrenti','Abbiamo confrontato Danese con otto marchi vicini per tipo di oggetti o per valori: per ognuno abbiamo rilevato i prezzi e dato i voti a ogni prodotto, con lo stesso metodo usato per Danese. Tocca un riquadro per il dettaglio.',`<p class="cpall"><a class="sbtn" href="#/analisi/competitor/tutti/mappa/confronta">confronta tutti i marchi</a></p>`)}<div class="cpw"></div></div>`;
   el.querySelector('.cpw').innerHTML=P.tiles(T,4);const g=el.querySelector('.cpw .tgr');g.classList.add('cpgr');P.fitTiles(g,4,2);
   P.bindTiles(el.querySelector('.cpw'),T,t=>self.brand(CO.find(a=>a.id===t.k.slice(2))))},
  brand(a){if(!a)return;const{dan,ALL}=this.C,A=this.st(a),Dn=this.st(dan);
@@ -68,7 +68,7 @@ P.sec('analisi/competitor',{label:'Competitor',
   const pn=P.panel(`<div class="cbp"><div class="cbl"><div class="cbh">${P.logo(a.id,a.name)}</div><p class="sd">${P.esc(a.desc)}</p><p><b>Perché lo confrontiamo:</b> ${grp}.</p>${a.com?`<p><b>Designer in comune con Danese:</b> ${P.esc(a.com)}</p>`:''}${P.VALBRAND[a.id]?`<p><b>Valori del brand:</b> ${P.VALBRAND[a.id].map(P.esc).join(', ')}.</p>`:''}
     <dl class="cbn"><div><dt>famiglie</dt><dd>${A.n}<span>Danese ${Dn.n}</span></dd></div><div><dt>caselle su 49</dt><dd>${A.c}<span>Danese ${Dn.c}</span></dd></div><div><dt>prezzo mediano</dt><dd>${mk} €<span>Danese 275 €</span></dd></div></dl>
     <p>Il baricentro di ${P.esc(a.name)} sta a ${P.f1(A.cen[0])} sull’asse critica–ludica e a ${P.f1(A.cen[1])} su quello pratica–utopica; quello di Danese a ${P.f1(Dn.cen[0])} e ${P.f1(Dn.cen[1])}, il più vicino al centro di tutti i marchi.</p>
-    <p class="cbb"><a class="sbtn" href="#/analisi/competitor/${a.id}/mappa/confronta">confronta con tutti i marchi <b>→</b></a></p>
+    <p class="cbb"><a class="sbtn" href="#/analisi/competitor/${a.id}/mappa/confronta">confronta con tutti i marchi</a></p>
     <p class="s"><span class="rl">R</span>prezzi: ${P.esc(a.fonte)}, letti il 30/11/2026 · <span class="rl">L</span>voti nostri${['alessi','fornasetti','artek','vitra','qeeboo'].includes(a.id)?', in prima versione':''}</p></div>
    <div class="cbr"><nav class="vtab cbt">${TABS.map(([k,t],j)=>`<button type="button" data-v="${k}"${j?'':' class="on"'}>${t}</button>`).join('')}</nav><p class="cbc"></p><div class="cbv"></div></div></div>`,'cbpan');
   P.$$('a.sbtn',pn).forEach(x=>x.addEventListener('click',()=>P.closePanel()));
