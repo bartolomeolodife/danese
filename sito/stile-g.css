@@ -947,3 +947,30 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .dpan.full .dsl{padding-left:0}.dpan.full.hasnx .dsq .dsp{}
 /* 18/12 Barto: il riquadro al passaggio sui prodotti (foto e nome) sta sopra le tendine */
 .tip{z-index:300}
+/* 18/12 Barto: Storia a riquadri come le altre pagine; la tendina di un periodo ha il testo a sinistra e a destra le foto in una linea del tempo che scorre */
+.stgr .tgp{align-items:flex-start;justify-content:flex-start;padding:9%}
+.stq{display:flex;flex-direction:column;font:700 clamp(30px,3.6vw,60px)/1 var(--sans);letter-spacing:-.02em;text-align:left;color:#000}
+.stq b:first-child::after{content:" —"}
+.stgr .tgi:hover .stq{color:#fff}
+.stpan .dpb{height:95vh;box-sizing:border-box;overflow:hidden}
+.stp{display:grid;grid-template-columns:minmax(280px,25vw) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(20px,2.2vw,40px);height:100%}
+.stt{grid-row:1/3;overflow:auto;padding-right:6px}
+.stt .kick{font:400 13px/1 var(--sans);color:#464646;margin:0 0 10px}
+.stt .sty{font:700 clamp(26px,2.4vw,40px)/1 var(--sans);margin:0 0 8px;letter-spacing:-.02em}
+.stt h2{font:700 clamp(16px,1.3vw,20px)/1.15 var(--sans);text-transform:uppercase;margin:0 0 14px}
+.stt .b2{font:600 15px/1.4 var(--sans)}.stt p{font:400 14px/1.5 var(--sans)}.stt .s{font-size:12px;color:#464646}
+.stt .gev{display:flex;flex-direction:column;gap:6px;border-top:1px solid #000;padding-top:10px}.stt .gev span{font:400 13px/1.35 var(--sans)}.stt .gev b{margin-right:6px}
+.stn-l{font:700 12px/1 var(--sans)!important;text-transform:uppercase;margin:16px 0 8px}
+.stn{display:flex;flex-wrap:wrap;gap:6px}.stn img{width:46px;height:46px;object-fit:contain;cursor:pointer}
+.stv{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:calc((95vh - 120px)/2);overflow-x:auto;overflow-y:hidden;min-height:0;border-left:1px solid #000;border-top:1px solid #000;scrollbar-width:none;cursor:grab}
+.stv::-webkit-scrollbar{display:none}.stv.drag{cursor:grabbing}.stv.drag *{pointer-events:none}
+.stv .sgi{margin:0;border-right:1px solid #000;border-bottom:1px solid #000;overflow:hidden}.stv .sgi img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;filter:grayscale(1)}
+.stv .sgc{grid-row:span 2;grid-column:span 2;border-right:1px solid #000;border-bottom:1px solid #000;min-width:0}.stv .sgc .fc{height:100%}
+.stbar{grid-column:2;display:flex;align-items:center;gap:10px;padding-top:12px}
+.stbar>span{flex:1;height:1px;background:#ccc;position:relative}.stbar>span i{position:absolute;left:0;top:-1px;height:3px;background:#000;transition:width .15s}
+.stbar button{width:44px;height:36px;border:1px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#000}.stbar button:hover{background:#000;color:#fff}.stbar .dal,.stbar .dar{width:20px;height:11px}
+@media(max-width:860px){.stpan .dpb{height:auto}.stp{grid-template-columns:1fr;height:auto}.stt{grid-row:auto}.stv{grid-auto-columns:42vw;height:84vw}.stbar{grid-column:1}}
+.stp{height:calc(95vh - 58px)}
+.stv{grid-template-rows:repeat(2,calc((95vh - 128px)/2));grid-auto-columns:calc((95vh - 128px)/2)}
+.stv .sgc{grid-row:span 1;grid-column:span 1;overflow:hidden}
+@media(max-width:860px){.stp{height:auto}.stv{grid-template-rows:repeat(2,42vw);grid-auto-columns:42vw;height:auto}}

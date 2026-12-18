@@ -138,44 +138,28 @@ P.sec('ricerca/storia',{label:'Storia',
  })},
  unmount(){if(this.onKey)removeEventListener('keydown',this.onKey);if(this.io)this.io.disconnect()}});
 
-// storia in griglia (prova ?stile=g, 8/12, Ale: «una griglia con molte foto e a volte riquadri con la storia scritta dentro»)
+// storia a riquadri (18/12, Barto): come le altre pagine, un riquadro per periodo con le date in grande; al clic la tendina con testo, foto, carte «nel frattempo» e prodotti ancora in catalogo
+// (la versione a righe del 16/12 è nella cronologia git, commit prima del 18/12)
 P.SEC['ricerca/storia'].mountG=function(el,S,yr){
- const tx=(k,yrs,t,who,sum,full,caps)=>`<article class="sgt-t" id="sg-${k}" data-k="${k}"><p class="sy">${yrs}</p><h3>${t}</h3><p class="ss">${sum}</p>${full?`<button type="button" class="sl" data-k="${k}">approfondisci <b>↗</b></button>`:''}</article>`;
- const cut=t=>{t=t||'';const m=t.slice(0,300).lastIndexOf('. ');return m>120?t.slice(0,m+1):t};
- // 16/12 sera (Barto): una riga per periodo; il primo quadrato è sempre il periodo con la data, poi i quadrati che scorrono verso destra
- const ph=f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`;
- const row=(k,head,cells)=>`<section class="srow" id="sg-${k}" data-k="${k}">${head}<div class="sstrip">${cells}</div><button type="button" class="snx" aria-label="scorri a destra">→</button></section>`;
- let h=''; // 16/12 sera (Ale): niente riquadro di riassunto generale, si parte dal primo periodo
- P.PER.forEach(([a,b,t,who,sum],k)=>{const s=S[k+1]||{img:[]},now=P.D.filter(i=>yr(i)>=+a&&yr(i)<=(b==='oggi'?2026:+b)&&P.IX[i.n]);
-  h+=row(k,tx(k,`${a} — ${b==='oggi'?'oggi':b}`,t,who,P.RIASS[k],1),
-   P.CTX.filter(c=>c.k===k).sort((x,y)=>x.y-y.y).map(c=>`<div class="sgc">${P.fcard(c)}</div>`).join('')+s.img.map(ph).join('')+(now.length?`<div class="sgn"><p>ancora in catalogo da questi anni</p><div>${now.slice(0,16).map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div></div>`:''))});
- el.innerHTML=`<div class="tlbar" role="tablist">${P.PER.map((p,k)=>`<button type="button" data-k="${k}">${p[0]}</button>`).join('')}</div><div class="srows">${h}</div>
-  <div class="wrap"><p class="s">Testi e immagini dei periodi: <a href="https://www.danesemilano.com/it/history" target="_blank" rel="noopener">danesemilano.com/history</a>, letta il 1/12/2026. Tra le foto ci sono carte con l’angolo nero: prodotti Danese accanto a quello che succedeva in Italia e nel mondo; cliccale per girarle.</p></div>${P.nx('ricerca/storia')}
-  <div class="gmod" hidden><div class="gmb"><button type="button" class="gx" aria-label="chiudi">×</button><div class="gmc"></div></div></div><div class="glb" hidden role="dialog" aria-label="foto ingrandita"><button type="button" class="gx" aria-label="chiudi">×</button><button type="button" class="gpv2" aria-label="foto prima">←</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="gnx" aria-label="foto dopo">→</button></div>`;
-const g=el.querySelector('.srows'),bar=el.querySelector('.tlbar'),mod=el.querySelector('.gmod'),lb=el.querySelector('.glb');
- P.bind(g,P.BY);
- g.addEventListener('click',e=>{const fc=e.target.closest('.fc');if(fc&&!e.target.closest('a')){const on=fc.classList.toggle('on');fc.setAttribute('aria-pressed',on);return}
-  const l=e.target.closest('.sl');if(l){const k=l.dataset.k,s=k==='intro'?S[0]:S[+k+1],p=k==='intro'?null:P.PER[+k];
-   mod.querySelector('.gmc').innerHTML=k==='intro'?`<p class="sy">1957 — oggi</p><h3>Storia</h3><p class="gf">${P.STORIA0}</p><p class="gc">«${P.esc(S[0].intro)}»</p><p class="s">Testo tra virgolette: danesemilano.com</p>`:`<p class="sy">${p[0]} — ${p[1]}</p><h3>${p[2]}</h3><p class="sw">${p[3]}</p><p class="gf">${P.esc((s&&s.intro)||'')}</p>${(P.EVT[+k]||[]).length?`<p class="gev">${P.EVT[+k].map(([y,e])=>`<span><b>${y}</b> ${e}</span>`).join('')}</p>`:''}<p class="s">Testo: <a href="${(s&&s.u)||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com</a> · eventi: linea del tempo del libro</p>`;mod.hidden=false;return}
-  const z=e.target.dataset.z;if(z)showPh(z)});
- mod.onclick=e=>{if(e.target===mod||e.target.closest('.gx'))mod.hidden=true};
- // foto grande con la sua didascalia (8/12, Ale): le didascalie dell'archivio stanno con le foto, non nei riquadri di testo
- const caps=Object.assign({},...S.map(x=>x.caps||{})),perOf=f=>{const k=S.findIndex(x=>(x.img||[]).includes(f));return k<=0?'1957 — oggi':P.PER[k-1][0]+' — '+(P.PER[k-1][1]==='oggi'?'oggi':P.PER[k-1][1])};
- const phs=P.$$('.sgi img',g).map(i=>i.dataset.z);let cur=-1;
- const showPh=f=>{cur=phs.indexOf(f);const im=lb.querySelector('img');im.src=f;lb.querySelector('figcaption').innerHTML=`<b>${perOf(f)}</b>${caps[f]?P.esc(caps[f]):'Archivio Danese Milano'}<span><span class="rl">R</span>danesemilano.com/history</span>`;
-  const was=lb.hidden;lb.hidden=false;if(was&&!P.reduce)im.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.75,.12,1)'})};
- lb.onclick=e=>{if(e.target.closest('.gpv2'))return showPh(phs[(cur-1+phs.length)%phs.length]);if(e.target.closest('.gnx'))return showPh(phs[(cur+1)%phs.length]);const im=e.target.closest('img');if(im){const r=im.getBoundingClientRect(),k=Math.min(r.width/im.naturalWidth,r.height/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k,x0=r.right-w,y0=r.top+(r.height-h)/2;if(e.clientX>=x0&&e.clientY>=y0&&e.clientY<=y0+h)return}if(!e.target.closest('figcaption'))lb.hidden=true};
- this.onKey=e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowRight')showPh(phs[(cur+1)%phs.length]);if(e.key==='ArrowLeft')showPh(phs[(cur-1+phs.length)%phs.length])};addEventListener('keydown',this.onKey);
- bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=el.querySelector('#sg-'+b.dataset.k);scrollTo({top:t.getBoundingClientRect().top+scrollY-P.topH()-bar.offsetHeight-8,behavior:P.reduce?'auto':'smooth'})};
- const btns=P.$$('button',bar),io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.dataset.k;btns.forEach(x=>x.classList.toggle('on',x.dataset.k===k))}}),{rootMargin:'-30% 0px -60% 0px'});
- P.$$('.srow',g).forEach(a=>io.observe(a));this.io=io;
- // scorrere le righe: freccia, trascinamento col mouse
- g.addEventListener('click',e=>{const b=e.target.closest('.snx');if(b){const st=b.parentNode.querySelector('.sstrip');st.scrollBy({left:st.clientWidth*.75,behavior:P.reduce?'auto':'smooth'})}},true);
- P.$$('.sstrip',g).forEach(st=>{let d=null;const upd=()=>st.parentNode.classList.toggle('end',st.scrollLeft+st.clientWidth>=st.scrollWidth-4);upd();st.addEventListener('scroll',upd,{passive:true});
-  st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,l:st.scrollLeft,m:0}});
-  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=1;st.classList.add('drag')}if(d.m)st.scrollLeft=d.l-dx});
-  addEventListener('pointerup',()=>{if(d&&d.m){st.dataset.dr=1;setTimeout(()=>delete st.dataset.dr,0)}d=null;st.classList.remove('drag')});
-  st.addEventListener('click',e=>{if(st.dataset.dr){e.stopPropagation();e.preventDefault()}},true)})};
+ const ds=(a,b)=>`${a} — ${b==='oggi'?'oggi':b}`;
+ const T=P.PER.map(([a,b,t],k)=>({t,k,prev:`<div class="stq"><b>${a}</b><b>${b==='oggi'?'oggi':b}</b></div>`}));
+ el.innerHTML=`<div class="wrap stw">${P.hd('','Storia','Danese nasce a Milano nel 1957 e in quasi settant’anni cambia proprietà e direzione più volte. Abbiamo diviso la sua storia in sette periodi, con i testi e le foto dell’archivio Danese. Tocca un periodo per il dettaglio.')}<div class="stg"></div></div>`;
+ const box=el.querySelector('.stg');box.innerHTML=P.tiles(T,4);const gr=box.querySelector('.tgr');gr.classList.add('stgr');P.fitTiles(gr,4,2);
+ const caps=Object.assign({},...S.map(x=>x.caps||{}));
+ P.bindTiles(box,T,t=>{const k=t.k,[a,b,ti,who,sum]=P.PER[k],s=S[k+1]||{img:[]},now=P.D.filter(i=>yr(i)>=+a&&yr(i)<=(b==='oggi'?2026:+b)&&P.IX[i.n]);
+  const pn=P.panel(`<div class="stp"><div class="stt"><p class="kick">storia · ${k+1} di ${P.PER.length}</p><p class="sty">${ds(a,b)}</p><h2>${ti}</h2><p class="b2">${P.RIASS[k]}</p>${s.intro?`<p>${P.esc(s.intro)}</p>`:''}${(P.EVT[k]||[]).length?`<p class="gev">${P.EVT[k].map(([y,e])=>`<span><b>${y}</b> ${e}</span>`).join('')}</p>`:''}${now.length?`<p class="stn-l">ancora in catalogo da questi anni</p><div class="stn">${now.map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div>`:''}<p class="s">Testo e foto: <a href="${s.u||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com/history</a> · eventi: linea del tempo del libro · le carte con l’angolo nero si girano: prodotti Danese accanto a quello che succedeva intorno.</p></div>
+   <div class="stv">${P.CTX.filter(c=>c.k===k).sort((x,y)=>x.y-y.y).map(c=>`<div class="sgc">${P.fcard(c)}</div>`).join('')}${s.img.map(f=>`<figure class="sgi"><img src="${f}" alt="" loading="lazy" data-z="${f}"></figure>`).join('')}</div><div class="stbar"><span><i></i></span><button type="button" data-d="-1" aria-label="indietro nella linea del tempo"><i class="dal"></i></button><button type="button" data-d="1" aria-label="avanti nella linea del tempo"><i class="dar"></i></button></div></div>`,'ecopan stpan');
+  pn.querySelector('.stv').addEventListener('click',e=>{const fc=e.target.closest('.fc');if(fc&&!e.target.closest('a')){const on=fc.classList.toggle('on');fc.setAttribute('aria-pressed',on);return}
+   const z=e.target.dataset&&e.target.dataset.z;if(z){const d=document.createElement('div');d.className='zim';d.innerHTML=`<img src="${z}" alt=""><p>${caps[z]?P.esc(caps[z]):'Archivio Danese Milano'} · danesemilano.com/history</p>`;d.onclick=()=>d.remove();document.body.append(d)}});
+  // la striscia delle foto scorre come una linea del tempo: rotella, trascinamento, frecce in basso
+  const st=pn.querySelector('.stv');st.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&innerWidth>860){st.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  let d=null;st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,l:st.scrollLeft,m:0}});
+  const mv=e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=1;st.classList.add('drag')}if(d.m)st.scrollLeft=d.l-dx},up=()=>{if(d&&d.m){st.dataset.dr=1;setTimeout(()=>delete st.dataset.dr,0)}d=null;st.classList.remove('drag')};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);st.addEventListener('click',e=>{if(st.dataset.dr){e.stopPropagation();e.preventDefault()}},true);
+  const nav=pn.querySelector('.stbar'),upd=()=>{nav.querySelector('i').style.width=Math.min(100,(st.scrollLeft+st.clientWidth)/st.scrollWidth*100)+'%'};st.addEventListener('scroll',upd,{passive:true});requestAnimationFrame(upd);
+  nav.onclick=e=>{const b=e.target.closest('button');if(b)st.scrollBy({left:(b.dataset.d==='1'?1:-1)*st.clientWidth*.8,behavior:P.reduce?'auto':'smooth'})};
+  P._onClose=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};
+  pn.querySelector('.stn')?.addEventListener('click',e=>{const n=e.target.dataset&&e.target.dataset.n;if(n&&P.BY[n])P.scheda(P.BY[n])})})};
 
 // ---------- tipologiche: le 8 tavole di Barto nello spazio ----------
 P.TCAT=['Ingresso e spazi comuni','Accessori per la tavola','Accessori vari','Scrivania e oggetti personali','Sedute e tavoli','Librerie e carrelli','Lampade','Edizioni d’arte'];
