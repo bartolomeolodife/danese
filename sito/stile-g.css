@@ -982,3 +982,7 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .dpan.met .m3>div{padding:clamp(18px,1.8vw,32px)}
 .dpan.met .m3 h3,.dpan.met .mqc h3{font-size:clamp(20px,1.7vw,30px)}
 .dpan.met .m3 p,.dpan.met .mqc p{font-size:clamp(15px,1.2vw,20px);line-height:1.45}
+/* 18/12 Barto: nell'ultima pagina «consulta il libro» in alto a destra */
+.vlib{position:fixed;top:16px;right:var(--m,16px);height:var(--hb,44px);box-sizing:border-box;display:flex;align-items:center;padding:0 18px;border:1px solid #000;background:#fff;color:#000;font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.02em;text-decoration:none;z-index:60}
+.vlib:hover{background:#000;color:#fff}
+body.dpo .vlib{visibility:hidden}

@@ -9,7 +9,7 @@ P.fmap=(items,o={})=>{const S=700,c=S/7,X=x=>(x+3.5)*c,Y=y=>(3.5-y)*c,cells={};
  const mx=o.max||Math.max(1,...Object.values(cells).map(L=>L.length));
  let s=`<svg class="fm" viewBox="-34 -34 ${S+68} ${S+68}" role="img" aria-label="${P.esc(o.label||'mappa dei valori')}">`;
  for(const k in cells){const[x,y]=k.split(',').map(Number),n=cells[k].length;
-  s+=`<g class="fc" data-k="${k}"><rect x="${X(x)-c/2+1}" y="${Y(y)-c/2+1}" width="${c-2}" height="${c-2}" fill="transparent"/><circle cx="${X(x)}" cy="${Y(y)}" r="${Math.max(5,Math.sqrt(n/mx)*c*.46)}" fill="#000"/></g>`}
+  s+=`<g class="fc" data-k="${k}"><rect x="${X(x)-c/2+1}" y="${Y(y)-c/2+1}" width="${c-2}" height="${c-2}" fill="transparent"/>${o.ph?(()=>{const i=cells[k].find(i=>P.IX[i.n])||cells[k][0];return `<image href="${P.IX[i.n]?'mappe/img/'+P.IX[i.n]:P.pic(i)}" x="${X(x)-c*.42}" y="${Y(y)-c*.42}" width="${c*.84}" height="${c*.84}" preserveAspectRatio="xMidYMid meet"/>`})():`<circle cx="${X(x)}" cy="${Y(y)}" r="${Math.max(5,Math.sqrt(n/mx)*c*.46)}" fill="#000"/>`}</g>`}
  s+=`<line x1="0" y1="${S/2}" x2="${S}" y2="${S/2}" stroke="#000" stroke-width="1.5"/><line x1="${S/2}" y1="0" x2="${S/2}" y2="${S}" stroke="#000" stroke-width="1.5"/>
   <g class="fl"><text x="${S/2}" y="-14" text-anchor="middle">utopica</text><text x="${S/2}" y="${S+26}" text-anchor="middle">pratica</text>
   <text transform="translate(-14 ${S/2}) rotate(-90)" text-anchor="middle">critica</text><text transform="translate(${S+14} ${S/2}) rotate(90)" text-anchor="middle">ludica</text></g>`;
@@ -92,8 +92,11 @@ P.sec('fase2/strategie',{label:'Strategie progettuali',
    ...P.STRAT.map(([c,to,b,x,pr])=>[c,`<p class="b">${b}</p><p>${x}</p><p><mark>Progetti possibili:</mark> ${pr}</p>`,c])];
   // 17/12 (Barto): a riquadri, una categoria per riquadro con la sua mappa e la freccia
   const one=c=>{const L=cat(c),s=P.STRAT.find(z=>z[0]===c),ce=P.cent(L);return {L,m:P.fmap(L,{cent:ce,to:s[1](...ce),label:c})}};
-  const TL=P.STRAT.map(([c],k)=>({t:c,k,prev:one(c).m.svg}));
+  // 18/12 (Barto): copertine con le foto dei prodotti al posto dei pallini, con baricentro e freccia
+  const TL=P.STRAT.map(([c],k)=>{const L=cat(c),s=P.STRAT.find(z=>z[0]===c),ce=P.cent(L);return {t:c,k,prev:P.fmap(L,{cent:ce,to:s[1](...ce),label:c,ph:1}).svg}});
   el.innerHTML=`<div class="wrap stgw">${P.hd(P.kick('fase2/strategie'),'Strategie progettuali','Non proponiamo oggetti, ma strategie. Per ogni categoria del catalogo indichiamo dove riposizionarla sul quadrato e perché: il punto chiaro è dove sta oggi la categoria, quello rosso è dove vogliamo portarla. Tocca un riquadro per il dettaglio.')}<div class="stgg"></div><p class="s mkd"><span class="rl">L</span>Il baricentro è la media delle posizioni dei prodotti della categoria. Il punto rosso segue una regola uguale per tutte: il valore da cui si parte torna sull’asse, i valori verso cui si va arrivano a una casella oltre l’asse, l’altro asse resta com’è.</p></div>`;
+  // 18/12 (Barto): ultima pagina del percorso: in alto a destra, al posto della freccia avanti, «consulta il libro»
+  el.insertAdjacentHTML('beforeend','<a class="vlib" href="libro/">consulta il libro</a>');
   el.querySelector('.stgg').innerHTML=P.tiles(TL,4);const g=el.querySelector('.stgg .tgr');g.classList.add('stgt');P.fitTiles(g,4,2);
   P.bindTiles(el.querySelector('.stgg'),TL,t=>{const[c, ,b,x,pr]=P.STRAT[t.k],{L,m}=one(c);
    const pn=P.panel(`<div class="ecp csp"><div class="ect"><p class="kick">strategie progettuali · ${t.k+1} di 8</p><h2>${P.esc(c)}</h2><p class="b2">${b}</p><p>${x}</p><p><mark>Progetti possibili:</mark> ${pr}</p><p class="s"><span class="dk f"></span> oggi · <span class="dk r"></span> dove portarla</p></div><div class="ecv cpair one"><figure><figcaption><b>${P.esc(c)}</b><span>${L.length} prodotti, ${P.count(L)} caselle su 49</span></figcaption>${m.svg}</figure></div></div>`,'ecopan cspan');
