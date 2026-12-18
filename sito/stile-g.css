@@ -923,3 +923,7 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 @media(max-width:860px){.mk1{height:auto}.mk1g{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mk1c{grid-column:1/3;grid-row:auto;height:70vw}}
 .mk1d{min-height:2.6em}.mk1{height:calc(100vh - var(--top,90px) - 16px)!important}
 @media(max-width:860px){.mk1{height:auto!important}.mk1g{grid-template-rows:none;grid-auto-rows:auto}.mk1q{overflow:visible}}
+/* 18/12 Barto: due copertine delle constatazioni con un solo quadrato, quello con le foto */
+.ctp1{height:100%;aspect-ratio:1;max-width:100%;margin:0 auto;display:flex;align-items:center}.ctp1 .mcell{height:100%;width:auto;max-width:100%}
+/* 18/12 Barto: niente note grigie (fonti, avvertenze) in fondo alle pagine */
+.view .wrap>p.s{display:none}

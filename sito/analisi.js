@@ -34,7 +34,7 @@ P.crossSvg=zs=>`<svg viewBox="-2 -2 72 72" class="xsvg"><line x1="0" y1="34" x2=
 P.DIS={pratica:62,utopica:77.1,ludica:77,critica:72.9,missione:69.2,progetto:68.3,informazione:21.8,euforia:68.7};
 P.ABOX={pratica:[-1,-3,3,2],utopica:[-1,2,3,2],ludica:[2,-1,2,3],critica:[-3,-1,2,3],missione:[-3,2,2,2],progetto:[2,2,2,2],informazione:[-3,-3,2,2],euforia:[2,-3,2,2]};
 P.areaSvg=zs=>{const u=100,X=x=>(x+3)*u,Y=y=>(4-y)*u;return `<svg viewBox="0 0 700 700" class="asvg">${zs.map(z=>{const[x,y,w,h]=P.ABOX[z];return `<rect x="${X(x)}" y="${Y(y+h-1)}" width="${w*u}" height="${h*u}" fill="${P.ACOL[z]}"/>`}).join('')}<line x1="0" y1="350" x2="700" y2="350" stroke="#000" stroke-width="5"/><line x1="350" y1="0" x2="350" y2="700" stroke="#000" stroke-width="5"/></svg>`};
-P.mapCells=()=>{const C={};P.D.forEach(i=>{const k=P.xy(i.v).join(',');(C[k]=C[k]||[]).push(i)});
+P.mapCells=(L=P.D)=>{const C={};L.forEach(i=>{const k=P.xy(i.v).join(',');(C[k]=C[k]||[]).push(i)});
  return `<div class="mcell"><div class="mcg">${Array.from({length:49},(_,k)=>{const x=k%7-3,y=3-Math.floor(k/7),L=C[x+','+y];const i=L&&(L.find(i=>P.IX[i.n])||L[0]);return `<span>${i?`<img src="${P.IX[i.n]?'mappe/img/'+P.IX[i.n]:P.pic(i)}" alt="${P.esc(i.n)}" title="${P.esc(i.n)}${L.length>1?' e altri '+(L.length-1):''}">`:''}</span>`}).join('')}<i class="ax h"></i><i class="ax v"></i></div>
   <b class="al t">UTOPICA</b><b class="al b">PRATICA</b><b class="al l">CRITICA</b><b class="al r">LUDICA</b></div>`};
 P.sec('ricerca/metodo',{label:'Il metodo',
