@@ -46,39 +46,23 @@ P.sec('analisi/mercato',{label:'Mercato',
   // 17/12 (Barto, opzione C): tre schermate in fila. 1 il mercato in numeri, 2 chi cresce e chi no, 3 la SWOT a croce.
   const BAR=L.flatMap(r=>r[3]).filter(b=>/ricavi/.test(b[3])&&(Array.isArray(b[2])||/^[+−-]/.test(b[2]))).map(b=>{const[n,c]=pct(b[2]);return {n:b[0],t:n,v:parseFloat(n.replace('−','-').replace(',','.')),c,w:b[3],x:b[4],u:b[5],f:b[6]}}).sort((p,q)=>q.v-p.v);
   const STEPS=['Il mercato','Chi cresce e chi no','La SWOT'];
-  el.innerHTML=`<div class="wrap mk3"><div class="mk3s"></div><nav class="mk3n"><span class="mk3c"></span><button type="button" class="sbtn mk3p" hidden><b><i class="dal"></i></b><span></span></button><button type="button" class="sbtn mk3f"><span></span><b><i class="dar"></i></b></button></nav></div>`;
-  const box=el.querySelector('.mk3s');let cur=0,SD=null;
-  // 17/12 (Barto): ogni schermata con l'identità del sito: titolo e sottotitolo come le altre pagine, sotto una griglia con filetti
+  // 18/12 (Barto): tutto in una pagina, senza scorrere: numeri del mercato in alto, sotto a sinistra chi cresce e chi no, a destra la SWOT
   const SWN2={S:'Forze',W:'Debolezze',O:'Opportunità',T:'Minacce'},hdS=x=>(x.match(/<b>(.*?)<\/b>/)||['',''])[1].replace(/\.$/,'');
-  const HD=[['Mercato e SWOT','Danese non pubblica le sue vendite: per capire come sta guardiamo il mercato intorno, in tre passi. Il primo dato è che il design d’alta gamma per la casa è fermo. Tocca un riquadro per la fonte.'],
-   ['Chi cresce e chi no','Il mercato si divide in tre fasce: crescono quella alta e quella bassa, nel mezzo, dove sta Danese, quasi tutti perdono ricavi. Danese non pubblica conti propri. Tocca un marchio per il dato e la fonte.'],
-   ['La SWOT','La SWOT riassume tutta l’analisi: forze e debolezze dipendono da Danese, opportunità e minacce vengono da fuori. Tocca un riquadro per leggere i cinque punti.']];
   const NT=[['Il design d’alta gamma','nel mondo'],['Luce e decorazione','in Italia'],['La vendita online','in Italia'],['L’export verso gli USA','dall’Italia']];
-
-  const chart=()=>{const H=560,W=900,top=40,zero=H*.58,mx=Math.max(...BAR.map(b=>Math.abs(b.v))),y=v=>zero-Math.sign(v)*Math.log1p(Math.abs(v)/8)/Math.log1p(mx/8)*(v>0?zero-top:H-zero-60),gap=(W-80)/(BAR.length-1);
-   let s=`<svg class="mkch" viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${zero}" y2="${zero}" stroke="#000"/><text x="0" y="${zero-8}" class="z">0%</text>`;
+  let SD=null;
+  const chart=()=>{const H=520,W=900,top=40,zero=H*.58,mx=Math.max(...BAR.map(b=>Math.abs(b.v))),y=v=>zero-Math.sign(v)*Math.log1p(Math.abs(v)/8)/Math.log1p(mx/8)*(v>0?zero-top:H-zero-60),gap=(W-80)/(BAR.length-1);
+   let s=`<svg class="mkch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><line x1="0" x2="${W}" y1="${zero}" y2="${zero}" stroke="#000"/><text x="0" y="${zero-8}" class="z">0%</text>`;
    BAR.forEach((b,i)=>{const x=40+i*gap,Y=y(b.v),col=b.v>0?'var(--up)':'var(--dn)';
     s+=`<g class="mkb" data-i="${i}"><rect x="${x-gap/2}" y="0" width="${gap}" height="${H}" fill="transparent"/><line x1="${x}" x2="${x}" y1="${zero}" y2="${Y}" stroke="${col}" stroke-width="2.5"/><circle cx="${x}" cy="${Y}" r="5" fill="${col}"/><text x="${x}" y="${b.v>0?Y-12:Y+22}" text-anchor="middle" class="v" fill="${col}">${b.t}</text><text transform="translate(${x+4} ${zero+(b.v>0?14:-12)}) rotate(${b.v>0?40:-40})" class="n">${P.esc(b.n)}</text></g>`});
    return s+'</svg>'};
-  const views=[
-   ()=>`<div class="mk3g"></div>`,
-   ()=>`<div class="mk3f2"><div class="mk3cw">${chart()}</div><div class="mk3ft"><span>ricavi: ultimo anno sul primo, dalla fonte di ogni marchio</span><span class="mkdet"></span></div></div>`,
-   ()=>`<div class="mk3g"></div>`];
-  const draw=()=>{const k=cur;box.innerHTML=P.hd('',HD[k][0],HD[k][1])+views[k]();el.querySelector('.mk3c').textContent=(k+1)+' / 3';
-   const pv=el.querySelector('.mk3p'),fw=el.querySelector('.mk3f');pv.hidden=!k;pv.querySelector('span').textContent=k?STEPS[k-1]:'';fw.hidden=k===2;fw.querySelector('span').textContent=k<2?STEPS[k+1]:'';
-   if(k===0){const T=NUM.map((n,i)=>({t:NT[i][0],prev:`<div class="mkt1"><b>${n[0]}</b><span>${n[1].replace(/<\/?mark>/g,'')}</span></div>`,n}));const g=box.querySelector('.mk3g');g.innerHTML=P.tiles(T,4);const gr=g.querySelector('.tgr');gr.classList.add('mkt4');P.fitTiles(gr,4,1);
-    P.bindTiles(g,T,t=>P.panel(`<div class="txd"><h2>${P.esc(t.t)}</h2><p class="b">${t.n[0]}</p><p>${t.n[1].replace(/<\/?mark>/g,'')}.</p><p class="s"><a href="${t.n[3]}" target="_blank" rel="noopener"><span class="rl">R</span>${t.n[2]}</a></p></div>`,'txpan'))}
-   if(k===1){const det=box.querySelector('.mkdet');box.querySelector('.mkch').onclick=e=>{const g=e.target.closest('.mkb');if(!g)return;const b=BAR[+g.dataset.i];P.$$('.mkb',box).forEach(x=>x.classList.toggle('on',x===g));
-    det.innerHTML=`<b>${P.esc(b.n)} ${b.t}</b> · ${P.esc(b.w)}: ${P.esc(b.x)} · <a href="${b.u}" target="_blank" rel="noopener"><span class="rl">R</span>${P.esc(b.f)}</a>`}}
-   if(k===2){const g=box.querySelector('.mk3g');if(!SD){g.innerHTML='';return}const{S}=SD;
-    const T='SWOT'.split('').map(l=>({t:SWN2[l],l,prev:`<ol class="mkt5">${[1,2,3,4,5].map(n=>`<li><i>${l}${n}</i>${P.esc(hdS(S[l+n]||''))}</li>`).join('')}</ol>`}));
-    g.innerHTML=P.tiles(T,4);const gr=g.querySelector('.tgr');gr.classList.add('mkt4','mkt4s');P.fitTiles(gr,4,1);
-    const open=l=>{const pn=P.panel(`<div class="txd swd"><nav class="vtab swt">${'SWOT'.split('').map(x=>`<button type="button" data-l="${x}"${x===l?' class="on"':''}>${SWN2[x]}</button>`).join('')}<button type="button" data-l="X"${l==='X'?' class="on"':''}>Incroci</button></nav>${l==='X'?`<h2>Gli incroci</h2><ol class="swl">${SD.X.map(x=>`<li><i>${x[0]}</i><div>${x[1]}<small>da ${x[2].join(' · ')}</small></div></li>`).join('')}</ol>`:`<h2>${SWN2[l]}</h2><ol class="swl">${[1,2,3,4,5].map(n=>`<li><i>${l}${n}</i><div>${S[l+n]||''}</div></li>`).join('')}</ol>`}<p class="s">Tolti i punti basati sulle classifiche dei più venduti, non attendibili.</p></div>`,'txpan swpan');pn.querySelector('.swt').onclick=e=>{const b=e.target.closest('[data-l]');if(b)open(b.dataset.l)}};
-    P.bindTiles(g,T,t=>open(t.l))}
-   if(!P.reduce)box.animate([{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.2,.7,.2,1)'})};
-  const go=k=>{cur=Math.max(0,Math.min(2,k));draw()};
-  el.querySelector('.mk3f').onclick=()=>go(cur+1);el.querySelector('.mk3p').onclick=()=>go(cur-1);
-  this.kd=e=>{if(document.querySelector('.dpan')||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)};addEventListener('keydown',this.kd);
-  Promise.all([P.get('sito/swot.json'),P.get('prezzi.json'),P.get('mercato.json')]).then(([SW,PZ,M])=>{SD=P.swotData(SW,PZ,M);if(cur===2)draw()});
-  draw()},
- unmount(){removeEventListener('keydown',this.kd)}});
+  el.innerHTML=`<div class="wrap mk1">${P.hd('','Mercato e SWOT','Danese non pubblica le sue vendite: per capire come sta guardiamo il mercato intorno. Il design d’alta gamma per la casa è fermo; crescono la fascia alta e quella bassa, nel mezzo, dove sta Danese, quasi tutti perdono ricavi. La SWOT riassume l’analisi. Tocca un riquadro per la fonte o il testo completo.')}
+   <div class="mk1g">${NUM.map((n,i)=>`<button type="button" class="mk1q mk1n" data-n="${i}"><span class="mk1t">${NT[i][0]}</span><b>${n[0]}</b><span class="mk1d">${n[1].replace(/<\/?mark>/g,'')}</span></button>`).join('')}
+   <div class="mk1c"><div class="mk1h"><span class="mk1t">Chi cresce e chi no</span><span class="mkdet">ricavi: ultimo anno sul primo · tocca un marchio</span></div><div class="mk1w">${chart()}</div></div>
+   ${'SWOT'.split('').map(l=>`<button type="button" class="mk1q mk1s" data-l="${l}"><span class="mk1t">${SWN2[l]}</span><ol class="mkt5"></ol></button>`).join('')}</div></div>`;
+  el.querySelectorAll('.mk1n').forEach(b=>b.onclick=()=>{const i=+b.dataset.n,n=NUM[i];P.panel(`<div class="txd"><h2>${P.esc(NT[i][0])}</h2><p class="b">${n[0]}</p><p>${n[1].replace(/<\/?mark>/g,'')}.</p><p class="s"><a href="${n[3]}" target="_blank" rel="noopener"><span class="rl">R</span>${n[2]}</a></p></div>`,'txpan')});
+  const det=el.querySelector('.mkdet');el.querySelector('.mkch').onclick=e=>{const g=e.target.closest('.mkb');if(!g)return;const b=BAR[+g.dataset.i];P.$$('.mkb',el).forEach(x=>x.classList.toggle('on',x===g));
+   det.innerHTML=`<b>${P.esc(b.n)} ${b.t}</b> · ${P.esc(b.w)}: ${P.esc(b.x)} · <a href="${b.u}" target="_blank" rel="noopener"><span class="rl">R</span>${P.esc(b.f)}</a>`};
+  const open=l=>{const S=SD.S,pn=P.panel(`<div class="txd swd"><nav class="vtab swt">${'SWOT'.split('').map(x=>`<button type="button" data-l="${x}"${x===l?' class="on"':''}>${SWN2[x]}</button>`).join('')}<button type="button" data-l="X"${l==='X'?' class="on"':''}>Incroci</button></nav>${l==='X'?`<h2>Gli incroci</h2><ol class="swl">${SD.X.map(x=>`<li><i>${x[0]}</i><div>${x[1]}<small>da ${x[2].join(' · ')}</small></div></li>`).join('')}</ol>`:`<h2>${SWN2[l]}</h2><ol class="swl">${[1,2,3,4,5].map(n=>`<li><i>${l}${n}</i><div>${S[l+n]||''}</div></li>`).join('')}</ol>`}<p class="s">Tolti i punti basati sulle classifiche dei più venduti, non attendibili.</p></div>`,'txpan swpan');pn.querySelector('.swt').onclick=e=>{const b=e.target.closest('[data-l]');if(b)open(b.dataset.l)}};
+  el.querySelectorAll('.mk1s').forEach(b=>b.onclick=()=>{if(SD)open(b.dataset.l)});
+  const fill=()=>el.querySelectorAll('.mk1s').forEach(b=>{const l=b.dataset.l;b.querySelector('ol').innerHTML=[1,2,3,4,5].map(n=>`<li><i>${l}${n}</i>${P.esc(hdS(SD.S[l+n]||''))}</li>`).join('')});
+  Promise.all([P.get('sito/swot.json'),P.get('prezzi.json'),P.get('mercato.json')]).then(([SW,PZ,M])=>{SD=P.swotData(SW,PZ,M);fill()})}});
