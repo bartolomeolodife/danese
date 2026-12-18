@@ -901,3 +901,10 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 /* 18/12 (Barto): filetto e testi di Chi è Danese più in basso, meno bianco sotto */
 .chi2 .chb{min-height:17vh;padding-bottom:12px}
 .chi2 .chb{min-height:0;padding-bottom:calc(22px + 2.5vh)}
+/* 18/12 Barto: designer e icone senza scritte sotto, foto dei designer più grandi */
+.dgr .dgi .dgc{display:none}
+.dgr .dgi .dgp{top:26%;height:64%;max-width:90%}
+.dgr .dgi .dgp{top:auto;bottom:6%;height:70%}
+/* 18/12 Barto: cosa non funziona senza le scritte grigie */
+.cng .cq .dgc{display:none}
+.dgr .dgi .dgp{height:62%}
