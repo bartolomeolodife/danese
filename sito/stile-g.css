@@ -1000,3 +1000,30 @@ body.dpo .vlib{visibility:hidden}
 /* 18/12 Barto: carte «nel frattempo» senza la riga grigia sopra il nome */
 .fc .fr .lab .k{display:none}
 .stgr .tgt{display:none}
+/* 18/12 Barto: Mercato e SWOT, un solo riquadro «Ricerca di mercato» al posto dei quattro numeri */
+.mk1g{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.mk1r{grid-column:1;grid-row:1/3}
+.mk1c{grid-column:2;grid-row:1/3}
+.mk1l{list-style:none;margin:auto 0 0;padding:0;width:100%}.mk1l li{font:600 clamp(14px,1.1vw,18px)/1.25 var(--sans);padding:10px 0;border-top:1px solid currentColor}.mk1l i{font-style:normal;font-weight:400;display:block;font-size:.8em}
+.dpan.mkrpan .dpb{max-width:min(1300px,94vw)}
+.mkrz h2{font-size:clamp(28px,2.4vw,40px);margin:0 0 8px}.mkrz .kick{font:400 13px/1 var(--sans);color:#464646;margin:0 0 8px}.mkrzi{font:400 17px/1.45 var(--sans);max-width:70ch}
+.mkrg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #000;border-left:1px solid #000;margin-top:20px}
+.mkrg>div{border-right:1px solid #000;border-bottom:1px solid #000;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:300px}
+.mkrg .mk1t i{font-style:normal;font-weight:400;display:block;font-size:.8em;text-transform:none}
+.mkrg b{font:600 clamp(24px,2.1vw,36px)/1 var(--sans);margin-top:auto;white-space:nowrap}.mkrg p{font:400 15px/1.45 var(--sans);margin:0}.mkrg .s{font-size:12px}.mkrg .s a{color:#464646}
+@media(max-width:860px){.mk1r,.mk1c{grid-column:1/3;grid-row:auto}.mkrg{grid-template-columns:1fr 1fr}}
+/* 18/12 Barto: Mercato e SWOT = due riquadri (Ricerca di mercato, SWOT) che aprono le loro tendine */
+.mk2t .tgp{padding:6%}
+.mkcv{width:100%;height:100%;display:flex;align-items:center;pointer-events:none}.mkcv .mkch{width:100%;height:auto;max-height:100%}
+.swcv{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:100%;height:100%;border-top:1px solid #000;border-left:1px solid #000}
+.swcv>div{border-right:1px solid #000;border-bottom:1px solid #000;display:flex;flex-direction:column;justify-content:space-between;padding:8%;text-align:left}
+.swcv b{font:700 clamp(40px,5vw,90px)/1 var(--sans)}.swcv span{font:700 clamp(13px,1.1vw,18px)/1 var(--sans);text-transform:uppercase}
+.mk2t .tgi:hover .swcv,.mk2t .tgi:hover .swcv>div{border-color:#fff}
+.mkrc{border:1px solid #000;margin-top:20px;height:44vh;display:flex;flex-direction:column}.mkrc .mk1w{flex:1;min-height:0}
+.dpan.mkrpan .dpb{max-width:none}
+.swg{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #000;border-left:1px solid #000;margin-top:20px}
+.swg>div{border-right:1px solid #000;border-bottom:1px solid #000;padding:20px}
+.swg h3,.swx{font:700 clamp(18px,1.5vw,24px)/1 var(--sans);text-transform:uppercase;margin:0 0 12px}.swx{margin-top:28px}
+.swz .swl li div{font-size:15px;line-height:1.45}
+@media(max-width:860px){.swg{grid-template-columns:1fr}.mkrc{height:70vw}}
+.pnx{z-index:150}body:not(.dpo) .pnx{display:none}

@@ -44,9 +44,12 @@ P.fitTiles=(g,cols,rows)=>{if(!g)return;const f=()=>{g.style.width='';g.style.ma
 // griglia di riquadri: ogni riquadro ha titolo e anteprima, al clic apre il pannello
 P.tiles=(L,cols)=>`<div class="tgr" style="--c:${cols}">${L.map((t,k)=>`<button type="button" class="tgi" data-t="${k}"><span class="tgp">${t.prev}</span><span class="tgt">${t.t}</span></button>`).join('')}</div>`;
 // 18/12 (Barto): frecce di Danese ai lati della tendina, al centro: a destra la successiva, a sinistra la precedente (non sulla prima né sull'ultima); anche tasti ← →
-P.pnav=(pn,k,n,go)=>{const box=pn.querySelector('.dpb');pn.classList.add('hasnx');
- const add=(c,ic,j,lab)=>{const b=document.createElement('button');b.type='button';b.className='pnx '+c;b.setAttribute('aria-label',lab);b.innerHTML=`<i class="${ic}"></i>`;b.onclick=e=>{e.stopPropagation();go(j)};box.append(b)};
+P.pnav=(pn,k,n,go)=>{const box=pn.querySelector('.dpb'),own=[];pn.classList.add('hasnx');
+ const add=(c,ic,j,lab)=>{const b=document.createElement('button');b.type='button';b.className='pnx '+c;b.setAttribute('aria-label',lab);b.innerHTML=`<i class="${ic}"></i>`;b.onclick=e=>{e.stopPropagation();go(j)};document.body.append(b);own.push(b)};
  if(k>0)add('pv','dal',k-1,'precedente');if(k<n-1)add('nx','dar',k+1,'successiva');
+ // frecce ferme a metà finestra anche se la tendina è lunga e si scorre
+ const mo=new MutationObserver(()=>{if(!pn.isConnected){own.forEach(b=>b.remove());mo.disconnect()}});mo.observe(document.body,{childList:true});
+ const pos=()=>{if(!pn.isConnected){removeEventListener('resize',pos);return}const r=box.getBoundingClientRect();own.forEach(b=>{b.style.position='fixed';b.style.top='50vh';if(b.classList.contains('pv')){b.style.left=(r.left-1)+'px';b.style.right='auto'}else{b.style.left=(r.right-47)+'px';b.style.right='auto'}})};requestAnimationFrame(pos);addEventListener('resize',pos);
  const kd=e=>{if(!pn.isConnected){removeEventListener('keydown',kd);return}if([...document.querySelectorAll('.dpan')].pop()!==pn||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;
   const j=e.key==='ArrowRight'?k+1:e.key==='ArrowLeft'?k-1:-1;if(j>=0&&j<n){removeEventListener('keydown',kd);go(j)}};addEventListener('keydown',kd)};
 // apre la tendina k di una serie e ci mette le frecce, se la funzione ha aperto una tendina nuova
