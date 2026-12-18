@@ -898,3 +898,6 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .vstg .tgt{font-size:clamp(14px,1.1vw,18px)}
 .vsw .mkd{font-size:clamp(12px,.9vw,15px)}
 .vstg .vtp{font-size:clamp(20px,7.2cqw,56px);line-height:1.12;letter-spacing:-.01em}
+/* 18/12 (Barto): filetto e testi di Chi è Danese più in basso, meno bianco sotto */
+.chi2 .chb{min-height:17vh;padding-bottom:12px}
+.chi2 .chb{min-height:0;padding-bottom:calc(22px + 2.5vh)}
