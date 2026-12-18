@@ -39,6 +39,7 @@ P.scheda=(i,brand)=>{const v=String(i.v||i.voti||'').split('').map(Number),sc=P.
   ${i.d?`<p class="dsb">${P.esc(i.d)}</p>`:i.i?`<p class="dsb">${P.esc(i.i)}</p>`:''}${i.u&&!i.s?`<a class="sbtn" href="${P.esc(i.u)}" target="_blank" rel="noopener">vedi sul sito ufficiale <b>↗</b></a>`:''}<p class="s">${uff?(brand&&!/^Danese/.test(brand)?'Foto e descrizione: sito di '+P.esc(brand)+'. ':'Foto e descrizione: danesemilano.com. '):''}Voti: nostra lettura.</p></div></div>`,'minip',!!document.querySelector('.dpan'));};
 // griglia di riquadri che entra nella finestra senza scorrere (lato del quadrato = il più grande che sta)
 // 18/12 (Barto): se avanza spazio, il bianco va tra sottotitolo e griglia, non sotto: la griglia scende fino al fondo della finestra
+P.toBottom=g=>{if(!g)return;const f=()=>{g.style.marginTop='';if(innerWidth<=860||!g.isConnected)return;const rem=innerHeight-16-g.getBoundingClientRect().bottom;if(rem>4)g.style.marginTop=(parseFloat(getComputedStyle(g).marginTop)||0)+rem+'px'};requestAnimationFrame(()=>requestAnimationFrame(f));setTimeout(f,400);setTimeout(f,1200);addEventListener('resize',f);g.querySelectorAll('img').forEach(i=>i.complete||i.addEventListener('load',f,{once:true}))};
 P.fitTiles=(g,cols,rows)=>{if(!g)return;const f=()=>{g.style.width='';g.style.marginTop='';if(innerWidth<=860||!g.isConnected)return;const W=g.clientWidth,H=innerHeight-g.getBoundingClientRect().top-16,s=Math.min(W/cols,H/rows);g.style.width=Math.floor(s*cols)+'px';const rem=innerHeight-16-g.getBoundingClientRect().bottom;if(rem>4)g.style.marginTop=(parseFloat(getComputedStyle(g).marginTop)||0)+rem+'px'};requestAnimationFrame(f);addEventListener('resize',f)};
 // griglia di riquadri: ogni riquadro ha titolo e anteprima, al clic apre il pannello
 P.tiles=(L,cols)=>`<div class="tgr" style="--c:${cols}">${L.map((t,k)=>`<button type="button" class="tgi" data-t="${k}"><span class="tgp">${t.prev}</span><span class="tgt">${t.t}</span></button>`).join('')}</div>`;
@@ -102,13 +103,13 @@ P.sec('ricerca/designer',{label:'Designer',
  mount(el){const of=n=>P.D.filter(i=>(i.g.designer||[]).includes(n));
   el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/designer'),'Designer','Non sono tutti gli autori di Danese: sono i nove che abbiamo selezionato perché hanno più prodotti nel catalogo 2026 (più Giulio Iacchetti, direttore artistico dal 2019). Tocca un nome per la biografia e i prodotti.')}
    <div class="dgr">${P.DES.map(([n,f])=>`<button type="button" class="dgi" data-d="${P.esc(n)}"><span class="dgn">${P.esc(n)}</span><img class="dgp" src="sito/img-libro/${f}.jpg" alt=""><span class="dgc">${of(n).length} prodotti</span></button>`).join('')}${'<span class="dge"></span>'.repeat((5-P.DES.length%5)%5)}</div></div>${P.nx('ricerca/designer')}`;
-  const dq=P.pseq(P.DES.length,k=>P.desPanel(P.DES[k][0]));el.querySelector('.dgr').onclick=e=>{const b=e.target.closest('.dgi');if(b)dq(P.DES.findIndex(x=>x[0]===b.dataset.d))}},
+  P.toBottom(el.querySelector('.dgr'));const dq=P.pseq(P.DES.length,k=>P.desPanel(P.DES[k][0]));el.querySelector('.dgr').onclick=e=>{const b=e.target.closest('.dgi');if(b)dq(P.DES.findIndex(x=>x[0]===b.dataset.d))}},
  unmount(){P.closePanel()}});
 // icone (16/12 sera, Barto): sezione a sé dopo i designer, spazio bianco e oggetti scontornati
 P.sec('ricerca/icone',{label:'Icone',
  mount(el){el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/icone'),'Icone','Le icone di Danese hanno tutte più di cinquant’anni: cinque oggetti disegnati da Bruno Munari ed Enzo Mari fra il 1957 e il 1967, ancora in catalogo ed entrati nelle collezioni di musei come il MoMA di New York.')}
    <div class="dgr icq">${P.ICONE.map(([n,a,t],k)=>`<button type="button" class="dgi" data-k="${k}"><span class="dgn">${P.esc(n)}</span><img src="mappe/img/${P.IX[n]}" alt=""><span class="dgc">${a} · ${t}</span></button>`).join('')}</div></div>${P.nx('ricerca/icone')}`;
-  const iq=P.pseq(P.ICONE.length,P.iconPanel);el.querySelector('.icq').onclick=e=>{const b=e.target.closest('.dgi');if(b)iq(+b.dataset.k)}},
+  P.toBottom(el.querySelector('.icq'));const iq=P.pseq(P.ICONE.length,P.iconPanel);el.querySelector('.icq').onclick=e=>{const b=e.target.closest('.dgi');if(b)iq(+b.dataset.k)}},
  unmount(){P.closePanel()}});
 
 // ---------- 1.5 identità e comunicazione ----------
