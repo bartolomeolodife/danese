@@ -997,3 +997,5 @@ body.dpo .vlib{visibility:hidden}
 .stgr .tgi:hover .stim{transform:translateX(-50%) scale(1.04)}
 .stim{width:58%;aspect-ratio:auto}
 .stgr .tgp img.stim{object-fit:cover!important;width:58%!important;height:66%!important;max-height:none!important}
+/* 18/12 Barto: carte «nel frattempo» senza la riga grigia sopra il nome */
+.fc .fr .lab .k{display:none}
