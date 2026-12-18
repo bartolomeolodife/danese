@@ -942,3 +942,8 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .txg .tgt{font-size:clamp(14px,1.22vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:1200px){.txg .tgt{white-space:normal}}
 .tnames .dgc{display:none}
+.pnx.pv{left:-1px;right:auto}.pnx .dal{width:22px;height:12px}
+.dpan.hasnx:not(.full) .dpb{padding-left:76px}
+.dpan.full .dsl{padding-left:0}.dpan.full.hasnx .dsq .dsp{}
+/* 18/12 Barto: il riquadro al passaggio sui prodotti (foto e nome) sta sopra le tendine */
+.tip{z-index:300}

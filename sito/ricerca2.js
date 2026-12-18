@@ -41,10 +41,15 @@ P.scheda=(i,brand)=>{const v=String(i.v||i.voti||'').split('').map(Number),sc=P.
 P.fitTiles=(g,cols,rows)=>{if(!g)return;const f=()=>{g.style.width='';if(innerWidth<=860)return;const W=g.clientWidth,H=innerHeight-g.getBoundingClientRect().top-16,s=Math.min(W/cols,H/rows);g.style.width=Math.floor(s*cols)+'px'};requestAnimationFrame(f);addEventListener('resize',f)};
 // griglia di riquadri: ogni riquadro ha titolo e anteprima, al clic apre il pannello
 P.tiles=(L,cols)=>`<div class="tgr" style="--c:${cols}">${L.map((t,k)=>`<button type="button" class="tgi" data-t="${k}"><span class="tgp">${t.prev}</span><span class="tgt">${t.t}</span></button>`).join('')}</div>`;
-// 18/12 (Barto): freccia di Danese a destra al centro della tendina per passare alla successiva (e tasto → della tastiera)
-P.pnext=(pn,go)=>{const b=document.createElement('button');b.type='button';b.className='pnx';b.setAttribute('aria-label','successiva');b.innerHTML='<i class="dar"></i>';b.onclick=e=>{e.stopPropagation();go()};pn.querySelector('.dpb').append(b);pn.classList.add('hasnx');
- const k=e=>{if(!pn.isConnected){removeEventListener('keydown',k);return}if(e.key==='ArrowRight'&&[...document.querySelectorAll('.dpan')].pop()===pn){removeEventListener('keydown',k);go()}};addEventListener('keydown',k)};
-P.bindTiles=(el,L,body)=>{el.querySelector('.tgr').onclick=e=>{const b=e.target.closest('.tgi');if(b)body(L[+b.dataset.t],+b.dataset.t)}};
+// 18/12 (Barto): frecce di Danese ai lati della tendina, al centro: a destra la successiva, a sinistra la precedente (non sulla prima né sull'ultima); anche tasti ← →
+P.pnav=(pn,k,n,go)=>{const box=pn.querySelector('.dpb');pn.classList.add('hasnx');
+ const add=(c,ic,j,lab)=>{const b=document.createElement('button');b.type='button';b.className='pnx '+c;b.setAttribute('aria-label',lab);b.innerHTML=`<i class="${ic}"></i>`;b.onclick=e=>{e.stopPropagation();go(j)};box.append(b)};
+ if(k>0)add('pv','dal',k-1,'precedente');if(k<n-1)add('nx','dar',k+1,'successiva');
+ const kd=e=>{if(!pn.isConnected){removeEventListener('keydown',kd);return}if([...document.querySelectorAll('.dpan')].pop()!==pn||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;
+  const j=e.key==='ArrowRight'?k+1:e.key==='ArrowLeft'?k-1:-1;if(j>=0&&j<n){removeEventListener('keydown',kd);go(j)}};addEventListener('keydown',kd)};
+// apre la tendina k di una serie e ci mette le frecce, se la funzione ha aperto una tendina nuova
+P.pseq=(n,open)=>{const f=k=>{const before=[...document.querySelectorAll('.dpan')].pop();open(k);const pn=[...document.querySelectorAll('.dpan')].pop();if(pn&&pn!==before&&!pn.querySelector('.pnx'))P.pnav(pn,k,n,f)};return f};
+P.bindTiles=(el,L,body)=>{const f=P.pseq(L.length,k=>body(L[k],k));el.querySelector('.tgr').onclick=e=>{const b=e.target.closest('.tgi');if(b)f(+b.dataset.t)}};
 
 // ---------- 1.1 chi è Danese (16/12, Ale: solo il logo e la frase, grande) ----------
 // 17/12 (Barto): in «Chi è Danese» le foto delle icone e della storia arrivano dal fondo verso chi guarda, dietro il logo
@@ -79,7 +84,6 @@ P.desPanel=n=>{const d=P.DES.find(x=>x[0]===n),L=P.D.filter(i=>(i.g.designer||[]
  // 16/12 sera (Ale): foto in un quadrato a sinistra, accanto un quadrato con nome e biografia, nella metà destra tutti i prodotti senza scorrere
  const pn=P.panel(`<div class="dsl"><div class="dsq"><figure class="dsp"><img src="${IL+d[1]}.jpg" alt="${P.esc(n)}"></figure><div class="dsn"><h2>${P.esc(n)}</h2><p class="s">${L.length} prodotti nel catalogo Danese 2026</p><p class="dsb">${d[2]}</p><p class="s">Biografia: danesemilano.com</p></div></div><div class="dsx" hidden></div></div>
   <div class="dsg">${L.map((i,k)=>`<button type="button" class="dsi" data-p="${k}" title="${P.esc(i.n)}"><img src="${P.pic(i)}" alt="" loading="lazy"><span>${P.esc(i.n)}</span></button>`).join('')}</div>`,'des full');
- {const j=P.DES.findIndex(x=>x[0]===n);P.pnext(pn,()=>P.desPanel(P.DES[(j+1)%P.DES.length][0]))}
  const g=pn.querySelector('.dsg'),x2=pn.querySelector('.dsx');
  const fit=()=>{if(innerWidth<=860){g.style.removeProperty('--dc');return}const W=g.clientWidth-50,H=g.clientHeight-2,N=L.length;let best=1,bs=0;for(let c=1;c<=N;c++){const s=Math.min(W/c,H/Math.ceil(N/c));if(s>bs){bs=s;best=c}}bs=Math.floor(bs)-1;g.style.setProperty('--dc',best);g.style.setProperty('--ds',Math.floor(bs)+'px');g.classList.toggle('mini',bs<110)};
  requestAnimationFrame(fit);addEventListener('resize',fit);
@@ -97,13 +101,13 @@ P.sec('ricerca/designer',{label:'Designer',
  mount(el){const of=n=>P.D.filter(i=>(i.g.designer||[]).includes(n));
   el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/designer'),'Designer','Non sono tutti gli autori di Danese: sono i nove che abbiamo selezionato perché hanno più prodotti nel catalogo 2026 (più Giulio Iacchetti, direttore artistico dal 2019). Tocca un nome per la biografia e i prodotti.')}
    <div class="dgr">${P.DES.map(([n,f])=>`<button type="button" class="dgi" data-d="${P.esc(n)}"><span class="dgn">${P.esc(n)}</span><img class="dgp" src="sito/img-libro/${f}.jpg" alt=""><span class="dgc">${of(n).length} prodotti</span></button>`).join('')}${'<span class="dge"></span>'.repeat((5-P.DES.length%5)%5)}</div></div>${P.nx('ricerca/designer')}`;
-  el.querySelector('.dgr').onclick=e=>{const b=e.target.closest('.dgi');if(b)P.desPanel(b.dataset.d)}},
+  const dq=P.pseq(P.DES.length,k=>P.desPanel(P.DES[k][0]));el.querySelector('.dgr').onclick=e=>{const b=e.target.closest('.dgi');if(b)dq(P.DES.findIndex(x=>x[0]===b.dataset.d))}},
  unmount(){P.closePanel()}});
 // icone (16/12 sera, Barto): sezione a sé dopo i designer, spazio bianco e oggetti scontornati
 P.sec('ricerca/icone',{label:'Icone',
  mount(el){el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/icone'),'Icone','Le icone di Danese hanno tutte più di cinquant’anni: cinque oggetti disegnati da Bruno Munari ed Enzo Mari fra il 1957 e il 1967, ancora in catalogo ed entrati nelle collezioni di musei come il MoMA di New York.')}
    <div class="dgr icq">${P.ICONE.map(([n,a,t],k)=>`<button type="button" class="dgi" data-k="${k}"><span class="dgn">${P.esc(n)}</span><img src="mappe/img/${P.IX[n]}" alt=""><span class="dgc">${a} · ${t}</span></button>`).join('')}</div></div>${P.nx('ricerca/icone')}`;
-  el.querySelector('.icq').onclick=e=>{const b=e.target.closest('.dgi');if(b)P.iconPanel(+b.dataset.k)}},
+  const iq=P.pseq(P.ICONE.length,P.iconPanel);el.querySelector('.icq').onclick=e=>{const b=e.target.closest('.dgi');if(b)iq(+b.dataset.k)}},
  unmount(){P.closePanel()}});
 
 // ---------- 1.5 identità e comunicazione ----------
