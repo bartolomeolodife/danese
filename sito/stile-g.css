@@ -892,3 +892,9 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 /* 18/12 (Barto): concorrenti, solo i riquadri con i loghi, senza la striscia col nome */
 .cpgr .tgt{display:none!important}.cpgr .tgp{border-bottom:0!important}
 .hd .cpall .sbtn,.cbb .sbtn{padding:12px 14px!important}
+/* 18/12 (Barto): mission e vision, testi dei riquadri più grandi */
+.vstg .tgp{container-type:inline-size;padding:8%}
+.vstg .vtp{font-size:clamp(18px,5.4cqw,44px);line-height:1.18}
+.vstg .tgt{font-size:clamp(14px,1.1vw,18px)}
+.vsw .mkd{font-size:clamp(12px,.9vw,15px)}
+.vstg .vtp{font-size:clamp(20px,7.2cqw,56px);line-height:1.12;letter-spacing:-.01em}
