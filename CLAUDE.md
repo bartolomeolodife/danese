@@ -55,6 +55,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 18/12 (Barto): Constatazioni, le copertine «Categorie larghe, categorie strette» e «Dalla storia» e «Ogni autore porta un valore» hanno un solo quadrato, quello con le foto (`P.mapCells(lista)` sui prodotti delle due mappe insieme, `.ctp1`); le altre restano con i due quadrati a pallini. Tolte da tutte le pagine le note grigie in fondo (fonti, avvertenze: `.view .wrap>p.s` nascosto; restano nelle tendine).
 - 18/12 (Barto): le tendine non sono più a tutta pagina: intorno resta un bordo con la pagina sotto sfocata (`.dpan` più trasparente, `.dpan.full` con 2,5vh/2vw di margine e filetto). Freccia di Danese a destra al centro della tendina per passare alla successiva (`P.pnext(pannello, funzione)` in ricerca2.js, anche tasto →): nei designer (Mari → Munari → …, in giro) e in Mission e vision.
 - 18/12 (Barto): Scenari e Trend (`P.txtTiles`), titoli dei riquadri più grandi (`.txg .tgt`, 1,22vw, su una riga) e senza i numeri grigi (`.txp .n` nascosto).
+- 18/12 (Barto): Spettatori torna allo scontorno dell’8/12 sera (commit 39741b1, 259×363), più pulito di quello del 17/12.
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
