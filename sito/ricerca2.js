@@ -41,6 +41,9 @@ P.scheda=(i,brand)=>{const v=String(i.v||i.voti||'').split('').map(Number),sc=P.
 P.fitTiles=(g,cols,rows)=>{if(!g)return;const f=()=>{g.style.width='';if(innerWidth<=860)return;const W=g.clientWidth,H=innerHeight-g.getBoundingClientRect().top-16,s=Math.min(W/cols,H/rows);g.style.width=Math.floor(s*cols)+'px'};requestAnimationFrame(f);addEventListener('resize',f)};
 // griglia di riquadri: ogni riquadro ha titolo e anteprima, al clic apre il pannello
 P.tiles=(L,cols)=>`<div class="tgr" style="--c:${cols}">${L.map((t,k)=>`<button type="button" class="tgi" data-t="${k}"><span class="tgp">${t.prev}</span><span class="tgt">${t.t}</span></button>`).join('')}</div>`;
+// 18/12 (Barto): freccia di Danese a destra al centro della tendina per passare alla successiva (e tasto → della tastiera)
+P.pnext=(pn,go)=>{const b=document.createElement('button');b.type='button';b.className='pnx';b.setAttribute('aria-label','successiva');b.innerHTML='<i class="dar"></i>';b.onclick=e=>{e.stopPropagation();go()};pn.querySelector('.dpb').append(b);pn.classList.add('hasnx');
+ const k=e=>{if(!pn.isConnected){removeEventListener('keydown',k);return}if(e.key==='ArrowRight'&&[...document.querySelectorAll('.dpan')].pop()===pn){removeEventListener('keydown',k);go()}};addEventListener('keydown',k)};
 P.bindTiles=(el,L,body)=>{el.querySelector('.tgr').onclick=e=>{const b=e.target.closest('.tgi');if(b)body(L[+b.dataset.t],+b.dataset.t)}};
 
 // ---------- 1.1 chi è Danese (16/12, Ale: solo il logo e la frase, grande) ----------
@@ -76,6 +79,7 @@ P.desPanel=n=>{const d=P.DES.find(x=>x[0]===n),L=P.D.filter(i=>(i.g.designer||[]
  // 16/12 sera (Ale): foto in un quadrato a sinistra, accanto un quadrato con nome e biografia, nella metà destra tutti i prodotti senza scorrere
  const pn=P.panel(`<div class="dsl"><div class="dsq"><figure class="dsp"><img src="${IL+d[1]}.jpg" alt="${P.esc(n)}"></figure><div class="dsn"><h2>${P.esc(n)}</h2><p class="s">${L.length} prodotti nel catalogo Danese 2026</p><p class="dsb">${d[2]}</p><p class="s">Biografia: danesemilano.com</p></div></div><div class="dsx" hidden></div></div>
   <div class="dsg">${L.map((i,k)=>`<button type="button" class="dsi" data-p="${k}" title="${P.esc(i.n)}"><img src="${P.pic(i)}" alt="" loading="lazy"><span>${P.esc(i.n)}</span></button>`).join('')}</div>`,'des full');
+ {const j=P.DES.findIndex(x=>x[0]===n);P.pnext(pn,()=>P.desPanel(P.DES[(j+1)%P.DES.length][0]))}
  const g=pn.querySelector('.dsg'),x2=pn.querySelector('.dsx');
  const fit=()=>{if(innerWidth<=860){g.style.removeProperty('--dc');return}const W=g.clientWidth-50,H=g.clientHeight-2,N=L.length;let best=1,bs=0;for(let c=1;c<=N;c++){const s=Math.min(W/c,H/Math.ceil(N/c));if(s>bs){bs=s;best=c}}bs=Math.floor(bs)-1;g.style.setProperty('--dc',best);g.style.setProperty('--ds',Math.floor(bs)+'px');g.classList.toggle('mini',bs<110)};
  requestAnimationFrame(fit);addEventListener('resize',fit);

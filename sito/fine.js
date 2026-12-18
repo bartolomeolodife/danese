@@ -23,7 +23,7 @@ P.sec('conclusioni/vision',{label:'Vision e mission',
   const body=[`<p>Alla fine dell’analisi siamo tornati al punto di partenza: il manifesto con cui Danese si presenta oggi. <mark>Non funziona per tre ragioni.</mark></p><ol class="vno">${NOTE.map(([t,x])=>`<li><b>${t}</b>${x}</li>`).join('')}</ol>`,
    `<p>La vision è <mark>la direzione</mark> che un’azienda si dà per il futuro. La nostra ha due metà.</p><ol class="vno">${VIS.map(v=>`<li><b>${v[1]}</b>${v[2].replace(/<\/?p>/g,'')}</li>`).join('')}</ol>`,
    `<p>La mission dice <mark>che cosa fa l’azienda ogni giorno</mark> per seguire quella direzione.</p><p>Qui Danese torna a definirsi <mark>un editore</mark>, che sceglie autori diversi e pubblica oggetti d’uso quotidiano legati ai temi di oggi.</p><p>Rispetto al manifesto, vision e mission guardano avanti, dicono dove andare e rimettono al centro il lavoro dell’editore.</p>`];
-  P.bindTiles(el.querySelector('.vsg'),TL,t=>P.panel(`<div class="ecp csp"><div class="ect"><p class="kick">mission e vision · ${t.k+1} di 3</p><h2>${t.t}</h2>${body[t.k]}</div><div class="ecv vbig"><p class="vlab">${BL[t.k][0]}</p><p class="vtx${t.k?'':' man'}">${t.k?'':'«'}${TX[t.k]}${t.k?'':'»'}</p></div></div>`,'ecopan cspan'))},
+  const vopen=t=>{const pn=P.panel(`<div class="ecp csp"><div class="ect"><p class="kick">mission e vision · ${t.k+1} di 3</p><h2>${t.t}</h2>${body[t.k]}</div><div class="ecv vbig"><p class="vlab">${BL[t.k][0]}</p><p class="vtx${t.k?'':' man'}">${t.k?'':'«'}${TX[t.k]}${t.k?'':'»'}</p></div></div>`,'ecopan cspan');P.pnext(pn,()=>vopen(TL[(t.k+1)%TL.length]))};P.bindTiles(el.querySelector('.vsg'),TL,vopen)},
  unmount(){}});
 
 // ---------- mercato ----------

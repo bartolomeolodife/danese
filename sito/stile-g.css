@@ -927,3 +927,13 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 .ctp1{height:100%;aspect-ratio:1;max-width:100%;margin:0 auto;display:flex;align-items:center}.ctp1 .mcell{height:100%;width:auto;max-width:100%}
 /* 18/12 Barto: niente note grigie (fonti, avvertenze) in fondo alle pagine */
 .view .wrap>p.s{display:none}
+/* 18/12 Barto: la tendina dei designer non è più a tutta pagina: bordo con lo sfondo sfocato; freccia per la successiva */
+.dpan{background:rgba(255,255,255,.45);backdrop-filter:blur(10px)}
+.dpan.full{padding:2.5vh 2vw}
+.dpan.full .dpb{height:95vh;border:1px solid #000;overflow:hidden}
+.pnx{position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #000;cursor:pointer;z-index:3;color:#000;padding:0}
+.pnx:hover{background:#000;color:#fff}.pnx .dar{width:22px;height:12px}
+.dpan.hasnx:not(.full) .dpb{padding-right:76px}
+@media(max-width:860px){.dpan.full{padding:0}.dpan.full .dpb{height:auto;border:0}.pnx{top:auto;bottom:0;transform:none;position:sticky;margin-left:auto}}
+.dpan.full .dsi{min-height:0;min-width:0;overflow:hidden}
+.dpan.full .dsg{gap:0}.dpan.full .dsi{width:var(--ds,120px);height:var(--ds,120px);box-sizing:border-box}.dpan.full .dsi img{min-height:0;height:0;flex:1 1 0}
