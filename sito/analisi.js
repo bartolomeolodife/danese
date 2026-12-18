@@ -56,7 +56,7 @@ P.sec('ricerca/metodo',{label:'Il metodo',
    {t:'Dalle tavole al quadrato dei valori',prev:P.mapCells(),html:`<div class="m2"><div class="mtx"><p>I 180 prodotti del catalogo Danese 2026 occupano <mark>32 delle 49 caselle</mark> del quadrato: le altre 17 sono combinazioni di valori che Danese oggi non propone.</p><p>Per arrivare a questa mappa abbiamo dato a ogni prodotto <mark>quattro voti da 0 a 3</mark>, uno per valore, guardando foto, funzione, materiali, costruzione, prezzo e descrizione della scheda; i voti sono una nostra lettura.</p><p>Dai voti viene la posizione: in orizzontale la ludica meno la critica, in verticale l’utopica meno la pratica. Ogni differenza va da −3 a +3, per questo la mappa ha sette righe e sette colonne. Nella mappa ogni casella occupata mostra un solo oggetto, anche se può contenerne molti.</p></div>${P.mapCells()}</div>`}];
   el.innerHTML=`<div class="wrap dpage">${P.hd(P.kick('ricerca/metodo'),'Il metodo','Lo strumento che usiamo nasce dal lavoro di tre studiosi: Greimas fissa la struttura, Floch la riempie con i valori del consumo, Semprini la trasforma in una mappa. Tocca un riquadro per vederlo nel dettaglio.')}${P.tiles(T,4)}</div>${P.nx('ricerca/metodo')}`;
   P.bindTiles(el,T,(t,k)=>P.panel(`<p class="s">il metodo · ${k+1} di ${T.length}</p><h2>${t.t}</h2>${t.html}`,'met'));
-  P.fitTiles&&P.fitTiles(el.querySelector('.tgr'),4,1)},
+  el.querySelector('.tgr').classList.add('ttop');P.fitTiles&&P.fitTiles(el.querySelector('.tgr'),4,1)},
  unmount(){P.closePanel()}});
 
 // ---------- il taglio del 2017 ----------

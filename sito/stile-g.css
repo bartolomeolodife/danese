@@ -1031,3 +1031,12 @@ body.dpo .vlib{visibility:hidden}
 .stgr .tgp{padding:18px!important}
 .stq{font:700 clamp(20px,2.1vw,32px)/1.05 var(--sans)!important;letter-spacing:-.02em}
 .stgr .tgp img.stim{bottom:6%;height:62%!important;width:auto!important;aspect-ratio:1}
+/* 18/12 Barto: titolo in alto dentro il riquadro, come designer e storia (classe .ttop sulla griglia) */
+.ttop .tgi{position:relative}
+.ttop .tgt{position:absolute;top:0;left:0;right:0;border:0!important;padding:18px;background:none;font:700 clamp(20px,2.1vw,32px)/1.05 var(--sans);letter-spacing:-.02em;text-transform:uppercase;z-index:1;pointer-events:none}
+.ttop .tgp{height:100%;box-sizing:border-box;padding:calc(36px + 2.2em) 8% 8%!important;border-bottom:0!important}
+.ttop .tgi{display:flex;flex-direction:column}
+.ttop .tgt{position:static;order:-1;flex:none}
+.ttop .tgp{flex:1;min-height:0;height:auto;padding:2% 8% 8%!important;aspect-ratio:auto!important}
+.ttop .tgp>*{max-height:100%}
+.ttop .tgp svg{max-height:100%;width:auto;max-width:100%}
