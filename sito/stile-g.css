@@ -990,3 +990,10 @@ body.dpo .vlib{visibility:hidden}
 .g3 .g3l,.g3 .g3q{display:none!important}
 /* 18/12 Barto: nelle copertine dei riquadri solo gli assi, senza i nomi dei valori */
 .tgp .fm .fl,.tgp .mcell .al{display:none}
+/* 18/12 Barto: date su una riga e una foto d'archivio del periodo nella copertina */
+.stgr .tgp{position:relative}
+.stq{display:block;white-space:nowrap;font-size:clamp(20px,2.15vw,36px)}.stq b:first-child::after{content:none}
+.stim{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);height:66%;aspect-ratio:1;width:auto;max-width:86%;object-fit:cover;filter:grayscale(1);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.stgr .tgi:hover .stim{transform:translateX(-50%) scale(1.04)}
+.stim{width:58%;aspect-ratio:auto}
+.stgr .tgp img.stim{object-fit:cover!important;width:58%!important;height:66%!important;max-height:none!important}

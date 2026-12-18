@@ -142,7 +142,7 @@ P.sec('ricerca/storia',{label:'Storia',
 // (la versione a righe del 16/12 è nella cronologia git, commit prima del 18/12)
 P.SEC['ricerca/storia'].mountG=function(el,S,yr){
  const ds=(a,b)=>`${a} — ${b==='oggi'?'oggi':b}`;
- const T=P.PER.map(([a,b,t],k)=>({t,k,prev:`<div class="stq"><b>${a}</b><b>${b==='oggi'?'oggi':b}</b></div>`}));
+ const T=P.PER.map(([a,b,t],k)=>{const im=((S[k+1]||{}).img||[])[0];return {t,k,prev:`<div class="stq">${ds(a,b)}</div>${im?`<img class="stim" src="${im}" alt="" loading="lazy">`:''}`}});
  el.innerHTML=`<div class="wrap stw">${P.hd('','Storia','Danese nasce a Milano nel 1957 e in quasi settant’anni cambia proprietà e direzione più volte. Abbiamo diviso la sua storia in sette periodi, con i testi e le foto dell’archivio Danese. Tocca un periodo per il dettaglio.')}<div class="stg"></div></div>`;
  const box=el.querySelector('.stg');box.innerHTML=P.tiles(T,4);const gr=box.querySelector('.tgr');gr.classList.add('stgr');P.fitTiles(gr,4,2);
  const caps=Object.assign({},...S.map(x=>x.caps||{}));
