@@ -69,7 +69,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): Scenari e Trend senza tendine: tutti i testi stanno nel riquadro (frase in grassetto e sotto il testo completo; `P.txtTiles(…, full=true)`, classe `.txfull`, testo in `cqw` per stare senza scorrere; dal pomeriggio del 19/12 corpo 4,8cqw e interlinea 1,3).
 - 19/12 (Barto): «Cosa non funziona», il testo del riquadro largo in basso (`.cq.w2`) parte in alto, alla stessa altezza della domanda a sinistra.
 - 19/12 (Barto): disegno di Petronio (critica, `sito/disegni/metodo/critica.webp`) era tagliato a destra e in alto: rifatto dal PDF di stampa (p. 88, 900 dpi, bianco reso trasparente, 937×758), `P.DIS.critica` = 75.
-- 19/12 (Barto): Analisi semiotica senza la vista «immagini»: restano pallini (predefinita) e baricentri. Flores: tolto dallo scontorno l’escavatore giallo che non c’entrava (599×351).
+- 19/12 (Barto): Analisi semiotica senza la vista «immagini»: restano pallini (predefinita), macchie (rimessa lo stesso giorno: `P.blob` disegnato nello svg `.bx` sopra la mappa, una macchia per gruppo se «dividi per» è attivo) e baricentri. Flores: tolto dallo scontorno l’escavatore giallo che non c’entrava (599×351).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

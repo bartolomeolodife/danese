@@ -116,7 +116,7 @@ P.sec('analisi/prodotti',{label:'Prodotti Danese',
   el.innerHTML=`<div class="wrap prod">${P.hd(P.kick('analisi/prodotti'),'Analisi semiotica','Divisi per valore, i 180 prodotti del catalogo Danese 2026 non si distribuiscono in modo uniforme: 55 stanno nell’area della pratica, uno solo in quella della critica. Per mostrarlo presentiamo il catalogo per valore, non per categoria come fanno i cataloghi, usando la mappa di Semprini: prima i quattro valori lungo gli assi, poi i quattro quadranti e infine il centro, dove stanno gli oggetti in cui nessun valore prevale. Passa sugli oggetti per vederli, cliccali per la scheda.')}
    <div class="chips zbar" data-k="Z"><span class="s">aree</span><button class="chip" type="button" data-v="">tutte</button>${P.AREE.map(([z])=>`<button class="chip" type="button" data-v="${z}">${z}</button>`).join('')}</div><p class="ztx" aria-live="polite"></p>
    <div class="atl-bar"><label class="srch"><span class="s">cerca</span><input type="search" placeholder="cucchiaio, lampada, legno, Munari…" value="${P.esc(st.q)}"></label>
-    <div class="chips" data-k="view"><span class="s">vista</span>${[['pallini','pallini'],['bari','baricentri']].map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${t}</button>`).join('')}</div>
+    <div class="chips" data-k="view"><span class="s">vista</span>${[['pallini','pallini'],['macchie','macchie'],['bari','baricentri']].map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${t}</button>`).join('')}</div>
     <div class="chips" data-k="G"><span class="s">dividi per</span>${P.GRP.map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${k?t+' ▾':t}</button>`).join('')}</div></div>
    <div class="gbar" aria-live="polite"></div>
    <div class="pm2"><div class="mp"><div class="atl sq"></div></div><aside class="pv"><div class="pvi"></div><div class="st"></div></aside></div></div>${P.nx('analisi/prodotti')}`;
@@ -145,12 +145,16 @@ P.sec('analisi/prodotti',{label:'Prodotti Danese',
      S.forEach((i,j)=>{const nd=nodes[D.indexOf(i)],im=!!P.IX[i.n],w=im?sz:Math.min(sz*.32,ds*.8);Object.assign(nd.style,{left:(ox+(j%k)*sz+(sz-w)/2)+'%',top:(oy+Math.floor(j/k)*sz+(sz-w)/2)+'%',width:w+'%',height:w+'%'})})}
     else{const S=[...L].sort((a,b)=>String(col(a)).localeCompare(String(col(b)))),n=S.length,k=Math.ceil(Math.sqrt(n)),r=Math.ceil(n/k),ox=x0+(cw-k*ds)/2,oy=y0+(cw-r*ds)/2,w=ds*.78;
      S.forEach((i,j)=>{const nd=nodes[D.indexOf(i)];Object.assign(nd.style,{left:(ox+(j%k)*ds+(ds-w)/2)+'%',top:(oy+Math.floor(j/k)*ds+(ds-w)/2)+'%',width:w+'%',height:w+'%'})})}});
-   nodes.forEach(nd=>{const i=D[+nd.dataset.k],o=on(i);nd.classList.toggle('dot',st.view!=='foto'||!P.IX[i.n]);nd.style.background=st.view==='foto'&&P.IX[i.n]?'transparent':col(i);nd.classList.toggle('off',!o);nd.classList.toggle('faint',st.view==='bari'&&o)});
+   nodes.forEach(nd=>{const i=D[+nd.dataset.k],o=on(i);nd.classList.toggle('dot',st.view!=='foto'||!P.IX[i.n]);nd.style.background=st.view==='foto'&&P.IX[i.n]?'transparent':col(i);nd.classList.toggle('off',!o);nd.classList.toggle('faint',(st.view==='bari'||st.view==='macchie')&&o)});
    // baricentri
    const bx=map.querySelector('.bx'),X=x=>(x+3.5)*100,Y=y=>(3.5-y)*100;
    if(st.view==='bari'){const groups=st.G?keys.filter(k=>!off.has(k)).map(k=>[k,cm[k],vis.filter(i=>gv(i).includes(k))]).filter(g=>g[2].length):[['tutto','#e0442a',vis]];
     bx.innerHTML=groups.map(([k,c,L])=>{const[x,y]=P.cent(L);return `<g stroke="${c}" stroke-width="5"><circle cx="${X(x)}" cy="${Y(y)}" r="14" fill="#fff"/><line x1="${X(x)-26}" x2="${X(x)+26}" y1="${Y(y)}" y2="${Y(y)}"/><line x1="${X(x)}" x2="${X(x)}" y1="${Y(y)-26}" y2="${Y(y)+26}"/></g>`}).join('');
-    P.$$('g',bx).forEach((g,j)=>{const[k,,L]=groups[j];g.innerHTML+=`<title>${k}: ${L.length} famiglie</title>`})}else bx.innerHTML='';
+    P.$$('g',bx).forEach((g,j)=>{const[k,,L]=groups[j];g.innerHTML+=`<title>${k}: ${L.length} famiglie</title>`})}
+   // 19/12 (Barto): vista a macchie, dove si addensano i prodotti (per gruppo se «dividi per» è attivo)
+   else if(st.view==='macchie'&&window.d3){const groups=st.G?keys.filter(k=>!off.has(k)).map(k=>({items:vis.filter(i=>gv(i).includes(k)),col:cm[k]})).filter(g=>g.items.length):[{items:vis,col:'#1b1b1b'}];
+    bx.innerHTML=P.blob(groups,{size:700,pad:0,labels:false}).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/<rect[^>]*\/>/,'').replace(/<line[^>]*\/><line[^>]*\/>$/,'')}
+   else bx.innerHTML='';
    P.$$('.zbar .chip',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.Z));
    {const a=P.AREE.find(a=>a[0]===st.Z),n=D.filter(i=>zo(i)===st.Z).length,zt=el.querySelector('.ztx');
     zt.innerHTML=a?`<b>${a[0]}</b> ${a[1]} ${st.Z==='critica'?'In Danese ce n’è uno solo, Petronio di Mario Cucinella.':n?`In Danese sono ${n} su ${D.length}.`:`In Danese è vuota: nessuno dei ${D.length} prodotti ci sta.`}${st.Z==='centro'?' Putrella di Enzo Mari è l’unico che sta esattamente sull’incrocio.':''}`:'';zt.classList.toggle('on',!!a)}
