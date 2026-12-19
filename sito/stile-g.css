@@ -1101,3 +1101,10 @@ body.dpo .pnx.tvn{display:none}
 .stgr .tgp{padding:14px!important}
 .stgr .stq{font-size:clamp(15px,1.35vw,24px)!important;white-space:nowrap}
 .stgr .tgp img.stim{height:auto!important;width:60%!important;aspect-ratio:1;bottom:8%}
+
+/* 19/12 (Barto): tendina della storia, foto non più ingrandibili; la fila sta a metà altezza (la didascalia non sposta il centro). Pagina Storia: la riga dei sette periodi a metà della pagina (P.fitTiles(…,1)) */
+.stpan .stv{align-items:center;padding-top:0;padding-bottom:56px}
+.stpan .stv .sgi{position:relative}
+.stpan .stv .sgi img{cursor:inherit;transition:none}
+.stpan .stv .sgi:hover img{transform:none}
+.stpan .stv .sgi figcaption{position:absolute;top:100%;left:0;right:0;min-width:0}
