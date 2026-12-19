@@ -112,11 +112,11 @@ P.AREE=[['ludica','Gli oggetti ludici varrebbero anche se non servissero a nient
  ['euforia','L’euforia è l’incontro di pratica e ludica: un oggetto d’uso che dà piacere. Sul quadrato è l’angolo in basso a destra.'],
  ['centro','Al centro stanno gli oggetti in cui nessun valore prevale. Sul quadrato è l’area intorno all’incrocio degli assi.']];
 P.sec('analisi/prodotti',{label:'Prodotti Danese',
- mount(el){const D=P.D,st=P.S('atlas',{view:'foto',G:'',off:{},q:'',Z:''});const zo=i=>{const[x,y]=P.xy(i.v);return P.zona(x,y)};
+ mount(el){const D=P.D,st=P.S('atlas',{view:'pallini',G:'',off:{},q:'',Z:''});if(st.view==='foto')st.view='pallini';const zo=i=>{const[x,y]=P.xy(i.v);return P.zona(x,y)};
   el.innerHTML=`<div class="wrap prod">${P.hd(P.kick('analisi/prodotti'),'Analisi semiotica','Divisi per valore, i 180 prodotti del catalogo Danese 2026 non si distribuiscono in modo uniforme: 55 stanno nell’area della pratica, uno solo in quella della critica. Per mostrarlo presentiamo il catalogo per valore, non per categoria come fanno i cataloghi, usando la mappa di Semprini: prima i quattro valori lungo gli assi, poi i quattro quadranti e infine il centro, dove stanno gli oggetti in cui nessun valore prevale. Passa sugli oggetti per vederli, cliccali per la scheda.')}
    <div class="chips zbar" data-k="Z"><span class="s">aree</span><button class="chip" type="button" data-v="">tutte</button>${P.AREE.map(([z])=>`<button class="chip" type="button" data-v="${z}">${z}</button>`).join('')}</div><p class="ztx" aria-live="polite"></p>
    <div class="atl-bar"><label class="srch"><span class="s">cerca</span><input type="search" placeholder="cucchiaio, lampada, legno, Munari…" value="${P.esc(st.q)}"></label>
-    <div class="chips" data-k="view"><span class="s">vista</span>${[['foto','immagini'],['pallini','pallini'],['bari','baricentri']].map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${t}</button>`).join('')}</div>
+    <div class="chips" data-k="view"><span class="s">vista</span>${[['pallini','pallini'],['bari','baricentri']].map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${t}</button>`).join('')}</div>
     <div class="chips" data-k="G"><span class="s">dividi per</span>${P.GRP.map(([k,t])=>`<button class="chip" type="button" data-v="${k}">${k?t+' ▾':t}</button>`).join('')}</div></div>
    <div class="gbar" aria-live="polite"></div>
    <div class="pm2"><div class="mp"><div class="atl sq"></div></div><aside class="pv"><div class="pvi"></div><div class="st"></div></aside></div></div>${P.nx('analisi/prodotti')}`;
