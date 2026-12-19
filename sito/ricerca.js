@@ -182,8 +182,13 @@ P.sec('ricerca/tipologiche',{label:'Tipologiche',
    const [c,sz]=innerWidth<760?[2,W/2]:best;stg.style.setProperty('--sc',c);stg.style.width=Math.floor(sz*c)+'px'};
   requestAnimationFrame(fitT);this.onR=fitT;addEventListener('resize',fitT);
   this.update(sub)})},
- update(sub){if(!this.sp)return;if(sub[0])this.sp.open(sub[0]);else this.sp.close()},
- unmount(){removeEventListener('resize',this.onR)}});
+ update(sub){if(!this.sp)return;if(sub[0])this.sp.open(sub[0]);else this.sp.close();this.nav(sub[0]?+sub[0]:0)},
+ // 19/12 (Barto): tavola aperta, frecce di Danese ai lati a metà altezza per la tavola prima e dopo (anche tasti ← →)
+ nav(k){document.querySelectorAll('.tvn').forEach(b=>b.remove());removeEventListener('keydown',this.kd||(()=>{}));if(!k)return;
+  const n=8,mk=(c,ic,j,lab)=>{const b=document.createElement('button');b.type='button';b.className='pnx tvn '+c;b.setAttribute('aria-label',lab);b.innerHTML=`<i class="${ic}"></i>`;b.onclick=()=>P.go('ricerca/tipologiche/'+j);document.body.append(b)};
+  if(k>1)mk('pv','dal',k-1,'tavola precedente');if(k<n)mk('nx','dar',k+1,'tavola successiva');
+  this.kd=e=>{if(document.querySelector('.dpan')||/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||''))return;if(e.key==='ArrowRight'&&k<n)P.go('ricerca/tipologiche/'+(k+1));if(e.key==='ArrowLeft'&&k>1)P.go('ricerca/tipologiche/'+(k-1))};addEventListener('keydown',this.kd)},
+ unmount(){removeEventListener('resize',this.onR);this.nav(0)}});
 P.tvsvg=(t,T)=>{const cols=26,gap=[5,6,15,19,21,25],cw=7,W=cols*cw+gap.length*5,H=Math.round(W*.62),rh=H/Math.max(t.rows.length,8);
  const X=c=>c*cw+gap.filter(g=>c>=g).length*5;let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
  t.rows.forEach((r,k)=>{for(let c=0;c<cols;c++)s+=`<rect x="${X(c)}" y="${(k*rh).toFixed(2)}" width="${cw-1}" height="${Math.max(rh-1,1).toFixed(2)}" fill="${r.m.includes(c)?'#000':'#efefef'}"/>`});

@@ -1050,3 +1050,6 @@ body.dpo .vlib{visibility:hidden}
 .sch .dsb,.sch p{font-size:clamp(16px,1.15vw,19px);line-height:1.5}
 .sch .gpvb{font-size:clamp(13px,1vw,16px)}
 @media(max-width:860px){.sch{grid-template-columns:1fr}.sch figure{min-height:0}.dpan:has(.sch) .dpb{padding:46px 16px 20px}}
+/* 19/12 Barto: frecce nella tavola tipologica aperta */
+body .pnx.tvn{display:flex;position:fixed;top:50vh;z-index:90}.pnx.tvn.nx{right:var(--m,16px);left:auto}.pnx.tvn.pv{left:var(--m,16px);right:auto}
+body.dpo .pnx.tvn{display:none}
