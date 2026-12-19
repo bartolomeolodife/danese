@@ -17,19 +17,45 @@
   host.insertBefore(renderer.domElement, host.firstChild);
   var scene = new T3.Scene();
   var camera = new T3.PerspectiveCamera(28, 1, 0.1, 80);
-  var hemi = new T3.HemisphereLight(0xffffff, 0x9a9a9a, 0.5); scene.add(hemi);   // 19/12: fondo nero, luce più forte e riflesso più netto (Barto)
-  var sun = new T3.DirectionalLight(0xffffff, 0.5);
-  sun.position.set(-2.2, 6, 3.2); sun.castShadow = true;
+  var hemi = new T3.HemisphereLight(0xffffff, 0x2a2a2a, 0.27); scene.add(hemi);   // 19/12: fondo nero, luce più forte e riflesso più netto (Barto)
+  var sun = new T3.DirectionalLight(0xffffff, 0.22);
+  sun.position.set(-2.2, 6, 3.2); sun.castShadow = false;
   sun.shadow.mapSize.set(2048, 2048);
   var sc = sun.shadow.camera; sc.left = -3; sc.right = 3; sc.top = 3; sc.bottom = -3; sc.near = 1; sc.far = 14;
   sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.003; sun.shadow.radius = 6;
   scene.add(sun);
   // una luce di taglio che fa il riflesso sulla carta lucida
-  var gloss = new T3.DirectionalLight(0xffffff, 0.75); gloss.position.set(2.5, 3.2, -1.5); scene.add(gloss);
-  var spot = new T3.PointLight(0xffffff, 0.55, 0, 2); spot.position.set(-1.2, 4.5, 2.6); scene.add(spot);
+  var gloss = new T3.DirectionalLight(0xffffff, 0.3); gloss.position.set(2.5, 3.2, -1.5); scene.add(gloss);
+  var spot = new T3.PointLight(0xffffff, 0.2, 0, 2); spot.position.set(-1.2, 4.5, 2.6); scene.add(spot);
   var fill = new T3.DirectionalLight(0xffffff, 0.12); fill.position.set(3, 2, 3); scene.add(fill);
-  var ground = new T3.Mesh(new T3.PlaneGeometry(40, 40), new T3.ShadowMaterial({ opacity: 0, depthWrite: false }));
+  /* 19/12 (Barto): un ambiente, non uno sfondo: pavimento scuro da studio fotografico che sfuma nel nero (nebbia),
+     un faro dall'alto che fa la pozza di luce e l'ombra del libro sospeso, e un riflesso da softbox sulla copertina lucida */
+  var ground = new T3.Mesh(new T3.PlaneGeometry(60, 60), new T3.MeshLambertMaterial({ color: 0x0c0c0c }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  scene.fog = new T3.Fog(0x000000, 6, 16);
+  var pool = new T3.SpotLight(0xffffff, 0.72, 0, 0.3, 1, 1);
+  pool.position.set(0, 8, 0.25); pool.target.position.set(0, -1.2, 0); pool.castShadow = true;
+  pool.shadow.mapSize.set(1024, 1024); pool.shadow.radius = 8; pool.shadow.bias = -0.0004; pool.shadow.camera.near = 2; pool.shadow.camera.far = 14;
+  scene.add(pool); scene.add(pool.target);
+  // il fascio di luce visibile: un cono trasparente che scende dal faro e si apre verso il pavimento
+  var beam = (function () {
+    var c = document.createElement('canvas'); c.width = 4; c.height = 256; var g = c.getContext('2d');
+    var gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0.05)');
+    g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+    var hh = 9.2, geo = new T3.CylinderGeometry(0.12, Math.tan(0.3) * hh + 0.3, hh, 64, 1, true);
+    var m = new T3.MeshBasicMaterial({ map: new T3.CanvasTexture(c), transparent: true, opacity: 0.16, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide, fog: false });
+    var mesh = new T3.Mesh(geo, m); mesh.position.set(0, 8 - hh / 2, 0.22); mesh.renderOrder = 2; scene.add(mesh); return mesh;
+  })();
+  var ENV = (function () {
+    function face(box) {
+      var c = document.createElement('canvas'); c.width = c.height = 128; var g = c.getContext('2d');
+      var gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#0c0c0c'); gr.addColorStop(1, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      if (box) { g.filter = 'blur(6px)'; g.fillStyle = '#fff'; g.fillRect(box[0], box[1], box[2], box[3]); }
+      return c;
+    }
+    var t = new T3.CubeTexture([face([70, 30, 40, 70]), face(null), face([24, 24, 80, 80]), face(null), face([20, 40, 30, 50]), face(null)]);
+    t.needsUpdate = true; return t;
+  })();
   var stackGroup = new T3.Group(); scene.add(stackGroup);
   // ombra morbida sotto il libro aperto, come nelle foto di prodotto: sul fondo bianco del sito le pagine bianche restano leggibili
   var halo = (function () {
@@ -59,12 +85,12 @@
     return mirror ? e.m : e.a;
   }
   function ready(t) { return !t || t._ready; }
-  var _fore = null;
-  function foreTex() {
-    if (_fore) return _fore;
-    _fore = new T3.TextureLoader().load(D.base + 'taglio.png?v=2026-12-19a', function () { dirty = true; });
-    _fore.encoding = T3.sRGBEncoding; _fore.anisotropy = 8; _fore.magFilter = T3.NearestFilter; _fore.minFilter = T3.LinearMipMapLinearFilter;
-    return _fore;
+  var _edges = {};
+  function foreTex(k) {
+    k = k || 'taglio'; if (_edges[k]) return _edges[k];
+    var t = _edges[k] = new T3.TextureLoader().load(D.base + k + '.png?v=2026-12-19b', function () { dirty = true; });
+    t.encoding = T3.sRGBEncoding; t.anisotropy = 8; t.magFilter = T3.NearestFilter; t.minFilter = T3.LinearMipMapLinearFilter;
+    return t;
   }
   function edgeTexture(r, g0, b) {
     var c = document.createElement('canvas'); c.width = 4; c.height = 512;
@@ -89,7 +115,7 @@
     this.isCover = function (l) { return l === 0 || l === NL; };
     // carta patinata lucida: un riflesso morbido; copertina plastificata lucida: un riflesso più netto
     function paperMat(o) { o.specular = new T3.Color(0x262626); o.shininess = 38; return new T3.MeshPhongMaterial(o); }
-    function setGloss(m, cover) { m.specular.setHex(cover ? 0xb0b0b0 : 0x303030); m.shininess = cover ? 140 : 40; }
+    function setGloss(m, cover) { m.specular.setHex(cover ? 0x2e2e2e : 0x222222); m.shininess = cover ? 70 : 38; var e = cover ? ENV : null; if (m.envMap !== e) { m.envMap = e; m.combine = T3.MixOperation; m.reflectivity = 0.05; m.needsUpdate = true; } }
     var WHITE = new T3.Color(0xffffff);
     function setMap(m, t) { if (t && !ready(t)) return; var w = t || null; if (m.map !== w) { m.map = w; m.needsUpdate = true; } m.color.copy(w ? WHITE : PAPER); }
 
@@ -134,8 +160,10 @@
       this.mBot = paperMat({ color: PAPER }); setGloss(this.mBot, true);
       // 19/12 (Barto): il taglio esterno con le sezioni colorate come nella copia stampata (taglio.png: il bordo di ogni foglio, da strumenti/libro/taglio.py)
       this.mFore = new T3.MeshLambertMaterial({ color: 0xffffff, map: foreTex() }); this.mFore.shadowSide = T3.DoubleSide; this.rg = [-1, -1];
+      // testa e piede: fatti di pagine come il taglio esterno (solo i filetti delle pagine a colore pieno)
+      this.mHead = new T3.MeshLambertMaterial({ color: 0xffffff, map: foreTex('testa') }); this.mFoot = new T3.MeshLambertMaterial({ color: 0xffffff, map: foreTex('piede') }); this.mHead.shadowSide = this.mFoot.shadowSide = T3.DoubleSide;
       this.mTop.shadowSide = this.mEdge.shadowSide = this.mBot.shadowSide = T3.DoubleSide;
-      this.mesh = new T3.Mesh(new T3.BufferGeometry(), [this.mTop, this.mEdge, this.mBot, this.mFore]);
+      this.mesh = new T3.Mesh(new T3.BufferGeometry(), [this.mTop, this.mEdge, this.mBot, this.mFore, this.mHead, this.mFoot]);
       this.mesh.castShadow = true; this.mesh.receiveShadow = true;
       this.h = -1; this.c = -1; this.a = -9;
       book.add(this.mesh);
@@ -154,14 +182,16 @@
       for (i = 0; i < NXS; i++) { var a = rows[i], b = rows[i + 1]; if (sd > 0) idx.push(a[0], a[1], b[0], b[0], a[1], b[1]); else idx.push(a[0], b[0], a[1], b[0], b[1], a[1]); }
       g1 = idx.length;
       // fianchi e taglio: il blocco delle pagine
+      var gs = [g1], vt0 = 1 - rg[0] / NR, vb0 = 1 - (rg[1] + 1) / NR;
       [-1, 1].forEach(function (zs) {
         var z = zs * H / 2, prev = null;
         for (var i = 0; i <= NXS; i++) {
           var s = sAt(i), x = sd * s * W, y0 = yb(s), y = topY(s, h) + y0;
-          var p = [v(xb(s), y0, z, s * 2, 0, 1), v(x, y, z, s * 2, (y - y0) * 50, 1)];
+          var p = [v(xb(s), y0, z, s, vb0, 1), v(x, y, z, s, vt0, 1)];
           if (prev) { if ((zs > 0) === (sd > 0)) idx.push(prev[0], p[0], prev[1], p[0], p[1], prev[1]); else idx.push(prev[0], prev[1], p[0], p[0], prev[1], p[1]); }
           prev = p;
         }
+        gs.push(idx.length);
       });
       gq = idx.length;
       // taglio esterno: u = dalla testa al piede della pagina, v = i fogli (riga 0 = copertina in alto nell'immagine)
@@ -179,7 +209,7 @@
       var geo = new T3.BufferGeometry();
       geo.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T3.Float32BufferAttribute(uv, 2));
       geo.setAttribute('color', new T3.Float32BufferAttribute(col, 3)); geo.setIndex(idx);
-      geo.addGroup(0, g1, 0); geo.addGroup(g1, gq - g1, 1); geo.addGroup(gq, g2 - gq, 3); geo.addGroup(g2, idx.length - g2, 2); geo.computeVertexNormals();
+      geo.addGroup(0, g1, 0); geo.addGroup(gs[0], gs[1] - gs[0], 4); geo.addGroup(gs[1], gs[2] - gs[1], 5); geo.addGroup(gq, g2 - gq, 3); geo.addGroup(g2, idx.length - g2, 2); geo.computeVertexNormals();
       this.mesh.geometry.dispose(); this.mesh.geometry = geo;
     };
     Stack.prototype.set = function (h, A, topTex, botTex, coverTop, rg) {
@@ -372,17 +402,17 @@
     if (m === 'stack') return camera.aspect < 1 ? fitDist(W * 2.1, H * 1.6) : fitDist(W * 2.4, H * 2.0);
     return camera.aspect < 1 ? fitDist(2 * W * 1.1, H * 1.5) : fitDist(2 * W * 1.35, H * 1.75);
   }
-  var EL_READ = 1.18;
+  var EL_READ = 1.18, floatY = 0, floatR = 0;
   function place() {
     var tb = libro.T, r = S.read;
     libro.root.position.set(0, 0, 0);
     stackGroup.rotation.set(S.pitch * (1 - r), S.yaw * (1 - r), 0, 'YXZ');
-    stackGroup.position.y = -tb / 2 * (1 - r);
+    stackGroup.position.y = -tb / 2 * (1 - r) + floatY; stackGroup.rotation.z = floatR;
     libro.setCenter(r);
     ground.position.y = (-1.2 * (1 - r)) - 0.0005;
-    ground.material.opacity = 0.07 + 0.05 * r;
     halo.material.opacity = 0.32 * r * r; halo.visible = r > 0.01; halo.position.x = S.read > .99 && libro.L() > libro.NL ? -W / 2 : 0;
     var d = S.dist / S.zoom, el = S.el;
+    scene.fog.near = d * 0.75; scene.fog.far = d * 1.9;
     camera.position.set(S.px + Math.sin(S.az) * Math.cos(el) * d, Math.sin(el) * d, S.pz + Math.cos(S.az) * Math.cos(el) * d);
     camera.lookAt(S.px, S.look, S.look * 0.3 + S.pz);
     var nr = Math.max(0.05, d * 0.3), fr = d * 3.5;
@@ -584,8 +614,8 @@
     var lt = mode === 'read' ? 1 : 0;
     if (Math.abs(lt - lightK) > 0.002) {
       lightK += (lt - lightK) * Math.min(1, dt * 5);
-      hemi.intensity = 0.5 + 0.07 * lightK; sun.intensity = 0.5 - 0.11 * lightK;
-      gloss.intensity = 0.75 - 0.7 * lightK; spot.intensity = 0.55 - 0.5 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
+      hemi.intensity = 0.27 + 0.3 * lightK; pool.intensity = 0.72 - 0.3 * lightK; sun.intensity = 0.22 + 0.18 * lightK; sun.castShadow = lightK > 0.5; beam.material.opacity = 0.16 * (1 - lightK);
+      gloss.intensity = 0.3 - 0.25 * lightK; spot.intensity = 0.2 - 0.15 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
     }
     if (tweens.length) { tweens = tweens.filter(function (f) { return !f(now); }); dirty = true; }
     if (libro.flip && libro.flip.anim) { libro.flip.anim(now); dirty = true; }
@@ -615,8 +645,8 @@
     // 19/12 (Barto): il libro arriva dal basso fluttuando e poi resta sospeso, con un'oscillazione lenta
     if (mode === 'stack' && !still) {
       var ft = (now - floatT0) / 1000, rise = Math.min(1, Math.max(0, ft / 1.8)), er = 1 - Math.pow(1 - rise, 3);
-      stackGroup.position.y = -2.4 * (1 - er) + 0.035 * Math.sin(ft * 1.5) * er; stackGroup.rotation.z = 0.02 * Math.sin(ft * 1.1) * er; dirty = true;
-    } else if (stackGroup.position.y !== 0 || stackGroup.rotation.z !== 0) { stackGroup.position.y += (0 - stackGroup.position.y) * Math.min(1, dt * 6); stackGroup.rotation.z *= 1 - Math.min(1, dt * 6); if (Math.abs(stackGroup.position.y) < 1e-4) { stackGroup.position.y = 0; stackGroup.rotation.z = 0; } dirty = true; }
+      floatY = -2.4 * (1 - er) + 0.045 * Math.sin(ft * 1.5) * er; floatR = 0.02 * Math.sin(ft * 1.1) * er; dirty = true;
+    } else if (floatY !== 0 || floatR !== 0) { floatY *= 1 - Math.min(1, dt * 6); floatR *= 1 - Math.min(1, dt * 6); if (Math.abs(floatY) < 1e-4) { floatY = 0; floatR = 0; } dirty = true; }
     if (libro.stepFlex(dt)) dirty = true;
     if (!drag && !tweens.length && mode !== 'read') {
       vel.yaw *= 0.92; vel.pitch *= 0.92;
