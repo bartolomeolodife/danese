@@ -220,38 +220,79 @@
       this.mesh.visible = h > 0.00005;
     };
     var R = new Stack(1), Lft = new Stack(-1);
-    /* 19/12 (Barto): da chiuso il blocco è fatto di fasci di fogli slegati: quando lo si scuote veloce ognuno si flette con il suo ritardo
-       (i fogli in alto sono più leggeri e seguono più lenti), così al taglio esterno si aprono e fluttuano invece di ballare tutti insieme.
-       Un fascio non scende mai sotto quello che ha sotto: le fessure si aprono solo verso l'alto. */
-    var NF = 26, FAN = [];   // 19/12 sera: fogli separati, pagina per pagina (prima 7 fasci sembravano blocchi)
-    for (var fi = 0; fi < NF; fi++) FAN.push({ st: new Stack(1), a: 0, v: 0, k: 30 * (1 - 0.6 * fi / (NF - 1)), c: 0.22 + 0.12 * (1 - fi / (NF - 1)) });
-    FAN.forEach(function (o) { o.st.mesh.visible = false; });
-    this.fanKick = function (e) { FAN.forEach(function (o, i) { o.v += e * (0.4 + 1.2 * i / (NF - 1)) * (0.7 + 0.6 * Math.random()); }); };
-    var fanOn = false;
+    /* 19/12 (Barto): da chiuso il blocco è fatto di fogli slegati: quando lo si scuote (o nella motion d'apertura) ogni foglio si flette
+       con il suo ritardo (in alto più leggeri, più lenti), così al taglio si aprono un poco e fluttuano pagina per pagina.
+       Tutti i fogli stanno in UNA sola geometria che si aggiorna in posto a ogni fotogramma (prima 26 blocchi ricostruiti: andava a scatti).
+       Copertina e retro restano due lastre (Stack) con le loro immagini. Un foglio non scende mai sotto quello di sotto. */
+    var NF = 56, FAN = [], SEG = 18;
+    for (var fi = 0; fi < NF; fi++) { var q0 = fi / (NF - 1); FAN.push({ a: 0, v: 0, k: 34 * (1 - 0.62 * q0), c: 0.3 + 0.1 * (1 - q0) }); }
+    var fanCov = new Stack(1), fanBack = new Stack(1); fanCov.mesh.visible = fanBack.mesh.visible = false;
+    var fanMesh = (function () {
+      var nv = NF * ((SEG + 1) * 2 + 4 + (SEG + 1) * 4), pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = [], g = [[], [], [], []], n = 0;
+      function vtx(nx, ny, nz, u, v) { nor[n * 3] = nx; nor[n * 3 + 1] = ny; nor[n * 3 + 2] = nz; uv[n * 2] = u; uv[n * 2 + 1] = v; return n++; }
+      var NR = NL + 1, base = [];
+      for (var i = 0; i < NF; i++) {
+        var lt = 1 + Math.floor((NL - 1) * (NF - 1 - i) / NF), lb = Math.max(lt, Math.floor((NL - 1) * (NF - i) / NF)), vt = 1 - lt / NR, vb = 1 - (lb + 1) / NR, b = { top: [], fore: [], head: [], foot: [] };
+        var cu = i % 8, cv = Math.floor(i / 8);   // cella del foglio in fogli.jpg (8 x 7): la pagina vera, non carta bianca
+        for (var k = 0; k <= SEG; k++) { var su = (cu + 0.004 + 0.992 * k / SEG) / 8; b.top.push([vtx(0, 1, 0, su, 1 - (cv + 0.004) / 7), vtx(0, 1, 0, su, 1 - (cv + 0.996) / 7)]); }
+        for (k = 0; k < SEG; k++) { var a0 = b.top[k], a1 = b.top[k + 1]; g[0].push(a0[0], a0[1], a1[0], a1[0], a0[1], a1[1]); }
+        b.fore = [vtx(1, 0, 0, 0, vb), vtx(1, 0, 0, 0, vt), vtx(1, 0, 0, 1, vb), vtx(1, 0, 0, 1, vt)];
+        g[1].push(b.fore[0], b.fore[1], b.fore[2], b.fore[2], b.fore[1], b.fore[3]);
+        [['head', -1, 2], ['foot', 1, 3]].forEach(function (d) {
+          for (var k = 0; k <= SEG; k++) { var s = k / SEG; b[d[0]].push([vtx(0, 0, d[1], s, vb), vtx(0, 0, d[1], s, vt)]); }
+          for (k = 0; k < SEG; k++) { var c0 = b[d[0]][k], c1 = b[d[0]][k + 1]; if (d[1] < 0) g[d[2]].push(c0[0], c1[0], c0[1], c1[0], c1[1], c0[1]); else g[d[2]].push(c0[0], c0[1], c1[0], c1[0], c0[1], c1[1]); }
+        });
+        base.push(b);
+      }
+      var geo = new T3.BufferGeometry(), o = 0;
+      geo.setAttribute('position', new T3.BufferAttribute(pos, 3)); geo.setAttribute('normal', new T3.BufferAttribute(nor, 3)); geo.setAttribute('uv', new T3.BufferAttribute(uv, 2));
+      var all = g[0].concat(g[1], g[2], g[3]); geo.setIndex(all);
+      g.forEach(function (gg, m) { geo.addGroup(o, gg.length, m); o += gg.length; });
+      var atl = new T3.TextureLoader().load(D.base + 'fogli.jpg?v=2026-12-19a', function () { dirty = true; }); atl.encoding = T3.sRGBEncoding; atl.anisotropy = 8;
+      var mPaper = paperMat({ color: 0xffffff, map: atl, side: T3.DoubleSide }), mF = new T3.MeshLambertMaterial({ map: foreTex('taglio') }), mH = new T3.MeshLambertMaterial({ map: foreTex('testa'), side: T3.DoubleSide }), mP = new T3.MeshLambertMaterial({ map: foreTex('piede'), side: T3.DoubleSide });
+      var mesh = new T3.Mesh(geo, [mPaper, mF, mH, mP]); mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = false; mesh.frustumCulled = false; book.add(mesh);
+      mesh.update = function (y0, h) {
+        var hs = h / NF;
+        for (var i = 0; i < NF; i++) {
+          var b = base[i], A = FAN[i].a, yb = y0 + i * hs, P = function (id, x, y, z) { pos[id * 3] = x; pos[id * 3 + 1] = y; pos[id * 3 + 2] = z; };
+          for (var k = 0; k <= SEG; k++) {
+            var s = k / SEG, x = s * W, yl = yb + A * s * s, yt = yl + hs * 0.86;   // un filo d'aria tra un foglio e l'altro
+            P(b.top[k][0], x, yt, -H / 2); P(b.top[k][1], x, yt, H / 2);
+            P(b.head[k][0], x, yl, -H / 2); P(b.head[k][1], x, yt, -H / 2);
+            P(b.foot[k][0], x, yl, H / 2); P(b.foot[k][1], x, yt, H / 2);
+          }
+          var ye = yb + A, yte = ye + hs * 0.86;
+          P(b.fore[0], W, ye, -H / 2); P(b.fore[1], W, yte, -H / 2); P(b.fore[2], W, ye, H / 2); P(b.fore[3], W, yte, H / 2);
+        }
+        geo.attributes.position.needsUpdate = true;
+      };
+      return mesh;
+    })();
+    this.fanKick = function (e) { FAN.forEach(function (o, i) { o.v += e * (0.3 + 0.9 * i / (NF - 1)) * (0.85 + 0.3 * Math.random()); }); };
+    var fanOn = false, fanH = 0, fanTop = null;
     this.stepFan = function (dt, t) {
       var mov = false;
       FAN.forEach(function (o, i) {
-        var tt = t, cc = 2 * o.c * Math.sqrt(o.k);
-        o.v += (-o.k * (o.a - tt) - cc * o.v) * dt; o.a += o.v * dt;
-        var lo = t - 0.03, hi = t + 0.05 + 0.13 * i / (NF - 1);     // si aprono un poco, non si spalancano
-        if (o.a > hi) { o.a = hi; if (o.v > 0) o.v *= -0.3; } if (o.a < lo) { o.a = lo; if (o.v < 0) o.v *= -0.3; }
-        if (Math.abs(o.v) > 2e-4 || Math.abs(o.a - tt) > 2e-4) mov = true;
+        var cc = 2 * o.c * Math.sqrt(o.k);
+        o.v += (-o.k * (o.a - t) - cc * o.v) * dt; o.a += o.v * dt;
+        var q = i / (NF - 1), lo = t - 0.015, hi = t + 0.02 + 0.07 * q;      // si aprono poco, non si spalancano
+        if (o.a > hi) { o.a = hi; if (o.v > 0) o.v *= -0.2; } if (o.a < lo) { o.a = lo; if (o.v < 0) o.v *= -0.2; }
+        if (Math.abs(o.v) > 1e-4 || Math.abs(o.a - t) > 1e-4) mov = true;
       });
       for (var i = 1; i < NF; i++) if (FAN[i].a < FAN[i - 1].a) { FAN[i].a = FAN[i - 1].a; if (FAN[i].v < FAN[i - 1].v) FAN[i].v = FAN[i - 1].v; }
-      var spread = FAN[NF - 1].a - FAN[0].a, want = spread > 0.003;
-      if (want !== fanOn) { fanOn = want; mov = true; }
-      if (mov) layout();
+      var spread = FAN[NF - 1].a - FAN[0].a, want = spread > 0.002;
+      if (want !== fanOn) { fanOn = want; layout(); return true; }
+      if (fanOn && mov) { fanUpdate(); return true; }
       return mov;
     };
-    function fanLayout(h, rTop) {
-      var hs = h / NF, NLi = NL;
-      for (var i = 0; i < NF; i++) {
-        var o = FAN[i], lt = Math.round(NLi * (NF - 1 - i) / NF), lb = Math.round(NLi * (NF - i) / NF) - (i === 0 ? 0 : 1);
-        var top = i === NF - 1 ? rTop : null, bot = i === 0 ? cfg.base + cfg.back : null;   // dentro: carta bianca (le pagine stampate si vedono quando si apre)
-        o.st.set(hs, o.a, top ? tex(top) : null, bot ? tex(bot) : null, i === NF - 1, [i === NF - 1 ? 0 : lt, i === 0 ? NL : lb]);
-        o.st.mesh.position.y = hs * i; o.st.mesh.visible = true;
-      }
+    function fanUpdate() {
+      var h = fanH, hin = Math.max(0.001, h - 2 * COV);
+      fanBack.set(COV, FAN[0].a, null, tex(cfg.base + cfg.back), false, [NL, NL]); fanBack.mesh.position.y = 0;
+      fanCov.set(COV, FAN[NF - 1].a, fanTop ? tex(fanTop) : null, null, true, [0, 0]); fanCov.mesh.position.y = COV + hin;
+      fanMesh.update(COV, hin);
     }
+    function fanLayout(h, rTop) { fanH = h; fanTop = rTop; fanMesh.visible = fanCov.mesh.visible = fanBack.mesh.visible = true; fanUpdate(); }
+    function fanHide() { fanMesh.visible = fanCov.mesh.visible = fanBack.mesh.visible = false; }
 
     /* dorso brossurato: piatto, appena arrotondato, con il titolo */
     var spine = new T3.Group(); book.add(spine);
@@ -332,7 +373,7 @@
       var rTop = showR <= NL ? rectoOf(showR) : null, lTop = showL > 0 ? versoOf(showL - 1) : null;
       var useFan = fanOn && !me.opened && showR === 0 && !f;
       R.set(hr, flex.r.a, rTop ? tex(rTop) : null, tex(cfg.base + cfg.back), showR === 0, [Math.min(showR, NL), NL]);
-      if (useFan) { R.mesh.visible = false; fanLayout(hr, rTop); } else FAN.forEach(function (o) { o.st.mesh.visible = false; });
+      if (useFan) { R.mesh.visible = false; fanLayout(hr, rTop); } else fanHide();
       Lft.set(hl, flex.l.a, lTop ? tex(lTop) : null, tex(cfg.base + cfg.cover), showL === NL + 1, [Math.min(showL, NL + 1) - 1, 0]);
       spine.visible = (!me.opened && L === 0 && !f) || (L > NL && !f);
       spine.rotation.z = L > NL ? Math.PI : 0;       // richiuso sul retro: il dorso sta dall'altra parte
@@ -665,7 +706,7 @@
       fx.r.t = 0.004 + bend; fx.l.t = 0;
       // scossa: quanto cambia la velocità tra un fotogramma e l'altro spinge i fasci di fogli
       var jerk = Math.abs(vel.yaw - (lastVel.yaw || 0)) + Math.abs(vel.pitch - (lastVel.pitch || 0)), spd = Math.abs(vel.yaw) + Math.abs(vel.pitch);
-      if (spd > 0.02 && jerk > 0.004) libro.fanKick(Math.min(0.28, jerk * 3));
+      if (spd > 0.02 && jerk > 0.004) libro.fanKick(Math.min(0.14, jerk * 2));
       lastVel.yaw = vel.yaw; lastVel.pitch = vel.pitch;
       if (intro) {                                       // apertura della pagina: il brossurato si flette ad arco e torna, come il libro di ss16studio
         var it2 = Math.max(0, (now - intro.t0) / 1000);
