@@ -1139,13 +1139,15 @@ body.dpo .pnx.tvn{display:none}
 /* 19/12 (Barto): constatazioni, i nomi sopra i due quadrati centrati */
 .ctp span{text-align:center}
 
-/* 19/12 (Barto): storia, linea del tempo con il contesto storico sotto i periodi, come nel libro */
-.stl{margin-top:22px}
-.stl-r{position:relative;height:1px;background:#000}
-.stl-r i{position:absolute;top:-4px;width:1px;height:9px;background:#000;transform:translateX(-50%);transition:width .15s,height .15s,top .15s}
-.stl-r i.on{width:5px;height:14px;top:-7px}
-.stl-c{display:grid;grid-template-columns:repeat(7,1fr);padding-top:14px}
-.stl-c>div{padding:0 14px;display:flex;flex-direction:column;gap:7px}
-.stl-c p{margin:0;font:400 clamp(11px,.8vw,13px)/1.3 var(--sans);color:#000;cursor:default}
-.stl-c b{font-weight:700;margin-right:3px}
-@media(max-width:860px){.stl{display:none}}
+/* 19/12 (Barto): tendina della storia, il contesto storico come linea del tempo del libro */
+.evl{border-top:1px solid #000;padding-top:12px;margin:18px 0}
+.evl-k{font:700 12px/1 var(--sans)!important;text-transform:uppercase;margin:0 0 22px!important}
+.evl-r{display:flex;align-items:center;gap:10px}
+.evl-r>span{font:700 12px/1 var(--sans)}
+.evl-r>div{flex:1;position:relative;height:1px;background:#000}
+.evl-r i{position:absolute;top:-5px;width:1px;height:11px;background:#000;transform:translateX(-50%);transition:width .15s,height .15s,top .15s}
+.evl-r i em{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:400 10px/1 var(--sans);font-style:normal;opacity:0;transition:opacity .15s;white-space:nowrap}
+.evl-r i.on{width:5px;height:16px;top:-8px}.evl-r i.on em{opacity:1}
+.evl-c{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.evl-c p{margin:0!important;font:400 13px/1.35 var(--sans)!important;cursor:default}
+.evl-c p b{margin-right:4px}.evl-c p.on{text-decoration:underline;text-underline-offset:3px}
