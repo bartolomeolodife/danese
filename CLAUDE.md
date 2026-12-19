@@ -82,6 +82,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): il contesto storico (`P.EVT`) sta nella tendina di ogni periodo, non nella pagina Storia: `P.evLine(k)` in ricerca.js disegna «nel frattempo, in Italia e nel mondo», un filetto con gli anni del periodo agli estremi e una tacca per evento alla sua posizione, sotto gli eventi (anno in grassetto + testo); al passaggio su un evento la tacca si ingrossa e mostra l’anno (`.evl`). Prima era un elenco semplice (`.gev`).
 - 19/12 (Barto): Storia, griglia dei periodi un po’ più in alto: il quarto argomento di `P.fitTiles` può essere una frazione del bianco da mettere sopra (1 = metà; la storia usa .36).
 - 19/12 (Barto): `P.toBottom` (designer, icone) rimpicciolisce la griglia in proporzione se non sta nella finestra (prima su finestre basse serviva scorrere; c’era anche un errore: la funzione usava `mid` non definito); nomi dei designer in `cqw` (max 8,6cqw) così restano su una riga. «Mercato e SWOT»: copertine con solo il titolo in grande («Ricerca di mercato», «SWOT», `.mkbig`), senza grafico, senza lettere S W O T e senza striscia sotto; nero al passaggio.
+- 19/12 (Barto): Designer senza il riquadro vuoto in fondo alla griglia (`.dge` senza filetti).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

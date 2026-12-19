@@ -1160,3 +1160,6 @@ body.dpo .pnx.tvn{display:none}
 .mk2t .tgt{display:none!important}.mk2t .tgp{border-bottom:0!important;align-items:flex-start!important;justify-content:flex-start!important;padding:clamp(18px,2vw,32px)!important;container-type:inline-size}
 .mkbig{margin:0;font:700 clamp(28px,8cqw,96px)/1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;text-align:left}
 .mk2t .tgi{background:#fff}.mk2t .tgi:hover{background:#000;color:#fff}
+
+/* 19/12 (Barto): designer, niente riquadro vuoto in fondo alla griglia */
+.dgr .dge{border:0!important;background:none!important}
