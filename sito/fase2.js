@@ -46,8 +46,9 @@ P.sec('conclusioni/constatazioni',{label:'Constatazioni',
  unmount(){P.untip()}});
 
 // riquadri di solo testo (17/12, Barto): numero, titolo, frase; al clic il pannello con tutto il testo
-P.txtTiles=(box,L,cols,rows,lab)=>{const T=L.map(o=>({t:o.t,prev:`<div class="txp"><p class="n">${o.n}</p><p class="b">${P.esc(o.b)}</p></div>`,o}));
- box.innerHTML=P.tiles(T,cols);const g=box.querySelector('.tgr');g.classList.add('txg');P.fitTiles(g,cols,rows);
+// 19/12 (Barto): con full=true i testi stanno tutti nel riquadro, senza tendina (Scenari)
+P.txtTiles=(box,L,cols,rows,lab,full)=>{const T=L.map(o=>({t:o.t,prev:`<div class="txp"><p class="n">${o.n}</p><p class="b">${P.esc(o.b)}</p>${full?`<p class="x">${P.esc(o.x)}</p>`:''}</div>`,o}));
+ box.innerHTML=P.tiles(T,cols);const g=box.querySelector('.tgr');g.classList.add('txg');if(full)g.classList.add('txfull');P.fitTiles(g,cols,rows);if(full)return;
  P.bindTiles(box,T,(t,k)=>P.panel(`<div class="txd"><p class="kick">${lab} · ${t.o.n} di ${String(L.length).padStart(2,'0')}</p><h2>${P.esc(t.o.t)}</h2><p class="b">${P.esc(t.o.b)}</p><p>${P.esc(t.o.x)}</p><nav class="txn">${k>0?`<button type="button" data-k="${k-1}"><i class="dal"></i> ${P.esc(L[k-1].t)}</button>`:'<span></span>'}${k<L.length-1?`<button type="button" data-k="${k+1}">${P.esc(L[k+1].t)} <i class="dar"></i></button>`:''}</nav></div>`,'txpan')&&document.querySelector('.txpan .txn').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)box.querySelector(`.tgi[data-t="${b.dataset.k}"]`).click()}))};
 // ---------- 3.2 scenari contemporanei ----------
 P.SCEN=[['Intelligenza artificiale','L’intelligenza artificiale pensa al posto nostro.','Tra chi ha meno di 30 anni, il 61% crede che l’AI renderà le persone meno creative.'],
@@ -62,7 +63,7 @@ P.sec('fase2/scenari',{label:'Scenari contemporanei',
  mount(el){el.innerHTML=`<div class="wrap f2">${P.hd(P.kick('fase2/scenari'),'Scenari contemporanei','Il brief del corso chiedeva di analizzare un’azienda e poi di progettare un nuovo oggetto da proporle. Dopo aver studiato Danese dall’interno, con la storia, il catalogo, i prezzi e i concorrenti, in questa seconda fase guardiamo fuori. Abbiamo analizzato otto scenari contemporanei, sociali, economici, geopolitici, ambientali e tecnologici, che stanno già cambiando il modo in cui viviamo.')}
    <div class="scw"></div>
    <p class="s" style="max-width:80ch;margin-top:18px"><span class="rl">R</span>Fonti: Pew Research Center (AI); OMS, 2025 (solitudine); Istat (famiglie unipersonali); PwC e Faire (regali e lavori manuali, Stati Uniti); UCDP, Università di Uppsala (conflitti); Censis (guerra ibrida, ricchezza); Hickman e altri, The Lancet Planetary Health, 2021 (clima); direttiva (UE) 2024/1799 (riparazione); MIT Media Lab, 2025 (ChatGPT); OIPE (povertà energetica). Elenco completo nelle fonti del libro.</p></div>${P.nx('fase2/scenari')}`;
-  P.txtTiles(el.querySelector('.scw'),P.SCEN.map(([t,b,x],k)=>({n:String(k+1).padStart(2,'0'),t,b,x})),4,2,'scenari contemporanei')}});
+  P.txtTiles(el.querySelector('.scw'),P.SCEN.map(([t,b,x],k)=>({n:String(k+1).padStart(2,'0'),t,b,x})),4,2,'scenari contemporanei',true)}});
 
 // ---------- 3.3 trend futuri ----------
 P.sec('fase2/trend',{label:'Trend futuri',
@@ -73,7 +74,7 @@ P.sec('fase2/trend',{label:'Trend futuri',
   el.innerHTML=`<div class="wrap f2">${P.hd(P.kick('fase2/trend'),'Trend futuri','Abbiamo analizzato quattro trend che potrebbero cambiare i prossimi anni: alcuni si vedono già nei numeri, altri sono ancora ipotesi. Li abbiamo descritti in modo neutrale e generale, senza spingerci verso previsioni troppo utopiche o troppo distopiche.')}
    <div class="scw"></div>
    <p class="s" style="max-width:80ch;margin-top:18px"><span class="rl">R</span>Fonti: R. Kurzweil, The Singularity Is Near, 2005; dichiarazioni di Sam Altman ed Elon Musk, dicembre 2026; EssilorLuxottica, risultati 2025 (occhiali); OpenAI, 2026 (utenti); World Economic Forum, Future of Jobs Report 2025; Censis (AI); Euromonitor, Voice of the Consumer (stress e prezzi). <span class="rl">L</span>I trend sono una nostra lettura.</p></div>${P.nx('fase2/trend')}`;
-  P.txtTiles(el.querySelector('.scw'),T.map(([t,b,x],k)=>({n:String(k+1).padStart(2,'0'),t,b,x})),4,1,'trend futuri')}});
+  P.txtTiles(el.querySelector('.scw'),T.map(([t,b,x],k)=>({n:String(k+1).padStart(2,'0'),t,b,x})),4,1,'trend futuri',true)}});
 
 // ---------- 3.4 strategie progettuali ----------
 // la regola (14/12, revisione con il prof. Datti): il punto chiaro è il baricentro di oggi della categoria; quello rosso è dove portarla:
