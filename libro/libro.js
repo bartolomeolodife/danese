@@ -34,9 +34,16 @@
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   scene.fog = new T3.Fog(0x000000, 6, 16);
   var pool = new T3.SpotLight(0xffffff, 0.72, 0, 0.3, 1, 1);
-  pool.position.set(0, 8, 0.25); pool.target.position.set(0, -1.2, 0); pool.castShadow = true;
+  pool.position.set(0, 8, 0.25); pool.target.position.set(0, -1.2, 0); pool.castShadow = false;   // 19/12: l'ombra calcolata tremolava girando il libro: al suo posto un'ombra morbida disegnata (soft)
   pool.shadow.mapSize.set(1024, 1024); pool.shadow.radius = 10; pool.shadow.bias = -0.0025; pool.shadow.normalBias = 0.03;   // 19/12: niente righe (acne) sul libro pool.shadow.camera.near = 2; pool.shadow.camera.far = 14;
   scene.add(pool); scene.add(pool.target);
+  var soft = (function () {
+    var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d');
+    var gr = g.createRadialGradient(128, 128, 8, 128, 128, 128); gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(.45, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    var m = new T3.Mesh(new T3.PlaneGeometry(3.4, 3.4), new T3.MeshBasicMaterial({ map: new T3.CanvasTexture(c), transparent: true, depthWrite: false }));
+    m.position.z = 0.002; ground.add(m); return m;
+  })();
   // il fascio di luce visibile: un cono trasparente che scende dal faro e si apre verso il pavimento
   var beam = (function () {
     var c = document.createElement('canvas'); c.width = 4; c.height = 256; var g = c.getContext('2d');
@@ -134,7 +141,7 @@
     this.flex = flex;
     function lift(side, s) { return (side > 0 ? flex.r.a : flex.l.a) * s * s; }
     function liftSlope(side, s) { return Math.atan(2 * (side > 0 ? flex.r.a : flex.l.a) * s / W); }
-    var K = 30, C = 2 * 0.15 * Math.sqrt(30);           // poco smorzata: la carta oscilla due o tre volte prima di fermarsi
+    var K = 30, C = 2 * 0.32 * Math.sqrt(30);           // 19/12: più smorzata, dopo la scossa rimbalza poco
     this.stepFlex = function (dt) {
       var moving = false;
       ['r', 'l'].forEach(function (k) {
@@ -225,7 +232,7 @@
        Tutti i fogli stanno in UNA sola geometria che si aggiorna in posto a ogni fotogramma (prima 26 blocchi ricostruiti: andava a scatti).
        Copertina e retro restano due lastre (Stack) con le loro immagini. Un foglio non scende mai sotto quello di sotto. */
     var NF = 56, FAN = [], SEG = 18;
-    for (var fi = 0; fi < NF; fi++) { var q0 = fi / (NF - 1); FAN.push({ a: 0, v: 0, k: 34 * (1 - 0.62 * q0), c: 0.3 + 0.1 * (1 - q0) }); }
+    for (var fi = 0; fi < NF; fi++) { var q0 = fi / (NF - 1); FAN.push({ a: 0, v: 0, k: 34 * (1 - 0.62 * q0), c: 0.62 + 0.15 * (1 - q0) }); }   // molto smorzati: si richiudono senza rimbalzare
     var fanCov = new Stack(1), fanBack = new Stack(1); fanCov.mesh.visible = fanBack.mesh.visible = false;
     var fanMesh = (function () {
       var nv = NF * ((SEG + 1) * 2 + 4 + (SEG + 1) * 4), pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = [], g = [[], [], [], []], n = 0;
@@ -485,6 +492,7 @@
     stackGroup.position.y = -tb / 2 * (1 - r) + floatY; stackGroup.rotation.z = floatR;
     libro.setCenter(r);
     ground.position.y = (-1.2 * (1 - r)) - 0.0005;
+    soft.material.opacity = (1 - r) * Math.max(0.35, 1 - Math.max(0, floatY) * 3); soft.visible = r < 0.99;
     halo.material.opacity = 0.32 * r * r; halo.visible = r > 0.01; halo.position.x = S.read > .99 && libro.L() > libro.NL ? -W / 2 : 0;
     var d = S.dist / S.zoom, el = S.el;
     scene.fog.near = d * 0.75; scene.fog.far = d * 1.9;
