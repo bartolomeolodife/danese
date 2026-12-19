@@ -67,8 +67,8 @@ P.sec('analisi/mercato',{label:'Mercato',
    <div class="mk1c mkrc"><div class="mk1h"><span class="mk1t">Chi cresce e chi no</span><span class="mkdet">ricavi: ultimo anno sul primo · tocca un marchio</span></div><div class="mk1w">${chart()}</div></div></div>`,'mkrpan');
    const det=pn.querySelector('.mkdet');pn.querySelector('.mkch').onclick=e=>{const g=e.target.closest('.mkb');if(!g)return;const b=BAR[+g.dataset.i];P.$$('.mkb',pn).forEach(x=>x.classList.toggle('on',x===g));
     det.innerHTML=`<b>${P.esc(b.n)} ${b.t}</b> · ${P.esc(b.w)}: ${P.esc(b.x)} · <a href="${b.u}" target="_blank" rel="noopener"><span class="rl">R</span>${P.esc(b.f)}</a>`}};
-  const swot=()=>{const S=SD.S;P.panel(`<div class="mkrz swz"><p class="kick">mercato e swot · 2 di 2</p><h2>SWOT</h2><p class="mkrzi">La SWOT riassume tutta l’analisi: forze e debolezze dipendono da Danese, opportunità e minacce vengono da fuori. Sotto, gli incroci: che cosa fare mettendo insieme i punti.</p>
+  const swot=()=>{const S=SD.S;P.panel(`<div class="mkrz swz"><p class="kick">mercato e swot · 2 di 2</p><h2>SWOT</h2><p class="mkrzi">La SWOT riassume tutta l’analisi: forze e debolezze dipendono da Danese, opportunità e minacce vengono da fuori.</p>
    <div class="swg">${'SWOT'.split('').map(l=>`<div><h3>${SWN2[l]}</h3><ol class="swl">${[1,2,3,4,5].map(n=>`<li><i>${l}${n}</i><div>${S[l+n]||''}</div></li>`).join('')}</ol></div>`).join('')}</div>
-   <h3 class="swx">Gli incroci</h3><ol class="swl">${SD.X.map(x=>`<li><i>${x[0]}</i><div>${x[1]}<small>da ${x[2].join(' · ')}</small></div></li>`).join('')}</ol><p class="s">Tolti i punti basati sulle classifiche dei più venduti, non attendibili.</p></div>`,'mkrpan')};
+   </div>`,'mkrpan')};   // 19/12 (Barto): tolti gli incroci e la nota finale
   P.bindTiles(box,T,t=>t.k==='r'?ricerca():SD&&swot());
   Promise.all([P.get('sito/swot.json'),P.get('prezzi.json'),P.get('mercato.json')]).then(([SW,PZ,M])=>{SD=P.swotData(SW,PZ,M)})}});
