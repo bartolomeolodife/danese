@@ -1053,3 +1053,14 @@ body.dpo .vlib{visibility:hidden}
 /* 19/12 Barto: frecce nella tavola tipologica aperta */
 body .pnx.tvn{display:flex;position:fixed;top:50vh;z-index:90}.pnx.tvn.nx{right:var(--m,16px);left:auto}.pnx.tvn.pv{left:var(--m,16px);right:auto}
 body.dpo .pnx.tvn{display:none}
+/* 19/12 Barto: legenda delle categorie a sinistra della mappa del concorrente, cliccabile */
+.cbmw{display:flex;gap:clamp(16px,2vw,36px);align-items:flex-start}
+.cblg{list-style:none;margin:0;padding:0;flex:0 0 clamp(170px,15vw,240px);border-top:1px solid #000}
+.cblg .lgt{font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.03em;padding:10px 0}
+.cblg button{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid #ddd;background:none;padding:9px 0;font:400 clamp(13px,.95vw,15px)/1.2 var(--sans);color:#000;text-align:left;cursor:pointer}
+.cblg button i{width:12px;height:12px;border-radius:50%;flex:none}.cblg button span{margin-left:auto;color:#464646;font-size:.85em}
+.cblg button:hover{font-weight:700}.cblg.has button{opacity:.4}.cblg.has button.on{opacity:1;font-weight:700}
+.cbmw .cbm{flex:1;min-width:0}
+.cbm [data-n].off{opacity:.08;transition:opacity .2s}.cbm [data-n]{transition:opacity .2s}
+@media(max-width:860px){.cbmw{flex-direction:column}.cblg{flex:none;width:100%}}
+.cbv .cbmw{width:100%;max-width:100%;box-sizing:border-box}.cbv .cbmw .cbm{height:auto!important;max-height:calc(96vh - 150px);aspect-ratio:1;flex:1 1 0;min-width:0;width:auto}

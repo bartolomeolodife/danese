@@ -74,7 +74,14 @@ P.sec('analisi/competitor',{label:'Competitor',
   P.$$('a.sbtn',pn).forEach(x=>x.addEventListener('click',()=>P.closePanel()));
   const BY=Object.fromEntries(a.items.map(i=>[i.n,i])),cv=pn.querySelector('.cbv'),cap=pn.querySelector('.cbc'),self=this;
   const show=v=>{P.$$('.cbt button',pn).forEach(b=>b.classList.toggle('on',b.dataset.v===v));cap.textContent=TABS.find(t=>t[0]===v)[2];cv.className='cbv cbv-'+v;
-   if(v==='mappa'){cv.innerHTML='<div class="cbm"></div>';const mp=cv.firstChild;P.dots(mp,a.items,{col:i=>P.catCol(i.cd),brand:a.name,nobind:true});setTimeout(()=>P.fit(mp),60);mp.onclick=e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])P.scheda(BY[t.dataset.n],a.name)}}
+   if(v==='mappa'){
+    // 19/12 (Barto): legenda dei colori (= categorie) a sinistra della mappa; clic su una categoria = la evidenzia, le altre si spengono
+    const CN={};a.items.forEach(i=>{CN[i.cd]=(CN[i.cd]||0)+1});const cats=P.CATORD.filter(c=>CN[c]).concat(Object.keys(CN).filter(c=>!P.CATORD.includes(c)));
+    cv.innerHTML=`<div class="cbmw"><ul class="cblg"><li class="lgt">categorie</li>${cats.map(c=>`<li><button type="button" data-c="${P.esc(c)}"><i style="background:${P.catCol(c)}"></i>${P.esc(c&&c!=='undefined'?c:'altro')}<span>${CN[c]}</span></button></li>`).join('')}</ul><div class="cbm"></div></div>`;
+    const mp=cv.querySelector('.cbm');P.dots(mp,a.items,{col:i=>P.catCol(i.cd),brand:a.name,nobind:true});setTimeout(()=>P.fit(mp),60);mp.onclick=e=>{const t=e.target.closest('[data-n]');if(t&&BY[t.dataset.n])P.scheda(BY[t.dataset.n],a.name)};
+    let on=null;const lg=cv.querySelector('.cblg');lg.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;on=on===b.dataset.c?null:b.dataset.c;
+     lg.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x.dataset.c===on));lg.classList.toggle('has',!!on);
+     mp.querySelectorAll('[data-n]').forEach(d=>{const it=BY[d.dataset.n];d.classList.toggle('off',!!on&&(!it||String(it.cd)!==on))})}}
    else if(v==='ruota'||v==='prezzi'){cv.innerHTML='<div class="wheel"></div><table class="wt sm"></table>';const R=v==='ruota'?self.rings(a):[P.ring('Danese','#000',dan.items,{bold:1}),P.ring(a.name,a.col,a.items)],wd=cv.querySelector('.wheel'),tb=cv.querySelector('.wt');let on=null;const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
     P.wheel(wd,R,{c1:v==='ruota'?a.name:'Danese e '+a.name,c2:'prezzo d’ingresso',onRing:sel,hover:1,sel:()=>on,onHover:P.hoverRow(tb),onItem:p=>P.scheda(p,p.brand&&p.brand!=='danese'?a.name:'Danese Milano')});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)}}
    else if(v==='bari')cv.innerHTML=bari();
