@@ -153,7 +153,7 @@ P.SEC['ricerca/storia'].mountG=function(el,S,yr){
  const T=P.PER.map(([a,b,t],k)=>{const im=((S[k+1]||{}).img||[])[0];return {t,k,prev:`<div class="stq">${ds(a,b)}</div>${im?`<img class="stim" src="${im}" alt="" loading="lazy">`:''}`}});
  el.innerHTML=`<div class="wrap stw">${P.hd('','Storia','Danese nasce a Milano nel 1957 e in quasi settant’anni cambia proprietà e direzione più volte. Abbiamo diviso la sua storia in sette periodi, con i testi e le foto dell’archivio Danese. Tocca un periodo per il dettaglio.')}<div class="stg"></div></div>`;
  const box=el.querySelector('.stg');box.innerHTML=P.tiles(T,7);const gr=box.querySelector('.tgr');gr.classList.add('stgr');
- P.fitTiles(gr,7,1,1);
+ P.fitTiles(gr,7,1,.36);
  const caps=Object.assign({},...S.map(x=>x.caps||{}));
  P.bindTiles(box,T,t=>{const CX=P.CTX.filter(c=>c.k===t.k).sort((x,y)=>x.y-y.y),k=t.k,[a,b,ti,who,sum]=P.PER[k],s=S[k+1]||{img:[]},now=P.D.filter(i=>yr(i)>=+a&&yr(i)<=(b==='oggi'?2026:+b)&&P.IX[i.n]);
   const pn=P.panel(`<div class="stp"><div class="stt"><p class="kick">storia · ${k+1} di ${P.PER.length}</p><p class="sty">${ds(a,b)}</p><h2>${ti}</h2><p class="b2">${P.RIASS[k]}</p>${s.intro?`<p>${P.esc(s.intro)}</p>`:''}${(P.EVT[k]||[]).length?P.evLine(k):''}${now.length?`<p class="stn-l">ancora in catalogo da questi anni</p><div class="stn">${now.map(i=>`<img src="${P.tb(i.n)}" alt="${P.esc(i.n)}" data-n="${P.esc(i.n)}">`).join('')}</div>`:''}<p class="s">Testo e foto: <a href="${s.u||'https://www.danesemilano.com/it/history'}" target="_blank" rel="noopener">danesemilano.com/history</a> · eventi: linea del tempo del libro · le carte con l’angolo nero si girano: prodotti Danese accanto a quello che succedeva intorno.</p></div>

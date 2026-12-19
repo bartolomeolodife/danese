@@ -80,6 +80,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): Icone, al passaggio del cursore fondo nero e nome bianco come designer e storia; lo scontorno prende un filo bianco (drop-shadow) così le parti nere, come i fogli di Timor, restano visibili.
 - 19/12 (Barto): Concorrenti, al passaggio del cursore fondo nero e loghi in negativo (`filter:invert(1)`), tranne Alessi che resta rosso. Constatazioni, i nomi sopra i due quadrati delle copertine (`.ctp span`) centrati.
 - 19/12 (Barto): il contesto storico (`P.EVT`) sta nella tendina di ogni periodo, non nella pagina Storia: `P.evLine(k)` in ricerca.js disegna «nel frattempo, in Italia e nel mondo», un filetto con gli anni del periodo agli estremi e una tacca per evento alla sua posizione, sotto gli eventi (anno in grassetto + testo); al passaggio su un evento la tacca si ingrossa e mostra l’anno (`.evl`). Prima era un elenco semplice (`.gev`).
+- 19/12 (Barto): Storia, griglia dei periodi un po’ più in alto: il quarto argomento di `P.fitTiles` può essere una frazione del bianco da mettere sopra (1 = metà; la storia usa .36).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
