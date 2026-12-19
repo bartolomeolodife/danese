@@ -196,7 +196,8 @@
       var T = BLOCK + 2 * COV, Rw = T / 2, segA = 16, pos = [], uv = [], idx = [];
       for (var j = 0; j <= 1; j++) for (var i = 0; i <= segA; i++) {
         var a = Math.PI / 2 + Math.PI * i / segA;
-        pos.push(Rw * Math.cos(a) * 0.28, Rw + Rw * Math.sin(a), -H / 2 + H * j); uv.push(i / segA, j);
+        // 19/12 (Barto): la scritta si distribuisce sull'altezza del dorso, non sull'angolo (prima si allargava al centro)
+        pos.push(Rw * Math.cos(a) * 0.22, Rw + Rw * Math.sin(a), -H / 2 + H * j); uv.push(0.5 - 0.5 * Math.sin(a), j);
       }
       for (i = 0; i < segA; i++) { var a0 = i, b0 = a0 + segA + 1; idx.push(a0, b0, a0 + 1, b0, b0 + 1, a0 + 1); }
       var gg = new T3.BufferGeometry();
@@ -207,7 +208,7 @@
       var cp = [], ci = [];
       for (j = 0; j <= 1; j++) {
         var z = -H / 2 + H * j, o = cp.length / 3; cp.push(0, Rw, z);
-        for (i = 0; i <= segA; i++) { var a2 = Math.PI / 2 + Math.PI * i / segA; cp.push(Rw * Math.cos(a2) * 0.28, Rw + Rw * Math.sin(a2), z); }
+        for (i = 0; i <= segA; i++) { var a2 = Math.PI / 2 + Math.PI * i / segA; cp.push(Rw * Math.cos(a2) * 0.22, Rw + Rw * Math.sin(a2), z); }
         for (i = 0; i < segA; i++) ci.push(o, o + 1 + i, o + 2 + i);
       }
       var cg = new T3.BufferGeometry(); cg.setAttribute('position', new T3.Float32BufferAttribute(cp, 3)); cg.setIndex(ci); cg.computeVertexNormals();
@@ -345,8 +346,8 @@
 
   /* file 001 = prima di copertina, 002 = seconda (bianca), 003–206 = le 204 pagine interne (pagine 1–204 stampate, off = 2); terza bianca e quarta = retro.jpg. Carta 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm. Si rifà tutto con strumenti/libro/aggiorna_libro.py */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 204, last: 206, off: 2, w: 1.5, h: 1.5,
-    paper: '#ffffff', edge: '#f3f3f1', leaf: 0.0012, cov: 0.004,
-    ver: '2026-12-16a', cover: 'hd/001.jpg?v=2026-12-16a', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-16a' });
+    paper: '#ffffff', edge: '#f3f3f1', leaf: 0.00165, cov: 0.004,
+    ver: '2026-12-16a', cover: 'hd/001.jpg?v=2026-12-16a', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-19b' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
