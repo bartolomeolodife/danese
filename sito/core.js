@@ -23,7 +23,7 @@ P.S=(k,d)=>P.st[k]||(P.st[k]=d);
 
 // ---------- dati ----------
 P.J={};P.get=f=>P.J[f]||(P.J[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()}));
-P.load=()=>P.base||(P.base=Promise.all([P.get('data.json'),P.get('mappe/img/indice.json?v=1715t')]).then(([B,IX])=>{P.B=B;P.IX=IX;P.D=B.find(b=>b.id==='danese').items;P.BY=Object.fromEntries(P.D.map(i=>[i.n,i]));return P}));
+P.load=()=>P.base||(P.base=Promise.all([P.get('data.json'),P.get('mappe/img/indice.json?v=1715u')]).then(([B,IX])=>{P.B=B;P.IX=IX;P.D=B.find(b=>b.id==='danese').items;P.BY=Object.fromEntries(P.D.map(i=>[i.n,i]));return P}));
 
 // ---------- tooltip e scheda ----------
 P.tipEl=null;
@@ -212,7 +212,7 @@ P.go=h=>{location.hash='#/'+h};
 P.hist=[];
 P.parse=()=>{const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));return h.split('/').filter(Boolean)};
 P.cur=null;
-P.render=()=>{const seg=P.parse(),path=seg.join('/');
+P.render=()=>{const seg=P.parse(),path=seg.join('/');document.documentElement.dataset.sez=seg[0]==='fase2'?'conclusioni':(seg[0]||'');   // 19/12 sera: colore della sezione per le frecce in alto
  // storia della navigazione per il tasto indietro
  if(P.hist[P.hist.length-2]===path)P.hist.pop();else if(P.hist[P.hist.length-1]!==path)P.hist.push(path);
  if(!seg.length){P.$('.fwd').hidden=true;P.intro();return}
@@ -240,8 +240,8 @@ P.setCrumbs=()=>{const seg=P.parse();if(!seg.length)return;const key2=seg.slice(
 // ordine di lettura e menu (8/12, Ale)
 P.MENU=[['ricerca','Ricerca',[['ricerca/danese','Chi è Danese'],['ricerca/storia','Storia'],['ricerca/designer','Designer'],['ricerca/icone','Icone'],['ricerca/identita','Identità e comunicazione'],['ricerca/partenza','Il punto di partenza'],['ricerca/tipologiche','Le tavole tipologiche'],['ricerca/cosa','Cosa non funziona'],['ricerca/metodo','Il metodo']]],
  ['analisi','Analisi',[['analisi/prodotti','Analisi semiotica'],['analisi/economia','Economia Danese'],['analisi/mercato','Mercato e SWOT'],['analisi/competitor','Concorrenti']]],
- ['conclusioni','Conclusioni',[['conclusioni/constatazioni','Constatazioni'],['conclusioni/vision','Mission e vision']]],
- ['fase2','Fase 2',[['fase2/scenari','Scenari contemporanei'],['fase2/trend','Trend futuri'],['fase2/strategie','Strategie progettuali']]]];
+ // 19/12 sera (Barto): la fase 2 non è una sezione a sé, sta dentro Conclusioni
+ ['conclusioni','Conclusioni',[['conclusioni/constatazioni','Constatazioni'],['conclusioni/vision','Mission e vision'],['fase2/scenari','Scenari contemporanei'],['fase2/trend','Trend futuri'],['fase2/strategie','Strategie progettuali']]]];
 P.ORD=P.MENU.flatMap(m=>m[2].map(x=>x[0])).filter(k=>k!=='analisi');
 P.menu=open=>{const m=P.$('#mnu'),b=P.$('.burger');if(open==null)open=m.hidden;
  if(open){const seg=P.parse(),key2=seg.slice(0,2).join('/'),cur=P.SEC[key2]?key2:seg[0];
