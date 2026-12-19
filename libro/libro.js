@@ -13,7 +13,7 @@
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputEncoding = T3.sRGBEncoding;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T3.PCFSoftShadowMap;
+  renderer.shadowMap.type = T3.PCFShadowMap;   // 19/12: ombre più sfumate (con PCF il raggio conta)
   host.insertBefore(renderer.domElement, host.firstChild);
   var scene = new T3.Scene();
   var camera = new T3.PerspectiveCamera(28, 1, 0.1, 80);
@@ -35,7 +35,7 @@
   scene.fog = new T3.Fog(0x000000, 6, 16);
   var pool = new T3.SpotLight(0xffffff, 0.72, 0, 0.3, 1, 1);
   pool.position.set(0, 8, 0.25); pool.target.position.set(0, -1.2, 0); pool.castShadow = true;
-  pool.shadow.mapSize.set(1024, 1024); pool.shadow.radius = 8; pool.shadow.bias = -0.0004; pool.shadow.camera.near = 2; pool.shadow.camera.far = 14;
+  pool.shadow.mapSize.set(512, 512); pool.shadow.radius = 14; pool.shadow.bias = -0.0004; pool.shadow.camera.near = 2; pool.shadow.camera.far = 14;
   scene.add(pool); scene.add(pool.target);
   // il fascio di luce visibile: un cono trasparente che scende dal faro e si apre verso il pavimento
   var beam = (function () {
@@ -220,6 +220,38 @@
       this.mesh.visible = h > 0.00005;
     };
     var R = new Stack(1), Lft = new Stack(-1);
+    /* 19/12 (Barto): da chiuso il blocco è fatto di fasci di fogli slegati: quando lo si scuote veloce ognuno si flette con il suo ritardo
+       (i fogli in alto sono più leggeri e seguono più lenti), così al taglio esterno si aprono e fluttuano invece di ballare tutti insieme.
+       Un fascio non scende mai sotto quello che ha sotto: le fessure si aprono solo verso l'alto. */
+    var NF = 26, FAN = [];   // 19/12 sera: fogli separati, pagina per pagina (prima 7 fasci sembravano blocchi)
+    for (var fi = 0; fi < NF; fi++) FAN.push({ st: new Stack(1), a: 0, v: 0, k: 30 * (1 - 0.6 * fi / (NF - 1)), c: 0.22 + 0.12 * (1 - fi / (NF - 1)) });
+    FAN.forEach(function (o) { o.st.mesh.visible = false; });
+    this.fanKick = function (e) { FAN.forEach(function (o, i) { o.v += e * (0.4 + 1.2 * i / (NF - 1)) * (0.7 + 0.6 * Math.random()); }); };
+    var fanOn = false;
+    this.stepFan = function (dt, t) {
+      var mov = false;
+      FAN.forEach(function (o, i) {
+        var tt = t, cc = 2 * o.c * Math.sqrt(o.k);
+        o.v += (-o.k * (o.a - tt) - cc * o.v) * dt; o.a += o.v * dt;
+        var lo = t - 0.03, hi = t + 0.05 + 0.13 * i / (NF - 1);     // si aprono un poco, non si spalancano
+        if (o.a > hi) { o.a = hi; if (o.v > 0) o.v *= -0.3; } if (o.a < lo) { o.a = lo; if (o.v < 0) o.v *= -0.3; }
+        if (Math.abs(o.v) > 2e-4 || Math.abs(o.a - tt) > 2e-4) mov = true;
+      });
+      for (var i = 1; i < NF; i++) if (FAN[i].a < FAN[i - 1].a) { FAN[i].a = FAN[i - 1].a; if (FAN[i].v < FAN[i - 1].v) FAN[i].v = FAN[i - 1].v; }
+      var spread = FAN[NF - 1].a - FAN[0].a, want = spread > 0.003;
+      if (want !== fanOn) { fanOn = want; mov = true; }
+      if (mov) layout();
+      return mov;
+    };
+    function fanLayout(h, rTop) {
+      var hs = h / NF, NLi = NL;
+      for (var i = 0; i < NF; i++) {
+        var o = FAN[i], lt = Math.round(NLi * (NF - 1 - i) / NF), lb = Math.round(NLi * (NF - i) / NF) - (i === 0 ? 0 : 1);
+        var top = i === NF - 1 ? rTop : null, bot = i === 0 ? cfg.base + cfg.back : null;   // dentro: carta bianca (le pagine stampate si vedono quando si apre)
+        o.st.set(hs, o.a, top ? tex(top) : null, bot ? tex(bot) : null, i === NF - 1, [i === NF - 1 ? 0 : lt, i === 0 ? NL : lb]);
+        o.st.mesh.position.y = hs * i; o.st.mesh.visible = true;
+      }
+    }
 
     /* dorso brossurato: piatto, appena arrotondato, con il titolo */
     var spine = new T3.Group(); book.add(spine);
@@ -298,7 +330,9 @@
       var hl = heights(showL).left, hr = heights(showR).right;
       CURVE = me.opened && !(L > NL && !f) ? 1 : 0; curH.l = hl; curH.r = hr;
       var rTop = showR <= NL ? rectoOf(showR) : null, lTop = showL > 0 ? versoOf(showL - 1) : null;
+      var useFan = fanOn && !me.opened && showR === 0 && !f;
       R.set(hr, flex.r.a, rTop ? tex(rTop) : null, tex(cfg.base + cfg.back), showR === 0, [Math.min(showR, NL), NL]);
+      if (useFan) { R.mesh.visible = false; fanLayout(hr, rTop); } else FAN.forEach(function (o) { o.st.mesh.visible = false; });
       Lft.set(hl, flex.l.a, lTop ? tex(lTop) : null, tex(cfg.base + cfg.cover), showL === NL + 1, [Math.min(showL, NL + 1) - 1, 0]);
       spine.visible = (!me.opened && L === 0 && !f) || (L > NL && !f);
       spine.rotation.z = L > NL ? Math.PI : 0;       // richiuso sul retro: il dorso sta dall'altra parte
@@ -402,7 +436,7 @@
     if (m === 'stack') return camera.aspect < 1 ? fitDist(W * 2.1, H * 1.6) : fitDist(W * 2.4, H * 2.0);
     return camera.aspect < 1 ? fitDist(2 * W * 1.1, H * 1.5) : fitDist(2 * W * 1.35, H * 1.75);
   }
-  var EL_READ = 1.18, floatY = 0, floatR = 0;
+  var EL_READ = 1.18, floatY = 0, floatR = 0, lastVel = {};
   function place() {
     var tb = libro.T, r = S.read;
     libro.root.position.set(0, 0, 0);
@@ -629,6 +663,10 @@
     else {
       var bend = Math.max(-0.09, Math.min(0.09, -vel.pitch * 2.2 + Math.abs(vel.yaw) * 0.9));
       fx.r.t = 0.004 + bend; fx.l.t = 0;
+      // scossa: quanto cambia la velocità tra un fotogramma e l'altro spinge i fasci di fogli
+      var jerk = Math.abs(vel.yaw - (lastVel.yaw || 0)) + Math.abs(vel.pitch - (lastVel.pitch || 0)), spd = Math.abs(vel.yaw) + Math.abs(vel.pitch);
+      if (spd > 0.02 && jerk > 0.004) libro.fanKick(Math.min(0.28, jerk * 3));
+      lastVel.yaw = vel.yaw; lastVel.pitch = vel.pitch;
       if (intro) {                                       // apertura della pagina: il brossurato si flette ad arco e torna, come il libro di ss16studio
         var it2 = Math.max(0, (now - intro.t0) / 1000);
         if (it2 >= intro.K[intro.K.length - 1][0]) { intro = null; idle = now; }
@@ -648,6 +686,7 @@
       floatY = -2.4 * (1 - er) + 0.045 * Math.sin(ft * 1.5) * er; floatR = 0.02 * Math.sin(ft * 1.1) * er; dirty = true;
     } else if (floatY !== 0 || floatR !== 0) { floatY *= 1 - Math.min(1, dt * 6); floatR *= 1 - Math.min(1, dt * 6); if (Math.abs(floatY) < 1e-4) { floatY = 0; floatR = 0; } dirty = true; }
     if (libro.stepFlex(dt)) dirty = true;
+    if (mode !== 'read' && libro.stepFan(dt, fx.r.a)) dirty = true;
     if (!drag && !tweens.length && mode !== 'read') {
       vel.yaw *= 0.92; vel.pitch *= 0.92;
       S.yaw += vel.yaw; S.pitch = Math.max(-1.35, Math.min(1.45, S.pitch + vel.pitch));
