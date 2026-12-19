@@ -31,7 +31,7 @@ P.ACOL={pratica:'#7b5ea7',utopica:'#1f4fa3',ludica:'#d7261e',critica:'#0e8fa8',m
 // croce come nel libro (pp. 88–89): assi lunghi 68, rettangoli 25,5 × 15 in fondo ai bracci per i valori, quadrati 15 × 15 negli angoli per i quadranti
 P.CBOX={pratica:[21.25,53,25.5,15],utopica:[21.25,0,25.5,15],ludica:[53,21.25,15,25.5],critica:[0,21.25,15,25.5],missione:[0,0,15,15],progetto:[53,0,15,15],informazione:[0,53,15,15],euforia:[53,53,15,15]};
 P.crossSvg=zs=>`<svg viewBox="-2 -2 72 72" class="xsvg"><line x1="0" y1="34" x2="68" y2="34" stroke="#000" stroke-width="1.4" vector-effect="non-scaling-stroke"/><line x1="34" y1="0" x2="34" y2="68" stroke="#000" stroke-width="1.4" vector-effect="non-scaling-stroke"/>${zs.map(z=>{const[x,y,w,h]=P.CBOX[z];return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${P.ACOL[z]}"/>`}).join('')}</svg>`;
-P.DIS={pratica:62,utopica:77.1,ludica:77,critica:72.9,missione:69.2,progetto:68.3,informazione:21.8,euforia:68.7};
+P.DIS={pratica:62,utopica:77.1,ludica:77,critica:75,missione:69.2,progetto:68.3,informazione:21.8,euforia:68.7};
 P.ABOX={pratica:[-1,-3,3,2],utopica:[-1,2,3,2],ludica:[2,-1,2,3],critica:[-3,-1,2,3],missione:[-3,2,2,2],progetto:[2,2,2,2],informazione:[-3,-3,2,2],euforia:[2,-3,2,2]};
 P.areaSvg=zs=>{const u=100,X=x=>(x+3)*u,Y=y=>(4-y)*u;return `<svg viewBox="0 0 700 700" class="asvg">${zs.map(z=>{const[x,y,w,h]=P.ABOX[z];return `<rect x="${X(x)}" y="${Y(y+h-1)}" width="${w*u}" height="${h*u}" fill="${P.ACOL[z]}"/>`}).join('')}<line x1="0" y1="350" x2="700" y2="350" stroke="#000" stroke-width="5"/><line x1="350" y1="0" x2="350" y2="700" stroke="#000" stroke-width="5"/></svg>`};
 P.mapCells=(L=P.D)=>{const C={};L.forEach(i=>{const k=P.xy(i.v).join(',');(C[k]=C[k]||[]).push(i)});
