@@ -93,6 +93,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 sera (Barto): fogli slegati meno accentuati (limite `t+0,012…0,057`, spinta `fanKick` max 0,09); niente righe d’ombra sul libro (bias e normalBias del faro, mappa 1024, i fogli slegati non ricevono ombre); più leggero (pixel ratio massimo 1,5). `libro.js?v=2026-12-19m`.
 - 19/12 sera (Barto): libro 3D, l’ombra calcolata del faro tremolava girando il libro: tolta (`pool.castShadow = false`) e sostituita da un’ombra morbida disegnata sul pavimento (`soft`, gradiente radiale, più chiara quando il libro sale); rimbalzi molto smorzati dopo la scossa (blocco `C` 0,32, fogli slegati `c` 0,62–0,77). `libro.js?v=2026-12-19n`.
 - 19/12 sera (Barto): tendina SWOT senza «Gli incroci», senza la nota sui più venduti e senza le fonti sotto i punti (`.swz .swl small` nascosto; i dati con le fonti restano in `swot.json` e in economia.js).
+- 19/12 sera (Barto): tolto anche nelle tendine il titoletto «sezione · N di M» (`.dpan .kick` nascosto).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

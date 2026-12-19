@@ -1169,3 +1169,6 @@ body.dpo .pnx.tvn{display:none}
 
 /* 19/12 (Barto): SWOT senza le fonti sotto i punti */
 .swz .swl small{display:none}
+
+/* 19/12 sera (Barto): nelle tendine niente titoletto «sezione · N di M» */
+.dpan .kick{display:none!important}
