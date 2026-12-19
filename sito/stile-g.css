@@ -1128,3 +1128,7 @@ body.dpo .pnx.tvn{display:none}
 .cxb .rl{display:inline-block;font-weight:700;margin-right:8px}
 .cxf{font:400 12px/1.4 var(--sans);color:#464646}
 @media(max-width:860px){.stx{grid-column:1;flex-direction:column;align-items:flex-start}.cxp{grid-template-columns:1fr}}
+
+/* 19/12 (Barto): icone, al passaggio fondo nero e nome bianco come designer e storia */
+.icq .dgi:hover{background:#000!important;color:#fff!important}.icq .dgi:hover *{color:#fff}
+.icq .dgi:hover img{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
