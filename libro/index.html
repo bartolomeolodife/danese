@@ -49,6 +49,15 @@ a{color:inherit}
 .spec{position:fixed;bottom:var(--m);left:var(--m);margin:0;font-size:11px;line-height:15px;color:var(--grey);text-transform:uppercase;letter-spacing:.03em;z-index:8}
 .spec.r{left:auto;right:var(--m);text-align:right}
 @media(max-width:860px){.top h1{font-size:12px}:root{--box:min(300px,60vw)}.spec{display:none}.libro-ctl>*{padding:0 10px}.libro-ctl .libro-n{min-width:104px}.libro-ctl .libro-vista{display:none}}
+/* 19/12 (Barto): spazio nero, così il libro e la plastificazione lucida si vedono meglio; comandi in negativo */
+:root{--grey:#9a9a9a}
+html,body{background:#000;color:#fff}
+.top,.back,.libro-ctl,.libro-ctl>*{background:#000;border-color:#fff;color:#fff}
+.back:hover,.libro-ctl button:hover:not(:disabled){background:#fff;color:#000}
+.libro-ctl button:disabled{color:#555}
+.libro-ctl .libro-open{background:#fff;color:#000}
+.libro-ctl .libro-open:hover{background:#000!important;color:#fff!important}
+.libro-scrub{background:#fff}.libro-scrub::-webkit-slider-thumb{background:#fff}.libro-scrub::-moz-range-thumb{background:#fff}
 </style>
 </head>
 <body>
@@ -73,6 +82,6 @@ a{color:inherit}
 <p class="spec">svizzera coperta 15 × 15 cm · 204 pagine<br>interno: patinata opaca 150 g/m²<br>copertina: patinata opaca 350 g/m² plastificata</p>
 <p class="spec r">Bartolomeo Lodi-Fè<br>Alessandro dell’Aquila<br>ISIA Roma Design</p>
 <script src="three.min.js"></script>
-<script src="libro.js?v=2026-12-19b"></script>
+<script src="libro.js?v=2026-12-19d"></script>
 </body>
 </html>

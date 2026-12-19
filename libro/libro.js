@@ -17,7 +17,7 @@
   host.insertBefore(renderer.domElement, host.firstChild);
   var scene = new T3.Scene();
   var camera = new T3.PerspectiveCamera(28, 1, 0.1, 80);
-  var hemi = new T3.HemisphereLight(0xffffff, 0xe4e4e4, 0.55); scene.add(hemi);
+  var hemi = new T3.HemisphereLight(0xffffff, 0x9a9a9a, 0.5); scene.add(hemi);   // 19/12: fondo nero, luce più forte e riflesso più netto (Barto)
   var sun = new T3.DirectionalLight(0xffffff, 0.5);
   sun.position.set(-2.2, 6, 3.2); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -25,9 +25,10 @@
   sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.003; sun.shadow.radius = 6;
   scene.add(sun);
   // una luce di taglio che fa il riflesso sulla carta lucida
-  var gloss = new T3.DirectionalLight(0xffffff, 0.32); gloss.position.set(2.5, 3.2, -1.5); scene.add(gloss);
+  var gloss = new T3.DirectionalLight(0xffffff, 0.75); gloss.position.set(2.5, 3.2, -1.5); scene.add(gloss);
+  var spot = new T3.PointLight(0xffffff, 0.55, 0, 2); spot.position.set(-1.2, 4.5, 2.6); scene.add(spot);
   var fill = new T3.DirectionalLight(0xffffff, 0.12); fill.position.set(3, 2, 3); scene.add(fill);
-  var ground = new T3.Mesh(new T3.PlaneGeometry(40, 40), new T3.ShadowMaterial({ opacity: 0.1, depthWrite: false }));
+  var ground = new T3.Mesh(new T3.PlaneGeometry(40, 40), new T3.ShadowMaterial({ opacity: 0, depthWrite: false }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   var stackGroup = new T3.Group(); scene.add(stackGroup);
   // ombra morbida sotto il libro aperto, come nelle foto di prodotto: sul fondo bianco del sito le pagine bianche restano leggibili
@@ -88,7 +89,7 @@
     this.isCover = function (l) { return l === 0 || l === NL; };
     // carta patinata lucida: un riflesso morbido; copertina plastificata lucida: un riflesso più netto
     function paperMat(o) { o.specular = new T3.Color(0x262626); o.shininess = 38; return new T3.MeshPhongMaterial(o); }
-    function setGloss(m, cover) { m.specular.setHex(cover ? 0x707070 : 0x262626); m.shininess = cover ? 95 : 38; }
+    function setGloss(m, cover) { m.specular.setHex(cover ? 0xb0b0b0 : 0x303030); m.shininess = cover ? 140 : 40; }
     var WHITE = new T3.Color(0xffffff);
     function setMap(m, t) { if (t && !ready(t)) return; var w = t || null; if (m.map !== w) { m.map = w; m.needsUpdate = true; } m.color.copy(w ? WHITE : PAPER); }
 
@@ -193,23 +194,24 @@
     /* dorso brossurato: piatto, appena arrotondato, con il titolo */
     var spine = new T3.Group(); book.add(spine);
     (function () {
-      var T = BLOCK + 2 * COV, Rw = T / 2, segA = 16, pos = [], uv = [], idx = [];
-      for (var j = 0; j <= 1; j++) for (var i = 0; i <= segA; i++) {
-        var a = Math.PI / 2 + Math.PI * i / segA;
-        // 19/12 (Barto): la scritta si distribuisce sull'altezza del dorso, non sull'angolo (prima si allargava al centro)
-        pos.push(Rw * Math.cos(a) * 0.22, Rw + Rw * Math.sin(a), -H / 2 + H * j); uv.push(0.5 - 0.5 * Math.sin(a), j);
-      }
-      for (i = 0; i < segA; i++) { var a0 = i, b0 = a0 + segA + 1; idx.push(a0, b0, a0 + 1, b0, b0 + 1, a0 + 1); }
+      // 19/12 (Barto): dorso piatto come la copia stampata (brossura): una faccia dritta con due spigoli appena arrotondati.
+      // Prima era un mezzo tubo e la scritta si deformava. u va dall'alto (piatto della copertina) al basso, in proporzione all'altezza.
+      var T = BLOCK + 2 * COV, c = Math.min(0.012, T * 0.12), e = c, prof = [], segC = 6, i, j;
+      for (i = 0; i <= segC; i++) { var a = Math.PI / 2 * i / segC; prof.push([-e * Math.sin(a), T - c + c * Math.cos(a)]); }
+      for (i = 0; i <= segC; i++) { var a1 = Math.PI / 2 * i / segC; prof.push([-e * Math.cos(a1), c - c * Math.sin(a1)]); }
+      var pos = [], uv = [], idx = [], NPf = prof.length;
+      for (j = 0; j <= 1; j++) for (i = 0; i < NPf; i++) { pos.push(prof[i][0], prof[i][1], -H / 2 + H * j); uv.push((T - prof[i][1]) / T, j); }
+      for (i = 0; i < NPf - 1; i++) { var a0 = i, b0 = a0 + NPf; idx.push(a0, b0, a0 + 1, b0, b0 + 1, a0 + 1); }
       var gg = new T3.BufferGeometry();
       gg.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); gg.setAttribute('uv', new T3.Float32BufferAttribute(uv, 2)); gg.setIndex(idx); gg.computeVertexNormals();
       var m = paperMat({ color: 0xffffff, side: T3.DoubleSide, map: tex(cfg.base + cfg.spine) }); setGloss(m, true);
       var w = new T3.Mesh(gg, m); w.castShadow = true; spine.add(w);
-      // testa e piede del dorso chiusi (prima il tubo era aperto e sembrava bucato): un mezzo disco del colore del taglio
+      // testa e piede del dorso chiusi, del colore del taglio
       var cp = [], ci = [];
       for (j = 0; j <= 1; j++) {
-        var z = -H / 2 + H * j, o = cp.length / 3; cp.push(0, Rw, z);
-        for (i = 0; i <= segA; i++) { var a2 = Math.PI / 2 + Math.PI * i / segA; cp.push(Rw * Math.cos(a2) * 0.22, Rw + Rw * Math.sin(a2), z); }
-        for (i = 0; i < segA; i++) ci.push(o, o + 1 + i, o + 2 + i);
+        var z = -H / 2 + H * j, o = cp.length / 3; cp.push(0, T / 2, z);
+        for (i = 0; i < NPf; i++) cp.push(prof[i][0], prof[i][1], z);
+        for (i = 0; i < NPf - 1; i++) ci.push(o, o + 1 + i, o + 2 + i);
       }
       var cg = new T3.BufferGeometry(); cg.setAttribute('position', new T3.Float32BufferAttribute(cp, 3)); cg.setIndex(ci); cg.computeVertexNormals();
       spine.add(new T3.Mesh(cg, paperMat({ color: EDGE, side: T3.DoubleSide })));
@@ -347,7 +349,7 @@
   /* file 001 = prima di copertina, 002 = seconda (bianca), 003–206 = le 204 pagine interne (pagine 1–204 stampate, off = 2); terza bianca e quarta = retro.jpg. Carta 150 g ≈ 0,12 mm; copertina 350 g plastificata ≈ 0,40 mm. Si rifà tutto con strumenti/libro/aggiorna_libro.py */
   var libro = new Book({ name: D.name, base: D.base, dir: 'hd/', pages: 204, last: 206, off: 2, w: 1.5, h: 1.5,
     paper: '#ffffff', edge: '#f3f3f1', leaf: 0.00165, cov: 0.004,
-    ver: '2026-12-16a', cover: 'hd/001.jpg?v=2026-12-16a', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-19b' });
+    ver: '2026-12-16a', cover: 'hd/001.jpg?v=2026-12-16a', blank: 'bianca.jpg', back: 'retro.jpg', spine: 'dorso.jpg?v=2026-12-19c' });
   var books = [libro], W = libro.W, H = libro.H;
   stackGroup.add(libro.root);
 
@@ -582,8 +584,8 @@
     var lt = mode === 'read' ? 1 : 0;
     if (Math.abs(lt - lightK) > 0.002) {
       lightK += (lt - lightK) * Math.min(1, dt * 5);
-      hemi.intensity = 0.55 + 0.02 * lightK; sun.intensity = 0.5 - 0.11 * lightK;
-      gloss.intensity = 0.32 - 0.27 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
+      hemi.intensity = 0.5 + 0.07 * lightK; sun.intensity = 0.5 - 0.11 * lightK;
+      gloss.intensity = 0.75 - 0.7 * lightK; spot.intensity = 0.55 - 0.5 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
     }
     if (tweens.length) { tweens = tweens.filter(function (f) { return !f(now); }); dirty = true; }
     if (libro.flip && libro.flip.anim) { libro.flip.anim(now); dirty = true; }
@@ -610,6 +612,11 @@
         }
       }
     }
+    // 19/12 (Barto): il libro arriva dal basso fluttuando e poi resta sospeso, con un'oscillazione lenta
+    if (mode === 'stack' && !still) {
+      var ft = (now - floatT0) / 1000, rise = Math.min(1, Math.max(0, ft / 1.8)), er = 1 - Math.pow(1 - rise, 3);
+      stackGroup.position.y = -2.4 * (1 - er) + 0.035 * Math.sin(ft * 1.5) * er; stackGroup.rotation.z = 0.02 * Math.sin(ft * 1.1) * er; dirty = true;
+    } else if (stackGroup.position.y !== 0 || stackGroup.rotation.z !== 0) { stackGroup.position.y += (0 - stackGroup.position.y) * Math.min(1, dt * 6); stackGroup.rotation.z *= 1 - Math.min(1, dt * 6); if (Math.abs(stackGroup.position.y) < 1e-4) { stackGroup.position.y = 0; stackGroup.rotation.z = 0; } dirty = true; }
     if (libro.stepFlex(dt)) dirty = true;
     if (!drag && !tweens.length && mode !== 'read') {
       vel.yaw *= 0.92; vel.pitch *= 0.92;
@@ -622,8 +629,9 @@
   });
   resize(); S.dist = distFor('stack'); place(); ui();
   // la motion d'apertura: tempi in secondi e quanto si alza il taglio esterno (dm): su, giù, ancora su, poi la molla lo lascia andare
-  var intro = null;
+  var intro = null, floatT0 = performance.now();
   function startIntro() {
+    floatT0 = performance.now();
     if (still || mode !== 'stack') return;
     // 19/12 (Barto): parte guardando il taglio esterno, si flette di più (si vedono le sezioni colorate) e finisce di tre quarti sul taglio
     intro = { t0: performance.now() + 250, y0: -2.1, p0: 0.16, d0: distFor('stack') * 0.9,
