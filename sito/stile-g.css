@@ -1072,3 +1072,11 @@ body.dpo .pnx.tvn{display:none}
 .txfull .txp .x{font:400 clamp(13px,5.8cqw,20px)/1.4 var(--sans);margin:0}
 .txfull .txp .x{font-size:clamp(12px,4.8cqw,17px);line-height:1.3}
 .cng .cq.w2{justify-content:flex-start!important;align-content:start}.cng .cq.w2>p:first-child{margin-top:0}
+
+/* 19/12: manifesto più lungo nel riquadro */
+.vstg .vtp.man{font-size:clamp(13px,5.2cqw,40px);line-height:1.22;letter-spacing:0}
+
+/* 19/12: confronta, scatola mappe | prezzi sotto la scatola di navigazione */
+.cmsw{position:fixed;top:calc(16px + var(--hb) - 1px);left:50%;transform:translateX(-50%);width:min(320px,calc(var(--box)*.6));height:34px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;background:#fff;z-index:89}
+.cmsw a{display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#000;text-decoration:none}
+.cmsw a+a{border-left:1px solid #000}.cmsw a[aria-current]{background:#000;color:#fff}.cmsw a:not([aria-current]):hover{background:#f0f0f0}

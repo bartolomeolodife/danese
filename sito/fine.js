@@ -17,8 +17,9 @@ P.sec('conclusioni/vision',{label:'Vision e mission',
   const BL=[['il manifesto · danesemilano.com',MAN.map(m=>m[1])],['la nostra vision',VIS.map(v=>v[0])],['la nostra mission',MIS.map(v=>v[0])]];
   // 17/12 (Barto): a riquadri come le altre pagine: manifesto, vision, mission; il clic apre il pannello con la spiegazione
   const TX=[MAN.map(m=>m[1]).join(''),VIS.map(v=>v[0]).join(' '),MIS.map(v=>v[0]).join(' ')];
-  // 18/12 (Barto): prima la mission e la vision, poi il manifesto di oggi
-  const TL=[{t:'La nostra mission',k:2,n:1,prev:`<p class="vtp">${TX[2]}</p>`},{t:'La nostra vision',k:1,n:2,prev:`<p class="vtp">${TX[1]}</p>`},{t:'Il manifesto di oggi',k:0,n:3,prev:`<p class="vtp man">«${TX[0]}»</p>`}];
+    // 19/12 (Barto): prima il manifesto di oggi (citazione più lunga: le prime quattro frasi), poi la mission, poi la vision
+  TX[0]=P.MANIFESTO.split(/(?<=\.) /).slice(0,4).join(' ');
+  const TL=[{t:'Il manifesto di oggi',k:0,n:1,prev:`<p class="vtp man">«${TX[0]}»</p>`},{t:'La nostra mission',k:2,n:2,prev:`<p class="vtp">${TX[2]}</p>`},{t:'La nostra vision',k:1,n:3,prev:`<p class="vtp">${TX[1]}</p>`}];
   el.innerHTML=`<div class="wrap vsw">${P.hd(P.kick('conclusioni/vision'),'Mission e vision','Il manifesto con cui Danese si presenta oggi guarda indietro, non dice dove andare e non usa mai la parola «editore». Dalle constatazioni proponiamo, al suo posto, una vision e una mission. Tocca un riquadro per il dettaglio.')}<div class="vsg"></div><p class="s mkd">Manifesto: danesemilano.com. Vision e mission sono una nostra proposta.</p></div>`;
   el.querySelector('.vsg').innerHTML=P.tiles(TL,3);const g=el.querySelector('.vsg .tgr');g.classList.add('vstg');P.fitTiles(g,3,1);
   const body=[`<p>Alla fine dell’analisi siamo tornati al punto di partenza: il manifesto con cui Danese si presenta oggi. <mark>Non funziona per tre ragioni.</mark></p><ol class="vno">${NOTE.map(([t,x])=>`<li><b>${t}</b>${x}</li>`).join('')}</ol>`,
