@@ -1132,3 +1132,9 @@ body.dpo .pnx.tvn{display:none}
 /* 19/12 (Barto): icone, al passaggio fondo nero e nome bianco come designer e storia */
 .icq .dgi:hover{background:#000!important;color:#fff!important}.icq .dgi:hover *{color:#fff}
 .icq .dgi:hover img{filter:drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px #fff)}
+
+/* 19/12 (Barto): concorrenti, al passaggio fondo nero e loghi in negativo (bianchi); Alessi resta rosso */
+.cpgr .tgi:hover{background:#000}
+.cpgr .tgi:hover img:not([src*="alessi"]){filter:invert(1)}
+/* 19/12 (Barto): constatazioni, i nomi sopra i due quadrati centrati */
+.ctp span{text-align:center}

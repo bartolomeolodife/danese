@@ -78,6 +78,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): Storia, la riga dei sette periodi sta a metà della pagina (`P.fitTiles(gr,7,1,1)`: il quarto argomento centra la griglia nella finestra invece di portarla in fondo); nella tendina le foto della linea del tempo non si ingrandiscono più al clic e la fila sta a metà altezza (didascalia in assoluto sotto la foto).
 - 19/12 (Barto): Storia, il quarto argomento di `P.fitTiles` mette la riga dei periodi a metà tra sottotitolo e fondo della finestra (stesso bianco sopra e sotto). Nella tendina gli oggetti «nel frattempo» non sono più carte nella linea del tempo: stanno sotto, piccoli (`.stx`, `.stxc`: foto, nome, autore, anno); il clic apre la loro tendina `P.ctxPanel` (foto a sinistra, contesto con R/L e fonti a destra, «scheda del prodotto» apre `P.scheda`). Foto delle carte da `P.cimg(c)`.
 - 19/12 (Barto): Icone, al passaggio del cursore fondo nero e nome bianco come designer e storia; lo scontorno prende un filo bianco (drop-shadow) così le parti nere, come i fogli di Timor, restano visibili.
+- 19/12 (Barto): Concorrenti, al passaggio del cursore fondo nero e loghi in negativo (`filter:invert(1)`), tranne Alessi che resta rosso. Constatazioni, i nomi sopra i due quadrati delle copertine (`.ctp span`) centrati.
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
