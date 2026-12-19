@@ -74,6 +74,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): nei confronti tolto il tasto «passa a…»: sotto la scatola di navigazione una scatola piccola divisa in due, «mappe | prezzi» (`.cmsw`, attaccata al body, sparisce uscendo da `…/confronta`). Mission e vision nell’ordine manifesto di oggi, mission, vision; nel riquadro e nella tendina il manifesto è citato con le prime quattro frasi (`P.MANIFESTO`).
 - 19/12 (Barto): «Confronta le mappe», il quadrato è al 90% dell’altezza e l’asse verticale sta al centro della pagina (colonne `1fr auto 1fr` sopra 900 px, in stile-g.css).
 - 19/12 (Barto): Storia, nella tendina la linea del tempo è su una riga sola (`.stpan .stv` flex): foto intere nel loro formato, orizzontali e verticali, tutte alla stessa altezza e senza tagli, con sotto la didascalia dell’archivio Danese (`caps` di storia.json, `figcaption`); le carte «nel frattempo» sono quadrati della stessa altezza.
+- 19/12 (Barto): Storia in una riga sola di sette riquadri, come una linea del tempo (`P.tiles(T,7)`, `P.fitTiles(gr,7,1)`), date più piccole e foto al 60% del riquadro; al passaggio del cursore fondo nero e date bianche, come i designer.
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

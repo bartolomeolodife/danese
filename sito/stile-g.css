@@ -1095,3 +1095,9 @@ body.dpo .pnx.tvn{display:none}
 .stpan .stv .sgc{width:calc((95vh - 128px)*.74);height:calc((95vh - 128px)*.74)}
 .stpan .stv .sgc .fc{border:1px solid #000}
 @media(max-width:860px){.stpan .stv .sgi img{height:62vw}.stpan .stv .sgc{width:62vw;height:62vw}.stpan .stv{height:auto;padding-top:0}}
+
+/* 19/12 (Barto): storia in una riga sola di sette riquadri (effetto linea del tempo); al passaggio fondo nero e date bianche come i designer */
+.stgr .tgi:hover{background:#000}.stgr .tgi:hover .stq{color:#fff}
+.stgr .tgp{padding:14px!important}
+.stgr .stq{font-size:clamp(15px,1.35vw,24px)!important;white-space:nowrap}
+.stgr .tgp img.stim{height:auto!important;width:60%!important;aspect-ratio:1;bottom:8%}
