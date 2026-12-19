@@ -10,7 +10,7 @@
 
   /* ---------- scena ---------- */
   var renderer = new T3.WebGLRenderer({ antialias: true, alpha: true, precision: 'highp', preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));   // 19/12: più leggero, non scatta
   renderer.outputEncoding = T3.sRGBEncoding;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T3.PCFShadowMap;   // 19/12: ombre più sfumate (con PCF il raggio conta)
@@ -35,7 +35,7 @@
   scene.fog = new T3.Fog(0x000000, 6, 16);
   var pool = new T3.SpotLight(0xffffff, 0.72, 0, 0.3, 1, 1);
   pool.position.set(0, 8, 0.25); pool.target.position.set(0, -1.2, 0); pool.castShadow = true;
-  pool.shadow.mapSize.set(512, 512); pool.shadow.radius = 14; pool.shadow.bias = -0.0004; pool.shadow.camera.near = 2; pool.shadow.camera.far = 14;
+  pool.shadow.mapSize.set(1024, 1024); pool.shadow.radius = 10; pool.shadow.bias = -0.0025; pool.shadow.normalBias = 0.03;   // 19/12: niente righe (acne) sul libro pool.shadow.camera.near = 2; pool.shadow.camera.far = 14;
   scene.add(pool); scene.add(pool.target);
   // il fascio di luce visibile: un cono trasparente che scende dal faro e si apre verso il pavimento
   var beam = (function () {
@@ -250,7 +250,7 @@
       g.forEach(function (gg, m) { geo.addGroup(o, gg.length, m); o += gg.length; });
       var atl = new T3.TextureLoader().load(D.base + 'fogli.jpg?v=2026-12-19a', function () { dirty = true; }); atl.encoding = T3.sRGBEncoding; atl.anisotropy = 8;
       var mPaper = paperMat({ color: 0xffffff, map: atl, side: T3.DoubleSide }), mF = new T3.MeshLambertMaterial({ map: foreTex('taglio') }), mH = new T3.MeshLambertMaterial({ map: foreTex('testa'), side: T3.DoubleSide }), mP = new T3.MeshLambertMaterial({ map: foreTex('piede'), side: T3.DoubleSide });
-      var mesh = new T3.Mesh(geo, [mPaper, mF, mH, mP]); mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = false; mesh.frustumCulled = false; book.add(mesh);
+      var mesh = new T3.Mesh(geo, [mPaper, mF, mH, mP]); mesh.castShadow = true; mesh.receiveShadow = false; mesh.visible = false; mesh.frustumCulled = false; book.add(mesh);
       mesh.update = function (y0, h) {
         var hs = h / NF;
         for (var i = 0; i < NF; i++) {
@@ -275,7 +275,7 @@
       FAN.forEach(function (o, i) {
         var cc = 2 * o.c * Math.sqrt(o.k);
         o.v += (-o.k * (o.a - t) - cc * o.v) * dt; o.a += o.v * dt;
-        var q = i / (NF - 1), lo = t - 0.015, hi = t + 0.02 + 0.07 * q;      // si aprono poco, non si spalancano
+        var q = i / (NF - 1), lo = t - 0.01, hi = t + 0.012 + 0.045 * q;      // si aprono poco, non si spalancano
         if (o.a > hi) { o.a = hi; if (o.v > 0) o.v *= -0.2; } if (o.a < lo) { o.a = lo; if (o.v < 0) o.v *= -0.2; }
         if (Math.abs(o.v) > 1e-4 || Math.abs(o.a - t) > 1e-4) mov = true;
       });
@@ -706,7 +706,7 @@
       fx.r.t = 0.004 + bend; fx.l.t = 0;
       // scossa: quanto cambia la velocità tra un fotogramma e l'altro spinge i fasci di fogli
       var jerk = Math.abs(vel.yaw - (lastVel.yaw || 0)) + Math.abs(vel.pitch - (lastVel.pitch || 0)), spd = Math.abs(vel.yaw) + Math.abs(vel.pitch);
-      if (spd > 0.02 && jerk > 0.004) libro.fanKick(Math.min(0.14, jerk * 2));
+      if (spd > 0.02 && jerk > 0.004) libro.fanKick(Math.min(0.09, jerk * 1.4));
       lastVel.yaw = vel.yaw; lastVel.pitch = vel.pitch;
       if (intro) {                                       // apertura della pagina: il brossurato si flette ad arco e torna, come il libro di ss16studio
         var it2 = Math.max(0, (now - intro.t0) / 1000);
