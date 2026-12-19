@@ -1085,3 +1085,13 @@ body.dpo .pnx.tvn{display:none}
 @media(min-width:901px){.cfr:not(.cfrw){grid-template-columns:minmax(230px,1fr) auto minmax(240px,1fr)}
  .cfr:not(.cfrw) .cxl{max-width:280px}
  .cfr:not(.cfrw) .cmap{height:90%;align-self:center}}
+
+/* 19/12 (Barto): linea del tempo della storia su una riga sola, foto intere nel loro formato (orizzontali e verticali, niente tagli) con la didascalia sotto */
+.stpan .stv{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:clamp(18px,1.8vw,32px);border:0;padding-top:calc((95vh - 128px)*.06)}
+.stpan .stv .sgi,.stpan .stv .sgc{flex:none;border:0;overflow:visible}
+.stpan .stv .sgi{display:flex;flex-direction:column;width:min-content;margin:0}
+.stpan .stv .sgi img{height:calc((95vh - 128px)*.74);width:auto;max-width:none;object-fit:contain}
+.stpan .stv .sgi figcaption{margin-top:10px;font:400 13px/1.35 var(--sans);color:#000;min-width:180px}
+.stpan .stv .sgc{width:calc((95vh - 128px)*.74);height:calc((95vh - 128px)*.74)}
+.stpan .stv .sgc .fc{border:1px solid #000}
+@media(max-width:860px){.stpan .stv .sgi img{height:62vw}.stpan .stv .sgc{width:62vw;height:62vw}.stpan .stv{height:auto;padding-top:0}}
