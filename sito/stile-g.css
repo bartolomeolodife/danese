@@ -1080,3 +1080,8 @@ body.dpo .pnx.tvn{display:none}
 .cmsw{position:fixed;top:calc(16px + var(--hb) - 1px);left:50%;transform:translateX(-50%);width:min(320px,calc(var(--box)*.6));height:34px;display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;background:#fff;z-index:89}
 .cmsw a{display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#000;text-decoration:none}
 .cmsw a+a{border-left:1px solid #000}.cmsw a[aria-current]{background:#000;color:#fff}.cmsw a:not([aria-current]):hover{background:#f0f0f0}
+
+/* 19/12 (Barto): confronta le mappe, quadrato un po' più piccolo e asse verticale al centro della pagina */
+@media(min-width:901px){.cfr:not(.cfrw){grid-template-columns:minmax(230px,1fr) auto minmax(240px,1fr)}
+ .cfr:not(.cfrw) .cxl{max-width:280px}
+ .cfr:not(.cfrw) .cmap{height:90%;align-self:center}}

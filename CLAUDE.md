@@ -72,6 +72,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): Analisi semiotica senza la vista «immagini»: restano pallini (predefinita), macchie (rimessa lo stesso giorno: `P.blob` disegnato nello svg `.bx` sopra la mappa, una macchia per gruppo se «dividi per» è attivo) e baricentri. Flores: tolto dallo scontorno l’escavatore giallo che non c’entrava (599×351).
 - 19/12 (Barto): «Confronta i prezzi» (`confronta` in competitor.js) ha due ruote: «per categoria» (filtro sulle 8 categorie) e «per valori» (filtro sulle nove aree del quadrato, `P.ZONE`/`P.zona`, colori `P.ZCOL`); stato in `st.wk` e `st.zs`. Un clic su una voce quando sono tutte accese la isola, come per le categorie.
 - 19/12 (Barto): nei confronti tolto il tasto «passa a…»: sotto la scatola di navigazione una scatola piccola divisa in due, «mappe | prezzi» (`.cmsw`, attaccata al body, sparisce uscendo da `…/confronta`). Mission e vision nell’ordine manifesto di oggi, mission, vision; nel riquadro e nella tendina il manifesto è citato con le prime quattro frasi (`P.MANIFESTO`).
+- 19/12 (Barto): «Confronta le mappe», il quadrato è al 90% dell’altezza e l’asse verticale sta al centro della pagina (colonne `1fr auto 1fr` sopra 900 px, in stile-g.css).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
