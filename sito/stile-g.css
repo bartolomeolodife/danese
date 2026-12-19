@@ -1151,3 +1151,12 @@ body.dpo .pnx.tvn{display:none}
 .evl-c{display:flex;flex-direction:column;gap:7px;margin-top:16px}
 .evl-c p{margin:0!important;font:400 13px/1.35 var(--sans)!important;cursor:default}
 .evl-c p b{margin-right:4px}.evl-c p.on{text-decoration:underline;text-underline-offset:3px}
+
+/* 19/12 (Barto): designer e icone rimpiccioliti per stare nella finestra (P.toBottom): il nome scala col riquadro, così sta su una riga e non tocca la foto */
+.dgr .dgi{container-type:inline-size}
+.dgr .dgi .dgn{font-size:min(clamp(20px,2.1vw,32px),8.6cqw)}
+
+/* 19/12 (Barto): mercato e SWOT, copertine con solo il titolo in grande come i designer; nero al passaggio */
+.mk2t .tgt{display:none!important}.mk2t .tgp{border-bottom:0!important;align-items:flex-start!important;justify-content:flex-start!important;padding:clamp(18px,2vw,32px)!important;container-type:inline-size}
+.mkbig{margin:0;font:700 clamp(28px,8cqw,96px)/1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;text-align:left}
+.mk2t .tgi{background:#fff}.mk2t .tgi:hover{background:#000;color:#fff}
