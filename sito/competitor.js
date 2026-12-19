@@ -125,23 +125,25 @@ P.sec('analisi/competitor',{label:'Competitor',
   fb.querySelector('.chips').onclick=e=>{const b=e.target.closest('[data-g]');if(b){G=b.dataset.g;draw()}};
   fb.querySelector('.bs').onclick=e=>{const x=e.target.closest('[data-a]');if(x){e.preventDefault();const O=off[G];if(x.dataset.a==='all')O.clear();else P.$$('.leg [data-v]',fb).forEach(b=>O.add(b.dataset.v));draw();return}const b=e.target.closest('.leg button');if(b){const O=off[G];O.has(b.dataset.v)?O.delete(b.dataset.v):O.add(b.dataset.v);draw()}};
   draw()},
- confronta(el,from,kind){const{ALL}=this.C,st=P.S('cmp',{on:null,from:null,cats:new Set(P.CATORD),view:'pallini'});
+ confronta(el,from,kind){const{ALL}=this.C,st=P.S('cmp',{on:null,from:null,cats:new Set(P.CATORD),view:'pallini',wk:'cat',zs:null});if(!st.zs)st.zs=new Set(P.ZONE.map(z=>z[0]));const ZN=P.ZONE.map(z=>z[0]),zo=i=>{const[x,y]=P.xy(i.v);return P.zona(x,y)};
   if(st.from!==from||!st.on){st.on=new Set(from==='tutti'?ALL.map(a=>a.id):['danese',from]);st.from=from}
   const isMap=kind==='mappa';
   el.innerHTML=`<div class="wrap cfr${isMap?'':' cfrw'}"><div class="cxl"><p class="kick">${P.kick('analisi/competitor')}</p><h1 class="cxt">${isMap?'Confronta le mappe':'Confronta i prezzi'}</h1>
     <p class="cxh">marchi <a href="#" id="ba">tutti</a> <a href="#" id="bn">solo Danese</a></p><div class="lgrid" id="cb">${ALL.map(a=>`<button type="button" class="lbt" data-b="${a.id}" title="${P.esc(a.name)}" style="--bc:${a.col}">${P.logo(a.id,a.name)}<span class="nb" data-nb="${a.id}"></span></button>`).join('')}</div>
-    <p class="cxh">categorie <a href="#" id="ca">tutte</a></p><div class="chips" id="cc">${P.CATORD.map(c=>`<button class="chip" type="button" data-c="${P.esc(c)}"><i style="background:${P.catCol(c)}"></i>${P.esc(c)}</button>`).join('')}</div>
+    ${isMap?'':`<p class="cxh">ruota</p><div class="chips wks" id="wk"><button class="chip" type="button" data-w="cat">per categoria</button><button class="chip" type="button" data-w="val">per valori</button></div>`}
+    <div id="zcw"${isMap?' hidden':''}><p class="cxh">valori <a href="#" id="za">tutti</a></p><div class="chips" id="zc">${P.ZONE.map(z=>`<button class="chip" type="button" data-z="${z[0]}"><i style="background:${P.ZCOL[z[0]]}"></i>${z[0]}</button>`).join('')}</div></div>
+    <div id="ccw"><p class="cxh">categorie <a href="#" id="ca">tutte</a></p><div class="chips" id="cc">${P.CATORD.map(c=>`<button class="chip" type="button" data-c="${P.esc(c)}"><i style="background:${P.catCol(c)}"></i>${P.esc(c)}</button>`).join('')}</div></div>
     ${isMap?`<p class="cxh">vista</p><div class="chips" id="cv">${['pallini','macchie','baricentri'].map(v=>`<button class="chip" type="button" data-v="${v}">${v}</button>`).join('')}</div>`:''}
     <a class="chip" href="#/analisi/competitor/${from}/${isMap?'ruota':'mappa'}/confronta" style="text-decoration:none;margin-top:6px;align-self:flex-start">passa a ${isMap?'i prezzi':'le mappe'} →</a></div>
    <div class="cmap" id="cm"></div>
-   <aside class="cxr"><p class="s" id="cnote" style="margin:0 0 8px"></p>${isMap?'<div class="pvi"><p class="pvh">Passa su un pallino: qui vedi il prodotto. Cliccalo per la scheda.</p></div>':'<table class="wt sm" id="ct"></table><p class="s" style="margin-top:10px">Un anello per marchio. Con una sola categoria accesa è la ruota del libro.</p>'}</aside></div>`;
+   <aside class="cxr"><p class="s" id="cnote" style="margin:0 0 8px"></p>${isMap?'<div class="pvi"><p class="pvh">Passa su un pallino: qui vedi il prodotto. Cliccalo per la scheda.</p></div>':'<table class="wt sm" id="ct"></table><p class="s" style="margin-top:10px">Un anello per marchio. Con una sola categoria o una sola area di valori accesa è la ruota del libro.</p>'}</aside></div>`;
   const cm=el.querySelector('#cm'),pvi=el.querySelector('.pvi');
-  const draw=()=>{P.$$('#cb [data-b]',el).forEach(b=>b.setAttribute('aria-pressed',st.on.has(b.dataset.b)));P.$$('#cc [data-c]',el).forEach(b=>b.setAttribute('aria-pressed',st.cats.has(b.dataset.c)));P.$$('#cv [data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));
-   const sets=ALL.filter(a=>st.on.has(a.id)).map(a=>({id:a.id,name:a.name,col:a.col,items:a.items.filter(i=>st.cats.has(i.cd))}));
-   ALL.forEach(a=>{const s=el.querySelector(`[data-nb="${a.id}"]`);if(s)s.textContent=a.items.filter(i=>st.cats.has(i.cd)).length});
+  const draw=()=>{P.$$('#cb [data-b]',el).forEach(b=>b.setAttribute('aria-pressed',st.on.has(b.dataset.b)));P.$$('#cc [data-c]',el).forEach(b=>b.setAttribute('aria-pressed',st.cats.has(b.dataset.c)));P.$$('#cv [data-v]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.view));const V=!isMap&&st.wk==='val';P.$$('#wk [data-w]',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===st.wk));P.$$('#zc [data-z]',el).forEach(b=>b.setAttribute('aria-pressed',st.zs.has(b.dataset.z)));if(!isMap){el.querySelector('#zcw').hidden=!V;el.querySelector('#ccw').hidden=V}const keep=i=>V?st.zs.has(zo(i)):st.cats.has(i.cd);
+   const sets=ALL.filter(a=>st.on.has(a.id)).map(a=>({id:a.id,name:a.name,col:a.col,items:a.items.filter(keep)}));
+   ALL.forEach(a=>{const s=el.querySelector(`[data-nb="${a.id}"]`);if(s)s.textContent=a.items.filter(keep).length});
    if(!isMap){const R=sets.sort((x,y)=>(y.id==='danese')-(x.id==='danese')).map(s=>P.ring(s.name,s.col,s.items,{bold:s.id==='danese'}));
     cm.innerHTML='<div class="wheel"></div>';const wd=cm.querySelector('.wheel'),tb=el.querySelector('#ct');let k0=null;const sel=k=>{k0=k0===k?null:k;P.dimRings(wd,k0);P.wtable(tb,R,k0)};
-    P.wheel(wd,R,{c1:st.cats.size===8?'tutte le categorie':st.cats.size===1?[...st.cats][0]:st.cats.size+' categorie',c2:'prezzo d’ingresso',onRing:sel,onItem:p=>P.scheda(p,(ALL.find(a=>a.id===(p.brand||'danese'))||{}).name),hover:1,sel:()=>k0,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
+    P.wheel(wd,R,{c1:V?(st.zs.size===ZN.length?'tutti i valori':st.zs.size===1?[...st.zs][0]:st.zs.size+' aree'):(st.cats.size===8?'tutte le categorie':st.cats.size===1?[...st.cats][0]:st.cats.size+' categorie'),c2:V?'per valori · prezzo d’ingresso':'per categoria · prezzo d’ingresso',onRing:sel,onItem:p=>P.scheda(p,(ALL.find(a=>a.id===(p.brand||'danese'))||{}).name),hover:1,sel:()=>k0,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)};return}
    const note=el.querySelector('#cnote');note.innerHTML=st.view==='pallini'?(sets.length===1?'un solo marchio acceso: colori per <b>categoria</b>':'più marchi accesi: colori per <b>marchio</b>'):st.view==='macchie'?'macchie: dove si addensano i prodotti di ogni marchio; Danese è il contorno nero':'baricentri: il punto medio di ogni marchio';
    if(st.view==='macchie'){cm.innerHTML=P.blob(sets.map(s=>s.id==='danese'?{...s,line:1,col:'#000'}:s),{size:600,fs:13,lw:2.2});return}
    const S=600,pad=18,c=(S-2*pad)/7;let s=P.blob([],{size:S,fs:13}).replace('</svg>','');
@@ -157,6 +159,10 @@ P.sec('analisi/competitor',{label:'Competitor',
   el.querySelector('#ba').onclick=e=>{e.preventDefault();st.on=new Set(ALL.map(a=>a.id));draw()};el.querySelector('#bn').onclick=e=>{e.preventDefault();st.on=new Set(['danese']);draw()};
   el.querySelector('#cc').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(st.cats.size===8){st.cats=new Set([c])}else st.cats.has(c)?st.cats.delete(c):st.cats.add(c);if(!st.cats.size)st.cats=new Set(P.CATORD);draw()};
   el.querySelector('#ca').onclick=e=>{e.preventDefault();st.cats=new Set(P.CATORD);draw()};
+  // 19/12 (Barto): nei confronti dei prezzi due ruote, per categoria e per valori (le nove aree del quadrato)
+  const wk=el.querySelector('#wk');if(wk)wk.onclick=e=>{const b=e.target.closest('[data-w]');if(b){st.wk=b.dataset.w;draw()}};
+  el.querySelector('#zc').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;if(st.zs.size===ZN.length){st.zs=new Set([z])}else st.zs.has(z)?st.zs.delete(z):st.zs.add(z);if(!st.zs.size)st.zs=new Set(ZN);draw()};
+  el.querySelector('#za').onclick=e=>{e.preventDefault();st.zs=new Set(ZN);draw()};
   const cv=el.querySelector('#cv');if(cv)cv.onclick=e=>{const b=e.target.closest('[data-v]');if(b){st.view=b.dataset.v;draw()}};
   draw()}});
 
