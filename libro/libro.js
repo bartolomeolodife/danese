@@ -58,6 +58,13 @@
     return mirror ? e.m : e.a;
   }
   function ready(t) { return !t || t._ready; }
+  var _fore = null;
+  function foreTex() {
+    if (_fore) return _fore;
+    _fore = new T3.TextureLoader().load(D.base + 'taglio.png?v=2026-12-19a', function () { dirty = true; });
+    _fore.encoding = T3.sRGBEncoding; _fore.anisotropy = 8; _fore.magFilter = T3.NearestFilter; _fore.minFilter = T3.LinearMipMapLinearFilter;
+    return _fore;
+  }
   function edgeTexture(r, g0, b) {
     var c = document.createElement('canvas'); c.width = 4; c.height = 512;
     var g = c.getContext('2d');
@@ -124,16 +131,20 @@
       this.mTop = paperMat({ color: PAPER, vertexColors: true });
       this.mEdge = new T3.MeshLambertMaterial({ color: 0xffffff, map: this.edgeTex });
       this.mBot = paperMat({ color: PAPER }); setGloss(this.mBot, true);
+      // 19/12 (Barto): il taglio esterno con le sezioni colorate come nella copia stampata (taglio.png: il bordo di ogni foglio, da strumenti/libro/taglio.py)
+      this.mFore = new T3.MeshLambertMaterial({ color: 0xffffff, map: foreTex() }); this.mFore.shadowSide = T3.DoubleSide; this.rg = [-1, -1];
       this.mTop.shadowSide = this.mEdge.shadowSide = this.mBot.shadowSide = T3.DoubleSide;
-      this.mesh = new T3.Mesh(new T3.BufferGeometry(), [this.mTop, this.mEdge, this.mBot]);
+      this.mesh = new T3.Mesh(new T3.BufferGeometry(), [this.mTop, this.mEdge, this.mBot, this.mFore]);
       this.mesh.castShadow = true; this.mesh.receiveShadow = true;
       this.h = -1; this.c = -1; this.a = -9;
       book.add(this.mesh);
     }
     Stack.prototype.build = function (h, A) {
-      var sd = this.side, pos = [], uv = [], col = [], idx = [], n = 0, g1, g2;
+      var sd = this.side, pos = [], uv = [], col = [], idx = [], n = 0, g1, g2, gq, rg = this.rg, NR = NL + 1;
       function v(x, y, z, a, b, c) { pos.push(x, y, z); uv.push(a, b); var d = 1 - c; col.push(1 - d * WR, 1 - d * WG, 1 - d * WB); return n++; }
       function yb(s) { return A * s * s; }
+      // 19/12 (Barto): quando il blocco si flette i fogli scorrono e il taglio esterno si inclina, così si vedono le sezioni colorate (come nel video della copia stampata)
+      var DSH = Math.max(0, A) * 2 / W * h * 1.3; function xb(s) { return sd * (s * W + DSH * Math.pow(s, 6)); }
       var rows = [];
       for (var i = 0; i <= NXS; i++) {
         var s = sAt(i), x = sd * s * W, y = topY(s, h) + yb(s), u = sd > 0 ? s : 1 - s;
@@ -146,30 +157,33 @@
         var z = zs * H / 2, prev = null;
         for (var i = 0; i <= NXS; i++) {
           var s = sAt(i), x = sd * s * W, y0 = yb(s), y = topY(s, h) + y0;
-          var p = [v(x, y0, z, s * 2, 0, 1), v(x, y, z, s * 2, (y - y0) * 50, 1)];
+          var p = [v(xb(s), y0, z, s * 2, 0, 1), v(x, y, z, s * 2, (y - y0) * 50, 1)];
           if (prev) { if ((zs > 0) === (sd > 0)) idx.push(prev[0], p[0], prev[1], p[0], p[1], prev[1]); else idx.push(prev[0], prev[1], p[0], p[0], prev[1], p[1]); }
           prev = p;
         }
       });
-      var xe = sd * W, ybe = yb(1), ye = topY(1, h) + ybe;
-      var q = [v(xe, ybe, -H / 2, 0, 0, 1), v(xe, ye, -H / 2, 0, (ye - ybe) * 50, 1), v(xe, ybe, H / 2, 6, 0, 1), v(xe, ye, H / 2, 6, (ye - ybe) * 50, 1)];
+      gq = idx.length;
+      // taglio esterno: u = dalla testa al piede della pagina, v = i fogli (riga 0 = copertina in alto nell'immagine)
+      var xe = sd * W, ybe = yb(1), ye = topY(1, h) + ybe, vt = 1 - rg[0] / NR, vb = 1 - (rg[1] + 1) / NR;
+      var xeb = xb(1), q = [v(xeb, ybe, -H / 2, 0, vb, 1), v(xe, ye, -H / 2, 0, vt, 1), v(xeb, ybe, H / 2, 1, vb, 1), v(xe, ye, H / 2, 1, vt, 1)];
       if (sd > 0) idx.push(q[0], q[1], q[2], q[2], q[1], q[3]); else idx.push(q[0], q[2], q[1], q[2], q[3], q[1]);
       g2 = idx.length;
       // sotto: il retro (a destra) o la copertina (a sinistra), curvi come il resto
       var bro = [];
       for (i = 0; i <= NXS; i++) {
-        var s2 = sAt(i), x2 = sd * s2 * W, u2 = sd > 0 ? 1 - s2 : s2;
+        var s2 = sAt(i), x2 = xb(s2), u2 = sd > 0 ? 1 - s2 : s2;
         bro.push([v(x2, yb(s2) - 0.0002, -H / 2, u2, 1, 1), v(x2, yb(s2) - 0.0002, H / 2, u2, 0, 1)]);
       }
       for (i = 0; i < NXS; i++) { var c0 = bro[i], c1 = bro[i + 1]; if (sd > 0) idx.push(c0[0], c1[0], c0[1], c1[0], c1[1], c0[1]); else idx.push(c0[0], c0[1], c1[0], c1[0], c0[1], c1[1]); }
       var geo = new T3.BufferGeometry();
       geo.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new T3.Float32BufferAttribute(uv, 2));
       geo.setAttribute('color', new T3.Float32BufferAttribute(col, 3)); geo.setIndex(idx);
-      geo.addGroup(0, g1, 0); geo.addGroup(g1, g2 - g1, 1); geo.addGroup(g2, idx.length - g2, 2); geo.computeVertexNormals();
+      geo.addGroup(0, g1, 0); geo.addGroup(g1, gq - g1, 1); geo.addGroup(gq, g2 - gq, 3); geo.addGroup(g2, idx.length - g2, 2); geo.computeVertexNormals();
       this.mesh.geometry.dispose(); this.mesh.geometry = geo;
     };
-    Stack.prototype.set = function (h, A, topTex, botTex, coverTop) {
-      if (Math.abs(h - this.h) > 1e-7 || this.c !== CURVE || Math.abs(A - this.a) > 2e-6) { this.build(Math.max(h, 0.0001), A); this.h = h; this.c = CURVE; this.a = A; }
+    Stack.prototype.set = function (h, A, topTex, botTex, coverTop, rg) {
+      var rc = rg && (rg[0] !== this.rg[0] || rg[1] !== this.rg[1]); if (rc) this.rg = rg;
+      if (rc || Math.abs(h - this.h) > 1e-7 || this.c !== CURVE || Math.abs(A - this.a) > 2e-6) { this.build(Math.max(h, 0.0001), A); this.h = h; this.c = CURVE; this.a = A; }
       setMap(this.mTop, topTex); setGloss(this.mTop, coverTop);
       setMap(this.mBot, botTex);
       this.mesh.visible = h > 0.00005;
@@ -251,8 +265,8 @@
       var hl = heights(showL).left, hr = heights(showR).right;
       CURVE = me.opened && !(L > NL && !f) ? 1 : 0; curH.l = hl; curH.r = hr;
       var rTop = showR <= NL ? rectoOf(showR) : null, lTop = showL > 0 ? versoOf(showL - 1) : null;
-      R.set(hr, flex.r.a, rTop ? tex(rTop) : null, tex(cfg.base + cfg.back), showR === 0);
-      Lft.set(hl, flex.l.a, lTop ? tex(lTop) : null, tex(cfg.base + cfg.cover), showL === NL + 1);
+      R.set(hr, flex.r.a, rTop ? tex(rTop) : null, tex(cfg.base + cfg.back), showR === 0, [Math.min(showR, NL), NL]);
+      Lft.set(hl, flex.l.a, lTop ? tex(lTop) : null, tex(cfg.base + cfg.cover), showL === NL + 1, [Math.min(showL, NL + 1) - 1, 0]);
       spine.visible = (!me.opened && L === 0 && !f) || (L > NL && !f);
       spine.rotation.z = L > NL ? Math.PI : 0;       // richiuso sul retro: il dorso sta dall'altra parte
       spine.position.y = L > NL ? hl : 0;
@@ -345,7 +359,7 @@
 
   /* ---------- pose ---------- */
   var mode = 'stack', active = null, busy = false;
-  var S = { yaw: 0.75, pitch: 0.42, el: 0.5, az: 0, dist: 10, look: 0, read: 0, zoom: 1, px: 0, pz: 0 };
+  var S = { yaw: -0.85, pitch: 0.42, el: 0.5, az: 0, dist: 10, look: 0, read: 0, zoom: 1, px: 0, pz: 0 };
   libro.pose = { yaw: 0, pitch: 0 };
   function fitDist(wide, high) {
     var a = camera.aspect, t = Math.tan(T3.MathUtils.degToRad(camera.fov / 2));
@@ -394,7 +408,7 @@
     host.classList.add('fade');
     setTimeout(function () {
       active.reset(); S.read = 0; S.look = 0; S.zoom = 1; S.px = S.pz = 0; S.az = 0;
-      mode = 'stack'; S.yaw = 0.75; S.pitch = 0.42; S.el = 0.5; S.dist = distFor('stack'); active = null;
+      mode = 'stack'; S.yaw = -0.85; S.pitch = 0.42; S.el = 0.5; S.dist = distFor('stack'); active = null;
       host.classList.remove('fade'); busy = false; ui(); dirty = true;
     }, 320);
   }
@@ -591,7 +605,7 @@
           var u = (it2 - a[0]) / (b[0] - a[0]), e2 = 0.5 - 0.5 * Math.cos(Math.PI * u);
           fx.r.t = a[1] + (b[1] - a[1]) * e2;
           var w = Math.min(1, it2 / 2.6), ew = 1 - Math.pow(1 - w, 3);
-          S.yaw = intro.y0 + (0.75 - intro.y0) * ew; S.pitch = intro.p0 + (0.42 - intro.p0) * ew; S.dist = intro.d0 + (distFor('stack') - intro.d0) * ew;
+          S.yaw = intro.y0 + (-0.85 - intro.y0) * ew; S.pitch = intro.p0 + (0.42 - intro.p0) * ew; S.dist = intro.d0 + (distFor('stack') - intro.d0) * ew;
         }
       }
     }
@@ -610,8 +624,9 @@
   var intro = null;
   function startIntro() {
     if (still || mode !== 'stack') return;
-    intro = { t0: performance.now() + 250, y0: -0.35, p0: 0.12, d0: distFor('stack') * 0.92,
-      K: [[0, 0], [0.55, 0.26], [1.15, -0.11], [1.7, 0.12], [2.2, -0.03], [2.6, 0.004]] };
+    // 19/12 (Barto): parte guardando il taglio esterno, si flette di più (si vedono le sezioni colorate) e finisce di tre quarti sul taglio
+    intro = { t0: performance.now() + 250, y0: -2.1, p0: 0.16, d0: distFor('stack') * 0.9,
+      K: [[0, 0], [0.55, 0.34], [1.15, -0.12], [1.7, 0.2], [2.2, -0.04], [2.6, 0.004]] };
     S.yaw = intro.y0; S.pitch = intro.p0; S.dist = intro.d0; dirty = true;
   }
   startIntro();
