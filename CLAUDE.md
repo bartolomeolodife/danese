@@ -67,6 +67,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): tavola tipologica aperta con le frecce di Danese ai lati a metà altezza (`.pnx.tvn`, metodo `nav(k)` della sezione in ricerca.js): a destra la tavola dopo, a sinistra quella prima (niente indietro sulla 1, niente avanti sull’8), anche tasti ← →.
 - 19/12 (Barto): nella tendina di un concorrente, scheda «La mappa dei valori», legenda a sinistra della mappa con le categorie (colore, nome, numero di famiglie; `.cblg` in competitor.js): clic su una categoria = la evidenzia e spegne le altre (`.off`), secondo clic = tutte.
 - 19/12 (Barto): Scenari e Trend senza tendine: tutti i testi stanno nel riquadro (frase in grassetto e sotto il testo completo; `P.txtTiles(…, full=true)`, classe `.txfull`, testo in `cqw` per stare senza scorrere; dal pomeriggio del 19/12 corpo 4,8cqw e interlinea 1,3).
+- 19/12 (Barto): «Cosa non funziona», il testo del riquadro largo in basso (`.cq.w2`) parte in alto, alla stessa altezza della domanda a sinistra.
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
