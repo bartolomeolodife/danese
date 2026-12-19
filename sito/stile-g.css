@@ -1163,3 +1163,6 @@ body.dpo .pnx.tvn{display:none}
 
 /* 19/12 (Barto): designer, niente riquadro vuoto in fondo alla griglia */
 .dgr .dge{border:0!important;background:none!important}
+
+/* 19/12 (Barto): mercato e SWOT, quadrati molto più piccoli (grandi come i designer), sempre in fondo alla pagina */
+@media(min-width:861px){.mk2t{max-width:calc((100vw - 32px)*.4)}.mkbig{font-size:clamp(20px,9cqw,40px)}}

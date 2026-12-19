@@ -83,6 +83,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 19/12 (Barto): Storia, griglia dei periodi un po’ più in alto: il quarto argomento di `P.fitTiles` può essere una frazione del bianco da mettere sopra (1 = metà; la storia usa .36).
 - 19/12 (Barto): `P.toBottom` (designer, icone) rimpicciolisce la griglia in proporzione se non sta nella finestra (prima su finestre basse serviva scorrere; c’era anche un errore: la funzione usava `mid` non definito); nomi dei designer in `cqw` (max 8,6cqw) così restano su una riga. «Mercato e SWOT»: copertine con solo il titolo in grande («Ricerca di mercato», «SWOT», `.mkbig`), senza grafico, senza lettere S W O T e senza striscia sotto; nero al passaggio.
 - 19/12 (Barto): Designer senza il riquadro vuoto in fondo alla griglia (`.dge` senza filetti).
+- 19/12 (Barto): «Mercato e SWOT», i due quadrati molto più piccoli (insieme al massimo il 40% della larghezza, grandi come i riquadri dei designer), sempre in fondo alla pagina; titolo nel corpo dei nomi dei designer.
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
