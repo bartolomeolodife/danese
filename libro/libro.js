@@ -249,7 +249,7 @@
         g[1].push(b.fore[0], b.fore[1], b.fore[2], b.fore[2], b.fore[1], b.fore[3]);
         [['head', -1, 2], ['foot', 1, 3]].forEach(function (d) {
           for (var k = 0; k <= SEG; k++) { var s = k / SEG; b[d[0]].push([vtx(0, 0, d[1], s, vb), vtx(0, 0, d[1], s, vt)]); }
-          for (k = 0; k < SEG; k++) { var c0 = b[d[0]][k], c1 = b[d[0]][k + 1]; if (d[1] < 0) g[d[2]].push(c0[0], c1[0], c0[1], c1[0], c1[1], c0[1]); else g[d[2]].push(c0[0], c0[1], c1[0], c1[0], c0[1], c1[1]); }
+          for (k = 0; k < SEG; k++) { var c0 = b[d[0]][k], c1 = b[d[0]][k + 1]; if (d[1] < 0) g[d[2]].push(c0[0], c0[1], c1[0], c1[0], c0[1], c1[1]); else g[d[2]].push(c0[0], c1[0], c0[1], c1[0], c1[1], c0[1]);   /* 20/12: triangoli rivolti verso l'esterno (prima verso l'interno: testa e piede diventavano grigi quando i fogli si aprivano) */ }
         });
         base.push(b);
       }
