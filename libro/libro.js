@@ -699,7 +699,7 @@
     var lt = mode === 'read' ? 1 : 0;
     if (Math.abs(lt - lightK) > 0.002) {
       lightK += (lt - lightK) * Math.min(1, dt * 5);
-      hemi.intensity = 0.27 + 0.3 * lightK; pool.intensity = 0.72 - 0.3 * lightK; sun.intensity = 0.22 + 0.18 * lightK; sun.castShadow = lightK > 0.5; beam.material.opacity = 0.05 * (1 - lightK);
+      hemi.intensity = 0.27 + 0.62 * lightK; renderer.toneMappingExposure = 1.6 + 0.45 * lightK; ground.material.color.setScalar(0.0012 * (1 - 0.9 * lightK));   /* 20/12: da aperto pagine più chiare e uniformi */ pool.intensity = 0.72 - 0.45 * lightK; sun.intensity = 0.22 + 0.18 * lightK; sun.castShadow = lightK > 0.5; beam.material.opacity = 0.05 * (1 - lightK);
       gloss.intensity = 0.3 - 0.25 * lightK; spot.intensity = 0.2 - 0.15 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
     }
     if (tweens.length) { tweens = tweens.filter(function (f) { return !f(now); }); dirty = true; }
