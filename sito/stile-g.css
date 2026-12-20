@@ -1259,3 +1259,4 @@ footer.foot{display:none!important}
 .cbh:has(.lgs){--lu:13cqw}
 .cbh{--lu:30cqw}.cbh:has(.lgs){--lu:13cqw}.cbh>*{max-width:100%}.cbh>img,.cbh>svg{object-fit:contain;object-position:0 50%}
 .cbh:has(.lgs){--lu:15cqw}
+.pied .pdx,.pied .pdx:focus,.pied .pdx:active{background:none!important;box-shadow:none;outline:0;-webkit-tap-highlight-color:transparent}.pied .pdx:focus-visible{outline:1px solid #fff}
