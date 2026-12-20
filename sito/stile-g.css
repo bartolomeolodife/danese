@@ -1203,3 +1203,6 @@ footer.foot{display:none!important}
 .mini:not(.sch) .sbtn{display:inline-flex;align-items:center;gap:14px;border:1px solid #000;margin:4px 0 14px;padding:0 0 0 14px;font:700 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.02em;color:#000;text-decoration:none}
 .mini:not(.sch) .sbtn b{border-left:1px solid #000;padding:12px 14px;font-weight:400}
 .mini:not(.sch) .sbtn:hover{background:#000;color:#fff}.mini:not(.sch) .sbtn:hover b{border-color:#fff}
+
+/* 20/12: tendine del metodo a schermo intero senza scorrere (P.fitPanel) */
+.dpan.met .dpb{min-height:0}
