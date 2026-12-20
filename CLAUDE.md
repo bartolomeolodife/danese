@@ -114,6 +114,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 20/12 (Barto): Economia, tolta nelle tendine delle ruote la riga «Tocca un anello o una riga…». «Mercato e SWOT»: riquadri più grandi (insieme al massimo il 54% della larghezza) e nella copertina «Ricerca di mercato» un grande € sottile in basso (`.mkeur`).
 - 20/12 (Barto): Concorrenti, nella tendina del marchio tolte la riga «prezzi: … letti il 30/11/2026 · voti nostri» e la didascalia della mappa «colori per categoria · tocca un pallino» (`.cbc` vuota nascosta).
 - 20/12 (Barto): Concorrenti, nella tendina del marchio tolta la frase sul baricentro («Il baricentro di … il più vicino al centro di tutti i marchi»).
+- 20/12 (Barto): libro 3D, fondo più scuro: pavimento 0x030303, fascio di luce `beam` opacità 0,05 (prima 0,16), alone CSS #0c0c0c→#040404→#000 (come nella motion del libro). `libro.js?v=2026-12-20c`.
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

@@ -32,7 +32,7 @@
   var fill = new T3.DirectionalLight(0xffffff, 0.12); fill.position.set(3, 2, 3); scene.add(fill);
   /* 19/12 (Barto): un ambiente, non uno sfondo: pavimento scuro da studio fotografico che sfuma nel nero (nebbia),
      un faro dall'alto che fa la pozza di luce e l'ombra del libro sospeso, e un riflesso da softbox sulla copertina lucida */
-  var ground = new T3.Mesh(new T3.PlaneGeometry(60, 60), new T3.MeshLambertMaterial({ color: 0x0c0c0c }));
+  var ground = new T3.Mesh(new T3.PlaneGeometry(60, 60), new T3.MeshLambertMaterial({ color: 0x030303 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   scene.fog = new T3.Fog(0x000000, 6, 16);
   var pool = new T3.SpotLight(0xffffff, 0.72, 0, 0.3, 1, 1);
@@ -52,7 +52,7 @@
     var gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(255,255,255,0.9)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.35)'); gr.addColorStop(1, 'rgba(255,255,255,0.05)');
     g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
     var hh = 9.2, geo = new T3.CylinderGeometry(0.12, Math.tan(0.3) * hh + 0.3, hh, 64, 1, true);
-    var m = new T3.MeshBasicMaterial({ map: new T3.CanvasTexture(c), transparent: true, opacity: 0.16, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide, fog: false });
+    var m = new T3.MeshBasicMaterial({ map: new T3.CanvasTexture(c), transparent: true, opacity: 0.05, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide, fog: false });
     var mesh = new T3.Mesh(geo, m); mesh.position.set(0, 8 - hh / 2, 0.22); mesh.renderOrder = 2; scene.add(mesh); return mesh;
   })();
   var ENV = (function () {
@@ -699,7 +699,7 @@
     var lt = mode === 'read' ? 1 : 0;
     if (Math.abs(lt - lightK) > 0.002) {
       lightK += (lt - lightK) * Math.min(1, dt * 5);
-      hemi.intensity = 0.27 + 0.3 * lightK; pool.intensity = 0.72 - 0.3 * lightK; sun.intensity = 0.22 + 0.18 * lightK; sun.castShadow = lightK > 0.5; beam.material.opacity = 0.16 * (1 - lightK);
+      hemi.intensity = 0.27 + 0.3 * lightK; pool.intensity = 0.72 - 0.3 * lightK; sun.intensity = 0.22 + 0.18 * lightK; sun.castShadow = lightK > 0.5; beam.material.opacity = 0.05 * (1 - lightK);
       gloss.intensity = 0.3 - 0.25 * lightK; spot.intensity = 0.2 - 0.15 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
     }
     if (tweens.length) { tweens = tweens.filter(function (f) { return !f(now); }); dirty = true; }
