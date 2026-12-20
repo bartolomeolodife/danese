@@ -1264,3 +1264,5 @@ footer.foot{display:none!important}
 /* 20/12 (Barto): le pagine a riquadri arrivano a 16 px dal fondo della finestra (fitTiles, toBottom): con 40 px di margine sotto la pagina sforava e bisognava scorrere su finestre basse */
 @media(min-width:861px){.view>.wrap{padding-bottom:16px}}
 @media(min-width:861px){.chi.chi2{height:calc(100vh - var(--top,90px) - 4px)}}
+
+.mdis[data-n]{cursor:pointer}.mdis[data-n]:hover span img{opacity:.55}.mdis[data-n]:hover figcaption{text-decoration:underline}
