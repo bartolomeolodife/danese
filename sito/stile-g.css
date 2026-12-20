@@ -1174,14 +1174,14 @@ body.dpo .pnx.tvn{display:none}
 .dpan .kick{display:none!important}
 
 /* 19/12 sera (Barto): nel menu l'evidenziazione ha il colore della sezione, come le linguette del libro: giallo Ricerca, blu Analisi, rosso Conclusioni */
-html.st-g .mnu section:nth-of-type(1) mark{--hlc:#dfea22}
+html.st-g .mnu section:nth-of-type(1) mark{--hlc:#ffe500}
 html.st-g .mnu section:nth-of-type(2) mark{--hlc:#2a3f92}
 html.st-g .mnu section:nth-of-type(3) mark{--hlc:#f02d33}
 html.st-g .mnu section:nth-of-type(1) li a:hover mark,html.st-g .mnu section:nth-of-type(1) li a.on mark{color:#000!important}
 html.st-g .mnu section:nth-of-type(n+2) li a:hover mark,html.st-g .mnu section:nth-of-type(n+2) li a.on mark{color:#fff!important}
 
 /* 19/12 sera (Barto): frecce in alto nel colore della sezione: Ricerca gialla con freccia nera, Analisi blu e Conclusioni rossa con freccia bianca */
-html.st-g[data-sez="ricerca"] .back,html.st-g[data-sez="ricerca"] .fwd{background:#dfea22;color:#000;border-color:#dfea22}
+html.st-g[data-sez="ricerca"] .back,html.st-g[data-sez="ricerca"] .fwd{background:#ffe500;color:#000;border-color:#ffe500}
 html.st-g[data-sez="analisi"] .back,html.st-g[data-sez="analisi"] .fwd{background:#2a3f92;color:#fff;border-color:#2a3f92}
 html.st-g[data-sez="conclusioni"] .back,html.st-g[data-sez="conclusioni"] .fwd{background:#f02d33;color:#fff;border-color:#f02d33}
 html.st-g[data-sez] .back:hover,html.st-g[data-sez] .fwd:hover{background:#000;color:#fff;border-color:#000}

@@ -12,6 +12,8 @@
   var renderer = new T3.WebGLRenderer({ antialias: true, alpha: true, precision: 'highp', preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));   // 19/12: più leggero, non scatta
   renderer.outputEncoding = T3.sRGBEncoding;
+  // 20/12 (Barto): girando il libro la copertina passava di colpo da scura a bianca bruciata (le luci si sommano oltre il bianco): tone mapping morbido, le alte luci rientrano senza scatti
+  renderer.toneMapping = T3.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.6;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T3.PCFShadowMap;   // 19/12: ombre più sfumate (con PCF il raggio conta)
   host.insertBefore(renderer.domElement, host.firstChild);
@@ -122,7 +124,7 @@
     this.isCover = function (l) { return l === 0 || l === NL; };
     // carta patinata lucida: un riflesso morbido; copertina plastificata lucida: un riflesso più netto
     function paperMat(o) { o.specular = new T3.Color(0x262626); o.shininess = 38; return new T3.MeshPhongMaterial(o); }
-    function setGloss(m, cover) { m.specular.setHex(cover ? 0x2e2e2e : 0x222222); m.shininess = cover ? 70 : 38; var e = cover ? ENV : null; if (m.envMap !== e) { m.envMap = e; m.combine = T3.MixOperation; m.reflectivity = 0.05; m.needsUpdate = true; } }
+    function setGloss(m, cover) { m.specular.setHex(cover ? 0x1a1a1a : 0x141414); m.shininess = cover ? 90 : 38; var e = cover ? ENV : null; if (m.envMap !== e) { m.envMap = e; m.combine = T3.MixOperation; m.reflectivity = 0.03; m.needsUpdate = true; } }
     var WHITE = new T3.Color(0xffffff);
     function setMap(m, t) { if (t && !ready(t)) return; var w = t || null; if (m.map !== w) { m.map = w; m.needsUpdate = true; } m.color.copy(w ? WHITE : PAPER); }
 
@@ -287,7 +289,7 @@
         if (Math.abs(o.v) > 1e-4 || Math.abs(o.a - t) > 1e-4) mov = true;
       });
       for (var i = 1; i < NF; i++) if (FAN[i].a < FAN[i - 1].a) { FAN[i].a = FAN[i - 1].a; if (FAN[i].v < FAN[i - 1].v) FAN[i].v = FAN[i - 1].v; }
-      var spread = FAN[NF - 1].a - FAN[0].a, want = spread > 0.002;
+      var spread = FAN[NF - 1].a - FAN[0].a, want = fanOn ? spread > 0.0012 : spread > 0.004;   // 20/12: soglia con isteresi, il blocco non passa avanti e indietro tra fogli e blocco unico (cambiava la luce)
       if (want !== fanOn) { fanOn = want; layout(); return true; }
       if (fanOn && mov) { fanUpdate(); return true; }
       return mov;
@@ -714,7 +716,7 @@
       fx.r.t = 0.004 + bend; fx.l.t = 0;
       // scossa: quanto cambia la velocità tra un fotogramma e l'altro spinge i fasci di fogli
       var jerk = Math.abs(vel.yaw - (lastVel.yaw || 0)) + Math.abs(vel.pitch - (lastVel.pitch || 0)), spd = Math.abs(vel.yaw) + Math.abs(vel.pitch);
-      if (spd > 0.02 && jerk > 0.004) libro.fanKick(Math.min(0.09, jerk * 1.4));
+      if (spd > 0.05 && jerk > 0.02) libro.fanKick(Math.min(0.09, jerk * 1.4));   // 20/12: solo una scossa vera, non il semplice girare il libro
       lastVel.yaw = vel.yaw; lastVel.pitch = vel.pitch;
       if (intro) {                                       // apertura della pagina: il brossurato si flette ad arco e torna, come il libro di ss16studio
         var it2 = Math.max(0, (now - intro.t0) / 1000);
