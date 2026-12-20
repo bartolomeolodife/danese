@@ -52,9 +52,11 @@ a{color:inherit}
 /* 19/12 (Barto): spazio nero, così il libro e la plastificazione lucida si vedono meglio; comandi in negativo */
 :root{--grey:#9a9a9a}
 html,body{background:#000 radial-gradient(ellipse 70% 55% at 50% 38%,#1e1e1e 0%,#0b0b0b 55%,#000 100%);color:#fff}
-.top,.back,.libro-ctl,.libro-ctl>*{background:#000;border-color:#fff;color:#fff}
-.back:hover,.libro-ctl button:hover:not(:disabled){background:#fff;color:#000}
-.libro-ctl button:disabled{color:#555}
+/* 20/12 (Barto): riquadri bianchi con testo nero anche sul fondo nero */
+.top,.back,.libro-ctl,.libro-ctl>*{background:#fff;border-color:#fff;color:#000}
+.libro-ctl>*{border-color:#000}.top h1,.back{color:#000}
+.back:hover,.libro-ctl button:hover:not(:disabled){background:#000;color:#fff;border-color:#fff}
+.libro-ctl button:disabled{color:#aaa}
 .libro-ctl .libro-open{background:#fff;color:#000}
 .libro-ctl .libro-open:hover{background:#000!important;color:#fff!important}
 .libro-scrub{background:#fff}.libro-scrub::-webkit-slider-thumb{background:#fff}.libro-scrub::-moz-range-thumb{background:#fff}
