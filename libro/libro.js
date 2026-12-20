@@ -97,8 +97,11 @@
   var _edges = {};
   function foreTex(k) {
     k = k || 'taglio'; if (_edges[k]) return _edges[k];
-    var t = _edges[k] = new T3.TextureLoader().load(D.base + k + '.png?v=2026-12-19b', function () { dirty = true; });
-    t.encoding = T3.sRGBEncoding; t.anisotropy = 8; t.magFilter = T3.NearestFilter; t.minFilter = T3.LinearMipMapLinearFilter;
+    // 20/12: il bordo di ogni foglio è sfumato di poco (blur) e filtrato: girando il libro non compaiono più righe tremolanti (moiré) su taglio, testa e piede
+    var cv = document.createElement('canvas'), t = _edges[k] = new T3.CanvasTexture(cv);
+    t.encoding = T3.sRGBEncoding; t.anisotropy = 2; t.magFilter = T3.LinearFilter; t.minFilter = T3.LinearMipMapLinearFilter;
+    var im = new Image(); im.onload = function () { cv.width = im.width * 2; cv.height = im.height * 2; var g = cv.getContext('2d'); g.filter = 'blur(7px)'; g.drawImage(im, 0, 0, cv.width, cv.height); t.needsUpdate = true; dirty = true; };
+    im.src = D.base + k + '.png?v=2026-12-19b';
     return t;
   }
   function edgeTexture(r, g0, b) {
@@ -265,12 +268,12 @@
         for (var i = 0; i < NF; i++) {
           var b = base[i], A = FAN[i].a, yb = y0 + i * hs, P = function (id, x, y, z) { pos[id * 3] = x; pos[id * 3 + 1] = y; pos[id * 3 + 2] = z; };
           for (var k = 0; k <= SEG; k++) {
-            var s = k / SEG, x = s * W, yl = yb + A * s * s, yt = yl + hs * 0.86;   // un filo d'aria tra un foglio e l'altro
+            var s = k / SEG, x = s * W, yl = yb + A * s * s, yt = yl + hs * 1.001;   // 20/12: niente più filo d’aria tra i fogli (faceva righe tremolanti sul taglio)
             P(b.top[k][0], x, yt, -H / 2); P(b.top[k][1], x, yt, H / 2);
             P(b.head[k][0], x, yl, -H / 2); P(b.head[k][1], x, yt, -H / 2);
             P(b.foot[k][0], x, yl, H / 2); P(b.foot[k][1], x, yt, H / 2);
           }
-          var ye = yb + A, yte = ye + hs * 0.86;
+          var ye = yb + A, yte = ye + hs * 1.001;   // 20/12: taglio continuo, senza fessure bianche tra un foglio e l’altro
           P(b.fore[0], W, ye, -H / 2); P(b.fore[1], W, yte, -H / 2); P(b.fore[2], W, ye, H / 2); P(b.fore[3], W, yte, H / 2);
         }
         geo.attributes.position.needsUpdate = true;
@@ -279,16 +282,20 @@
     })();
     this.fanKick = function (e) { FAN.forEach(function (o, i) { o.v += e * (0.3 + 0.9 * i / (NF - 1)) * (0.85 + 0.3 * Math.random()); }); };
     var fanOn = false, fanH = 0, fanTop = null;
-    this.stepFan = function (dt, t) {
+    this.stepFan = function (dt, t, lock) {
       var mov = false;
+      if (lock) FAN.forEach(function (o) { o.a = t; o.v = 0; });   // 20/12: nella motion d'apertura i fogli restano uniti (niente passaggio blocco/fogli, niente righe)
       FAN.forEach(function (o, i) {
         var cc = 2 * o.c * Math.sqrt(o.k);
         o.v += (-o.k * (o.a - t) - cc * o.v) * dt; o.a += o.v * dt;
-        var q = i / (NF - 1), lo = t - 0.01, hi = t + 0.012 + 0.045 * q;      // si aprono poco, non si spalancano
+        var q = i / (NF - 1), lo = t - 0.01, hi = t + 0.003 + 0.009 * q;      // si aprono poco, non si spalancano (20/12: ancora meno)
         if (o.a > hi) { o.a = hi; if (o.v > 0) o.v *= -0.2; } if (o.a < lo) { o.a = lo; if (o.v < 0) o.v *= -0.2; }
         if (Math.abs(o.v) > 1e-4 || Math.abs(o.a - t) > 1e-4) mov = true;
       });
       for (var i = 1; i < NF; i++) if (FAN[i].a < FAN[i - 1].a) { FAN[i].a = FAN[i - 1].a; if (FAN[i].v < FAN[i - 1].v) FAN[i].v = FAN[i - 1].v; }
+      // 20/12: quando i fogli sono quasi fermi si richiudono del tutto e torna il blocco unico (prima restavano aperti di un niente e il taglio faceva righe)
+      var vmax = 0; FAN.forEach(function (o) { vmax = Math.max(vmax, Math.abs(o.v)); });
+      if (vmax < 0.02 && FAN[NF - 1].a - FAN[0].a < 0.012) FAN.forEach(function (o) { o.a += (t - o.a) * Math.min(1, dt * 6); if (Math.abs(o.a - t) < 2e-4) { o.a = t; o.v = 0; } });
       var spread = FAN[NF - 1].a - FAN[0].a, want = fanOn ? spread > 0.0012 : spread > 0.004;   // 20/12: soglia con isteresi, il blocco non passa avanti e indietro tra fogli e blocco unico (cambiava la luce)
       if (want !== fanOn) { fanOn = want; layout(); return true; }
       if (fanOn && mov) { fanUpdate(); return true; }
@@ -301,7 +308,7 @@
       fanMesh.update(COV, hin);
     }
     function fanLayout(h, rTop) { fanH = h; fanTop = rTop; fanMesh.visible = fanCov.mesh.visible = fanBack.mesh.visible = true; fanUpdate(); }
-    function fanHide() { fanMesh.visible = fanCov.mesh.visible = fanBack.mesh.visible = false; }
+        function fanHide() { fanMesh.visible = fanCov.mesh.visible = fanBack.mesh.visible = false; }
 
     /* dorso brossurato: piatto, appena arrotondato, con il titolo */
     var spine = new T3.Group(); book.add(spine);
@@ -698,9 +705,16 @@
     // da aperto la luce cala (somma sotto 1) e il riflesso quasi sparisce: i colori chiari delle pagine non si bruciano in bianco
     var lt = mode === 'read' ? 1 : 0;
     if (Math.abs(lt - lightK) > 0.002) {
-      lightK += (lt - lightK) * Math.min(1, dt * 5);
-      hemi.intensity = 0.27 + 0.62 * lightK; renderer.toneMappingExposure = 1.6 + 0.45 * lightK; ground.material.color.setScalar(0.0012 * (1 - 0.9 * lightK));   /* 20/12: da aperto pagine più chiare e uniformi */ pool.intensity = 0.72 - 0.45 * lightK; sun.intensity = 0.22 + 0.18 * lightK; sun.castShadow = lightK > 0.5; beam.material.opacity = 0.05 * (1 - lightK);
-      gloss.intensity = 0.3 - 0.25 * lightK; spot.intensity = 0.2 - 0.15 * lightK; fill.intensity = 0.12 - 0.04 * lightK; dirty = true;
+      lightK += (lt - lightK) * Math.min(1, dt * 2.2);   // 20/12: passaggio di luce più lento, senza scatti
+      /* 20/12 (Barto): da aperto niente faro né riflessi, luce piana e senza tone mapping: le pagine si vedono con i loro colori veri (prima grigie e slavate) */
+      var openTM = lightK > 0.5;
+      if (openTM !== (renderer.toneMapping === T3.NoToneMapping)) { renderer.toneMapping = openTM ? T3.NoToneMapping : T3.ACESFilmicToneMapping; scene.traverse(function (o) { if (o.material) [].concat(o.material).forEach(function (m) { m.needsUpdate = true; }); }); }
+      var kk = lightK;
+      hemi.intensity = 0.27 + (0.94 - 0.27) * kk; renderer.toneMappingExposure = 1.6; ground.material.color.setScalar(0.0012 * (1 - kk));
+      pool.intensity = 0.72 * (1 - kk); sun.intensity = 0.22 + (0.16 - 0.22) * kk; sun.castShadow = kk > 0.5; beam.material.opacity = 0.05 * (1 - kk);
+      gloss.intensity = 0.3 * (1 - kk); spot.intensity = 0.2 * (1 - kk); fill.intensity = 0.12 - 0.08 * kk;
+      if (openTM) { var sc = 0.66 + 0.34 * Math.min(1, (kk - 0.5) / 0.5); hemi.intensity *= sc; sun.intensity *= sc; fill.intensity *= sc; }   // al cambio di tone mapping la luminosità resta uguale, poi sale piano
+      dirty = true;
     }
     if (tweens.length) { tweens = tweens.filter(function (f) { return !f(now); }); dirty = true; }
     if (libro.flip && libro.flip.anim) { libro.flip.anim(now); dirty = true; }
@@ -737,7 +751,7 @@
       floatY = -2.4 * (1 - er) + 0.045 * Math.sin(ft * 1.5) * er; floatR = 0.02 * Math.sin(ft * 1.1) * er; dirty = true;
     } else if (floatY !== 0 || floatR !== 0) { floatY *= 1 - Math.min(1, dt * 6); floatR *= 1 - Math.min(1, dt * 6); if (Math.abs(floatY) < 1e-4) { floatY = 0; floatR = 0; } dirty = true; }
     if (libro.stepFlex(dt)) dirty = true;
-    if (mode !== 'read' && libro.stepFan(dt, fx.r.a)) dirty = true;
+    if (mode !== 'read' && libro.stepFan(dt, fx.r.a, !!intro)) dirty = true;
     if (!drag && !tweens.length && mode !== 'read') {
       vel.yaw *= 0.92; vel.pitch *= 0.92;
       S.yaw += vel.yaw; S.pitch = Math.max(-1.35, Math.min(1.45, S.pitch + vel.pitch));
@@ -755,7 +769,7 @@
     if (still || mode !== 'stack') return;
     // 19/12 (Barto): parte guardando il taglio esterno, si flette di più (si vedono le sezioni colorate) e finisce di tre quarti sul taglio
     intro = { t0: performance.now() + 250, y0: -2.1, p0: 0.16, d0: distFor('stack') * 0.9,
-      K: [[0, 0], [0.55, 0.34], [1.15, -0.12], [1.7, 0.2], [2.2, -0.04], [2.6, 0.004]] };
+      K: [[0, 0], [0.7, 0.15], [1.4, -0.045], [2.05, 0.065], [2.65, -0.012], [3.2, 0.004]] };   // 20/12 (Barto): flessione meno accentuata e più lenta
     S.yaw = intro.y0; S.pitch = intro.p0; S.dist = intro.d0; dirty = true;
   }
   startIntro();
