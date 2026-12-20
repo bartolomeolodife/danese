@@ -44,6 +44,20 @@ P.VALBRAND={alessi:['Acciaio','Tavola','Fabbrica','Autori','Icona','Poesia','Res
  fornasetti:['Regolazione','Variazione','Immaginazione','Surreale','Bianco e nero','Porcellana','Artigianato','Archivio'],qeeboo:['Plastica','Personaggio','Pop','Ironia','Racconto','Accessibilità','Meraviglia','Riciclabilità'],
  dhs:['Editore','Scandinavia','Semplicità','Funzione','Prodotto','Scoperta','Accessibilità','Durata'],artek:['Betulla','Arte e tecnica','Modernismo','Umanità','Semplicità','Componibilità','Durata','Cultura'],
  vitra:['Autori','Originali','Classici','Architettura','Museo','Ufficio','Durata'],ird:['Radicale','Icona','Colore','Ironia','Decoro','Sperimentazione','Pop']};
+// 20/12 (Ale): etichette dei baricentri senza sovrapposizioni e dentro il quadrato; i mirini restano dove sono
+P.bxLabels=(pts,S,pad,fs)=>{const W=t=>t.length*fs*.62+2,H=fs*1.15,boxes=[],out=[],R=16;
+ pts.forEach(p=>boxes.push([p.X-R,p.Y-R,p.X+R,p.Y+R]));
+ const hit=(b)=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+ const inb=b=>b[0]>=pad+2&&b[2]<=S-pad-22&&b[1]>=pad+16&&b[3]<=S-pad-2;
+ [...pts].sort((a,b)=>a.Y-b.Y||a.X-b.X).forEach(p=>{const w=W(p.name);let best=null;
+  for(let st=0;st<9&&!best;st++){const dy=st*(H+3);
+   const C=[[p.X+13,p.Y-10-dy,'start'],[p.X+13,p.Y+20+dy,'start'],[p.X-13,p.Y-10-dy,'end'],[p.X-13,p.Y+20+dy,'end'],[p.X,p.Y-20-dy,'middle'],[p.X,p.Y+30+dy,'middle']];
+   for(const[x,y,a]of C){const x0=a==='start'?x:a==='end'?x-w:x-w/2,b=[x0-2,y-H+2,x0+w+2,y+4];if(inb(b)&&!hit(b)){best={x,y,a,b,dy};break}}}
+  if(!best){const x=Math.min(Math.max(p.X+13,pad+2),S-pad-24-w);best={x,y:p.Y-10,a:'start',b:[x,p.Y-10-H,x+w,p.Y-6],dy:0}}
+  boxes.push(best.b);
+  const lead=best.dy>0?`<line x1="${p.X}" y1="${p.Y}" x2="${best.a==='end'?best.b[2]:best.a==='start'?best.b[0]:(best.b[0]+best.b[2])/2}" y2="${best.y<p.Y?best.b[3]-2:best.b[1]+2}" stroke="${p.col}" stroke-width=".8"/>`:'';
+  out.push(lead+`<text x="${best.x}" y="${best.y}" text-anchor="${best.a}" font-size="${fs}" font-weight="700" fill="${p.col}" paint-order="stroke" stroke="#fff" stroke-width="3">${P.esc(p.name)}</text>`)});
+ return out.join('')};
 P.sec('analisi/competitor',{label:'Competitor',
  crumbs:sub=>{const out=[];if(sub[0])out.push([(P.BRAND&&P.BRAND[sub[0]])||sub[0],'analisi/competitor/'+sub[0]]);if(sub[1])out.push([P.CL[sub[1]]||sub[1],`analisi/competitor/${sub[0]}/${sub[1]}`]);if(sub[2])out.push(['confronta','']);return out},
  mount(el,sub){P.comp().then(C=>{this.C=C;P.BRAND=Object.fromEntries(C.ALL.map(a=>[a.id,a.name]));this.el=el;this.mode=null;this.update(sub);P.setCrumbs()})},
@@ -63,7 +77,7 @@ P.sec('analisi/competitor',{label:'Competitor',
   // baricentri e macchie: solo Danese e il marchio
   const two=[{...dan,col:'#000'},a];
   const bari=()=>{const S=640,pad=18,c=(S-2*pad)/7;let s=P.blob([],{size:S,fs:13}).replace('</svg>','');
-   two.forEach(t=>{const[x,y]=P.cent(t.items),X=pad+(x+3.5)*c,Y=pad+(3.5-y)*c;s+=`<g stroke="${t.col}" stroke-width="2.6"><circle cx="${X}" cy="${Y}" r="9" fill="#fff"/><line x1="${X-15}" x2="${X+15}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y-15}" y2="${Y+15}"/></g><text x="${X+13}" y="${Y-12}" font-size="15" font-weight="700" fill="${t.col}">${P.esc(t.name)}</text>`});return s+'</svg>'};
+   const L=[];two.forEach(t=>{const[x,y]=P.cent(t.items),X=pad+(x+3.5)*c,Y=pad+(3.5-y)*c;L.push({X,Y,name:t.name,col:t.col});s+=`<g stroke="${t.col}" stroke-width="2.6"><circle cx="${X}" cy="${Y}" r="9" fill="#fff"/><line x1="${X-15}" x2="${X+15}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y-15}" y2="${Y+15}"/></g>`});return s+P.bxLabels(L,S,pad,15)+'</svg>'};
   const TABS=[['mappa','La mappa dei valori',''],['ruota','La ruota dei prezzi','per categoria · filo nero: Danese nella stessa categoria'],['prezzi','I prezzi con Danese','un anello per marchio, da 0 € in alto'],['bari','Il baricentro','la media delle posizioni dei prodotti'],['macchie','Le macchie','dove si addensano i prodotti; Danese è il contorno nero']];
   const pn=P.panel(`<div class="cbp"><div class="cbl"><div class="cbh">${P.logo(a.id,a.name)}</div><p class="sd">${P.esc(a.desc)}</p><p><b>Perché lo confrontiamo:</b> ${grp}.</p>${a.com?`<p><b>Designer in comune con Danese:</b> ${P.esc(a.com)}</p>`:''}${P.VALBRAND[a.id]?`<p><b>Valori del brand:</b> ${P.VALBRAND[a.id].map(P.esc).join(', ')}.</p>`:''}
     <dl class="cbn"><div><dt>famiglie</dt><dd>${A.n}<span>Danese ${Dn.n}</span></dd></div><div><dt>caselle su 49</dt><dd>${A.c}<span>Danese ${Dn.c}</span></dd></div><div><dt>prezzo mediano</dt><dd>${mk} €<span>Danese 275 €</span></dd></div></dl>
@@ -150,7 +164,7 @@ P.sec('analisi/competitor',{label:'Competitor',
    const note=el.querySelector('#cnote');note.innerHTML=st.view==='pallini'?(sets.length===1?'un solo marchio acceso: colori per <b>categoria</b>':'più marchi accesi: colori per <b>marchio</b>'):st.view==='macchie'?'macchie: dove si addensano i prodotti di ogni marchio; Danese è il contorno nero':'baricentri: il punto medio di ogni marchio';
    if(st.view==='macchie'){cm.innerHTML=P.blob(sets.map(s=>s.id==='danese'?{...s,line:1,col:'#000'}:s),{size:600,fs:13,lw:2.2});return}
    const S=600,pad=18,c=(S-2*pad)/7;let s=P.blob([],{size:S,fs:13}).replace('</svg>','');
-   if(st.view==='baricentri'){sets.forEach(t=>{if(!t.items.length)return;const[x,y]=P.cent(t.items),X=pad+(x+3.5)*c,Y=pad+(3.5-y)*c;s+=`<g stroke="${t.col}" stroke-width="2.4"><circle cx="${X}" cy="${Y}" r="9" fill="#fff"/><line x1="${X-15}" x2="${X+15}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y-15}" y2="${Y+15}"/></g><text x="${X+12}" y="${Y-11}" font-size="13" font-weight="700" fill="${t.col}" font-family="Archivo,sans-serif">${P.esc(t.name)}</text>`});cm.innerHTML=s+'</svg>';return}
+   if(st.view==='baricentri'){const L=[];sets.forEach(t=>{if(!t.items.length)return;const[x,y]=P.cent(t.items),X=pad+(x+3.5)*c,Y=pad+(3.5-y)*c;L.push({X,Y,name:t.name,col:t.col});s+=`<g stroke="${t.col}" stroke-width="2.4"><circle cx="${X}" cy="${Y}" r="9" fill="#fff"/><line x1="${X-15}" x2="${X+15}" y1="${Y}" y2="${Y}"/><line x1="${X}" x2="${X}" y1="${Y-15}" y2="${Y+15}"/></g>`});cm.innerHTML=s+P.bxLabels(L,S,pad,13)+'</svg>';return}
    const one=sets.length===1;
    const cells={};sets.forEach(t=>t.items.forEach(i=>{const k=P.xy(i.v).join(',');(cells[k]=cells[k]||[]).push([t,i])}));const mx=Math.max(1,...Object.values(cells).map(L=>L.length)),k=Math.ceil(Math.sqrt(mx*1.1)),r=Math.max(1.6,Math.min(7,c*.88/k/2-.5));
    for(const key in cells){const[x,y]=key.split(',').map(Number),L=cells[key],kk=Math.ceil(Math.sqrt(L.length)),x0=pad+(x+3)*c+c/2-(kk-1)*(r*2+1)/2,y0=pad+(3-y)*c+c/2-(Math.ceil(L.length/kk)-1)*(r*2+1)/2;

@@ -1253,3 +1253,9 @@ footer.foot{display:none!important}
 .pied .pdx:hover{opacity:1}
 @media(max-width:860px){.pied .pdi{flex-direction:column;align-items:flex-start}.pied .pdt{max-width:none}}
 @media(prefers-reduced-motion:reduce){.pied,.pied *{transition:none!important}}
+
+/* 20/12 (Ale): loghi più grandi nella tendina di ogni concorrente */
+.cbh{height:clamp(90px,11vh,130px);--lu:24cqw;margin-bottom:22px}
+.cbh:has(.lgs){--lu:13cqw}
+.cbh{--lu:30cqw}.cbh:has(.lgs){--lu:13cqw}.cbh>*{max-width:100%}.cbh>img,.cbh>svg{object-fit:contain;object-position:0 50%}
+.cbh:has(.lgs){--lu:15cqw}
