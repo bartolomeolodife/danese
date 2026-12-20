@@ -26,7 +26,7 @@ P.sec('analisi/economia',{label:'Economia Danese',
    const head=`<p class="s">economia danese · ${n+1} di ${T.length}</p><h2>${t.t}</h2>${t.tx}${t.src?`<p class="s">${t.src}</p>`:''}`;
    if(t.k==='rete'){const pn=P.panel(`<div class="ecp"><div class="ect">${head}</div><div class="ecv">${gHTML}</div></div>`,'ecopan');
     let g;const pick=iso=>g.select(iso),back=()=>g.reset();g=P.globe(pn.querySelector('.globe'),W,ISO,M,pick,back);P._onClose=()=>g.stop();return}
-   const R=RINGS[t.k](),pn=P.panel(`<div class="ecp"><div class="ect">${head}<div class="ewt"><table class="wt sm"></table><p class="s" style="margin-top:10px">Tocca un anello o una riga per isolarlo; passa sulle tacche per i prodotti, cliccale per la scheda.</p></div></div><div class="ecv"><div class="eco ecof"><div class="wheel"></div></div></div></div>`,'ecopan ecw');
+   const R=RINGS[t.k](),pn=P.panel(`<div class="ecp"><div class="ect">${head}<div class="ewt"><table class="wt sm"></table></div></div><div class="ecv"><div class="eco ecof"><div class="wheel"></div></div></div></div>`,'ecopan ecw');
    const wd=pn.querySelector('.wheel'),tb=pn.querySelector('.wt');let on=null;
    const sel=k=>{on=on===k?null:k;P.dimRings(wd,on);P.wtable(tb,R,on)};
    P.wheel(wd,R,{c1:'Danese',c2:t.k==='cat'?'per categoria':'per valori',onRing:sel,onItem:p=>P.scheda?P.scheda(p):P.open(p),hover:1,sel:()=>on,onHover:P.hoverRow(tb)});P.wtable(tb,R);tb.onclick=e=>{const r=e.target.closest('tr[data-r]');if(r)sel(+r.dataset.r)}});

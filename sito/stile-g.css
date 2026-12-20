@@ -1210,3 +1210,10 @@ footer.foot{display:none!important}
 /* 20/12: i disegni del metodo non si deformano (larghezza fissa in % + altezza massima) */
 .mdis span img{object-fit:contain;object-position:50% 100%}
 .dpan.met .dpb{min-height:calc(100vh - 5vh)}
+
+/* 20/12 (Barto): Mercato e SWOT, riquadri più grandi; nella copertina della ricerca di mercato un simbolo dell'euro */
+@media(min-width:861px){.mk2t{max-width:calc((100vw - 32px)*.54)}}
+.mk2t .tgp{flex-direction:column}
+.mkeur{margin:auto auto 0 0;font:300 48cqw/.8 var(--sans);letter-spacing:-.04em}
+
+.cbc:empty{display:none}
