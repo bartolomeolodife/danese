@@ -107,6 +107,8 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 20/12 (Barto): Economia Danese, tolta la nota «prezzo d’ingresso = la versione più economica…» sotto le due ruote (`SRCP` vuoto in economia.js).
 - 20/12 (Ale, via Barto): tendine del metodo tutte nella finestra, senza scorrere: `P.fitPanel(d)` in ricerca2.js rimpicciolisce il contenuto `.dpc` in proporzione (scale con larghezza compensata, si ricalcola al ridimensionamento); `.dpan.met .dpb` senza altezza minima. Usabile anche per altre tendine.
 - 20/12 (Barto): tendina dei designer senza la riga «Biografia: danesemilano.com».
+- 20/12 (Barto): tasto «vedi sul sito ufficiale ↗» (`.sbtn`) anche nella scheda di un prodotto dentro la tendina del designer (`.dsx`) e nella tendina delle icone (`.ico`).
+- 20/12 (Barto): tolte ovunque le righe «Descrizione: scheda del prodotto, danesemilano.com.» (scheda piccola, designer, icone) e «Foto e descrizione: … Voti: nostra lettura.» (scheda `P.scheda`).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
