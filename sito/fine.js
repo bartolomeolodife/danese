@@ -59,7 +59,7 @@ P.sec('analisi/mercato',{label:'Mercato',
    return s+'</svg>'};
   // 18/12 (Barto): due riquadri, «Ricerca di mercato» (numeri del mercato e chi cresce e chi no) e «SWOT»; ognuno apre la sua tendina
   // 19/12 (Barto): copertine solo con il titolo in grande, niente grafica né striscia sotto
-  const T=[{t:'Ricerca di mercato',k:'r',prev:`<p class="mkbig">Ricerca di mercato</p><span class="mkeur" aria-hidden="true">€</span>`},{t:'SWOT',k:'s',prev:`<p class="mkbig">SWOT</p>`}];
+  const T=[{t:'Ricerca di mercato',k:'r',prev:`<p class="mkbig">Ricerca di mercato</p>`},{t:'SWOT',k:'s',prev:`<p class="mkbig">SWOT</p>`}];
   el.innerHTML=`<div class="wrap mk2">${P.hd('','Mercato e SWOT','Danese non pubblica le sue vendite: per capire come sta guardiamo il mercato intorno. Il design d’alta gamma per la casa è fermo; crescono la fascia alta e quella bassa, nel mezzo, dove sta Danese, quasi tutti perdono ricavi. La SWOT riassume l’analisi. Tocca un riquadro per il dettaglio.')}<div class="mk2g"></div></div>`;
   const box=el.querySelector('.mk2g');box.innerHTML=P.tiles(T,2);const gr=box.querySelector('.tgr');gr.classList.add('mk2t');P.fitTiles(gr,2,1);
   const ricerca=()=>{const pn=P.panel(`<div class="mkrz"><p class="kick">mercato e swot · 1 di 2</p><h2>Ricerca di mercato</h2><p class="mkrzi">Il design d’alta gamma per la casa è fermo; crescono la vendita online e la luce, cala l’export verso gli Stati Uniti. Crescono la fascia alta e quella bassa del mercato; nel mezzo, dove sta Danese, quasi tutti perdono ricavi.</p>
