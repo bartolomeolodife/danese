@@ -1217,3 +1217,39 @@ footer.foot{display:none!important}
 .mkeur{margin:auto auto 0 0;font:300 48cqw/.8 var(--sans);letter-spacing:-.04em}
 
 .cbc:empty{display:none}
+
+/* 20/12 (Barto): pagina «Info e avvertenze», impaginata come le fonti del libro (pp. 198–199) e il colophon */
+.inf .infc{columns:4;column-gap:2.4vw;margin-top:9vh;font:400 clamp(12px,.86vw,15px)/1.38 var(--sans)}
+.inf .infc section{margin:0 0 1.5em}
+.inf h3{margin:0 0 .55em;font:700 clamp(12px,.86vw,15px)/1.2 var(--sans);text-transform:uppercase;letter-spacing:.01em;break-after:avoid}
+.inf .infc p{margin:0 0 .8em}
+.inf a{color:inherit;text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px}
+.inf .infb{display:grid;grid-template-columns:repeat(4,1fr);column-gap:2.4vw;align-items:end;margin:8vh 0 6vh;font:400 clamp(12px,.86vw,15px)/1.38 var(--sans)}
+.inf .infa{grid-column:3}.inf .infa p{margin:0}
+.inf .infk{grid-column:4;margin:0}
+.inf .infk div{display:grid;grid-template-columns:42% 58%;padding:.08em 0}
+.inf .infk dt,.inf .infk dd{margin:0}
+.inf .infk hr{border:0;border-top:.5px solid #000;margin:.7em 0}
+@media(max-width:860px){.inf .infc{columns:1}.inf .infb{grid-template-columns:1fr;row-gap:5vh}.inf .infa,.inf .infk{grid-column:1}}
+
+/* piedino a tendina */
+.pied{position:fixed;left:0;right:0;bottom:0;z-index:250;background:#000;color:#fff;transform:translateY(101%);transition:transform .95s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.pied.on{transform:none;pointer-events:auto}
+.pied .pdi{display:flex;align-items:flex-end;justify-content:space-between;gap:4vw;padding:clamp(28px,5vh,56px) 2vw clamp(22px,3.6vh,40px);position:relative}
+.pied .pdt{margin:0;font:400 clamp(18px,2.05vw,36px)/1.14 var(--sans);letter-spacing:-.01em;max-width:62vw}
+.pied .pdt>span{display:block;overflow:hidden}
+.pied .pdt>span>*{display:block;transform:translateY(105%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.pied .pdt b{font-weight:700;text-transform:uppercase}
+.pied.on .pdt>span>*{transform:none}
+.pied.on .pdt>span:nth-child(1)>*{transition-delay:.18s}.pied.on .pdt>span:nth-child(2)>*{transition-delay:.3s}
+.pied .pdb{flex:none;display:inline-flex;align-items:stretch;border:1px solid #fff;color:#fff;text-decoration:none;font:700 13px/1 var(--sans);text-transform:uppercase;letter-spacing:.03em;opacity:0;transform:translateY(14px);transition:opacity .6s .42s,transform .8s .42s cubic-bezier(.16,1,.3,1),background .25s,color .25s}
+.pied.on .pdb{opacity:1;transform:none}
+.pied .pdb span{display:flex;align-items:center;padding:0 20px}
+.pied .pdb b{display:grid;place-items:center;width:46px;height:46px;border-left:1px solid #fff;overflow:hidden}
+.pied .pdb .dar{transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.pied .pdb:hover{background:#fff;color:#000}.pied .pdb:hover b{border-color:#000}
+.pied .pdb:hover .dar{transform:translateX(5px)}
+.pied .pdx{position:absolute;top:12px;right:2vw;background:none;border:0;color:#fff;font:300 26px/1 var(--sans);cursor:pointer;opacity:.7}
+.pied .pdx:hover{opacity:1}
+@media(max-width:860px){.pied .pdi{flex-direction:column;align-items:flex-start}.pied .pdt{max-width:none}}
+@media(prefers-reduced-motion:reduce){.pied,.pied *{transition:none!important}}
