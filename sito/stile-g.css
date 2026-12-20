@@ -1206,3 +1206,7 @@ footer.foot{display:none!important}
 
 /* 20/12: tendine del metodo a schermo intero senza scorrere (P.fitPanel) */
 .dpan.met .dpb{min-height:0}
+
+/* 20/12: i disegni del metodo non si deformano (larghezza fissa in % + altezza massima) */
+.mdis span img{object-fit:contain;object-position:50% 100%}
+.dpan.met .dpb{min-height:calc(100vh - 5vh)}

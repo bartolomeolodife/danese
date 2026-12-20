@@ -32,7 +32,7 @@ P.panel=(html,cls='',stack)=>{if(!stack)P.closePanel();const d=document.createEl
 // 20/12 (Ale/Barto): tendina che sta tutta nella finestra senza scorrere: rimpicciolisce il contenuto in proporzione (scale, larghezza compensata)
 P.fitPanel=d=>{const c=d.querySelector('.dpc'),b=d.querySelector('.dpb');const go=()=>{if(!d.isConnected)return removeEventListener('resize',go);c.style.transform='';c.style.width='';c.style.marginBottom='';
   const cs=getComputedStyle(b),pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),top=b.getBoundingClientRect().top-d.getBoundingClientRect().top+d.scrollTop,av=innerHeight-2*Math.max(top,8)-pad,h=c.scrollHeight;
-  if(h>av){let z=Math.max(.4,av/h);c.style.width=(100/z)+'%';const h2=c.scrollHeight;z=Math.max(.4,Math.min(z,av/h2));c.style.width=(100/z)+'%';c.style.transformOrigin='0 0';c.style.transform=`scale(${z})`;c.style.marginBottom=(-c.scrollHeight*(1-z))+'px'}};
+  if(h>av){let lo=.4,hi=1;for(let n=0;n<10;n++){const z=(lo+hi)/2;c.style.width=(100/z)+'%';if(c.scrollHeight*z<=av)lo=z;else hi=z}const z=lo;c.style.width=(100/z)+'%';c.style.transformOrigin='0 0';c.style.transform=`scale(${z})`;c.style.marginBottom=(-c.scrollHeight*(1-z))+'px'}};
  requestAnimationFrame(()=>requestAnimationFrame(go));P.$$('img',c).forEach(i=>i.complete||i.addEventListener('load',go,{once:true}));addEventListener('resize',go)};
 P.closePanel=()=>{if(P._onClose){try{P._onClose()}catch(e){}P._onClose=null}P.$$('.dpan').forEach(x=>x.remove());document.body.classList.remove('dpo');P._pk&&removeEventListener('keydown',P._pk);P.untip&&P.untip()};
 // scheda piccola di un prodotto: solo foto e descrizione (16/12 sera, Ale: niente voti prima di averli spiegati)
