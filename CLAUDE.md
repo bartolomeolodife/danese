@@ -104,6 +104,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 20/12 (Barto): «Ricerca di mercato», grafico «Chi cresce e chi no» senza la scritta nella barra del titolo (`.mkdet` nascosto: «tocca un marchio» e, al clic, dato e fonte del marchio).
 - 20/12 (Barto): Storia, nella tendina tolta la nota «Testo e foto: danesemilano.com/history · eventi… · le carte con l’angolo nero si girano…». Libro 3D: tasto indietro in alto a sinistra con la freccia doppia di Danese (`.back .dal`, maschera `../sito/fr-indietro.svg`) al posto di ←.
 - 20/12 (Barto): foto rifatte con la maschera piena (i bianchi dell’oggetto non diventano trasparenti): Cubo = il cubo arancio della foto ufficiale (cubo_cubo_003, rembg isnet + inviluppo convesso), Formosa = rettangolo arrotondato misurato sulla foto ufficiale, Timor = il Timor rosso (timor-timor-1280-2, rembg con i buchi riempiti); lavoro in /home/claude/cubo. `mappe/img/…?v=20e`. Tavole tipologiche: tolte le note accanto alla tavola («In fondo, il totale…», «Tavole di Bartolomeo…»); la scheda piccola `P.mini` ha il tasto «vedi sul sito ufficiale ↗» (`.sbtn`).
+- 20/12 (Barto): Economia Danese, tolta la nota «prezzo d’ingresso = la versione più economica…» sotto le due ruote (`SRCP` vuoto in economia.js).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

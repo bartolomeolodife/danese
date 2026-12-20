@@ -6,7 +6,7 @@ P.sec('analisi/economia',{label:'Economia Danese',
   const D=M.dealers;P.ISONAME=Object.fromEntries(D.map(d=>[d.iso,d.paese]));
   const all=()=>P.ring('tutto il catalogo','#1b1b1b',PR,{bold:1});
   const RINGS={cat:()=>[all(),...P.CATORD.map(c=>P.ring(c,P.catCol(c),PR.filter(p=>p.cat===c)))],val:()=>[all(),...P.ZONE.map(z=>P.ring(z[0],P.ZCOL[z[0]],PR.filter(p=>p.z===z[0]),{sub:P.QSUB[z[0]]||''}))]};
-  const SRCP='<span class="rl">R</span>prezzo d’ingresso = la versione più economica, IVA inclusa; negozio ufficiale e rivenditori, rilevati il 26–30/11/2026.';
+  const SRCP=''; /* 20/12 (Barto): tolta la nota sul prezzo d’ingresso sotto le ruote */
   const T=[
    {k:'rete',t:'La rete di vendita',
     tx:`<p>Danese si vende quasi solo in Europa, e soprattutto in Italia. In modo diretto vende in due posti: lo showroom di Milano, in piazza San Nazaro in Brolo, e il negozio online. Tutto il resto passa da altri: sul suo sito Danese elenca <mark>391 contatti in 37 paesi</mark>, fra rivenditori, agenti e distributori.</p><p>Fuori dall’Europa ce ne sono solo 14, tra Nord America, Asia, Oceania e Cile; in Nord America tutti appartengono alla rete di Artemide, che lì distribuisce il marchio. I rivenditori sono negozi di arredamento e di design, grandi negozi online e tre bookshop di museo.</p><p>In Europa i contatti sono <mark>377 su 391</mark>; Italia (191), Germania (42), Svizzera (37) e Francia (33) da sole ne hanno 303. Sul mappamondo in nero i paesi con almeno un contatto: trascinalo per girarlo, tocca un paese.</p>`,
@@ -23,7 +23,7 @@ P.sec('analisi/economia',{label:'Economia Danese',
   ['cat','val'].forEach((k,i)=>P.wheel(tiles[i+1].querySelector('.wheel'),RINGS[k](),{small:1,c1:'Danese',c2:k==='cat'?'per categoria':'per valori'}));
   P.fitTiles(el.querySelector('.ecg'),3,1);
   P.bindTiles(el,T,(t,n)=>{
-   const head=`<p class="s">economia danese · ${n+1} di ${T.length}</p><h2>${t.t}</h2>${t.tx}<p class="s">${t.src}</p>`;
+   const head=`<p class="s">economia danese · ${n+1} di ${T.length}</p><h2>${t.t}</h2>${t.tx}${t.src?`<p class="s">${t.src}</p>`:''}`;
    if(t.k==='rete'){const pn=P.panel(`<div class="ecp"><div class="ect">${head}</div><div class="ecv">${gHTML}</div></div>`,'ecopan');
     let g;const pick=iso=>g.select(iso),back=()=>g.reset();g=P.globe(pn.querySelector('.globe'),W,ISO,M,pick,back);P._onClose=()=>g.stop();return}
    const R=RINGS[t.k](),pn=P.panel(`<div class="ecp"><div class="ect">${head}<div class="ewt"><table class="wt sm"></table><p class="s" style="margin-top:10px">Tocca un anello o una riga per isolarlo; passa sulle tacche per i prodotti, cliccale per la scheda.</p></div></div><div class="ecv"><div class="eco ecof"><div class="wheel"></div></div></div></div>`,'ecopan ecw');
