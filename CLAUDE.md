@@ -101,6 +101,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 20/12 (Barto): copertina (`P.introG`), oggetti quasi tutti della stessa misura: ogni `.gob` è un quadrato di lato `--w` (U×0,36–0,41) e la foto sta dentro con `object-fit:contain` (prima larghezza fissa: gli oggetti alti diventavano enormi). Foto rifatte dalla foto ufficiale di danesemilano.com (rembg isnet, 800 px): Itka base, stem, table, wall/ceiling, Livorno, Matua, Paros H, Vase 96, Sicilia cardboard, Farallon lounge chair, Archivio vivo; Quattro la pantera mostrava l’orso: ora è la stampa della pantera, e Sei l’orso è la stampa intera (prima uno scontorno sfocato). `mappe/img/…?v=20d` nelle pagine.
 - 20/12 (Barto): tolto il piedino in fondo alle pagine (`footer.foot` nascosto in stile-g.css; l’HTML resta in index.html): se servirà si rifà più avanti, fatto bene.
 - 20/12 (Barto): Analisi semiotica senza la scritta «Passa su un oggetto: qui lo vedi grande…» (`.pvh`) e senza il conteggio con il baricentro sotto l’anteprima (`.pv .st`), nascosti in stile-g.css; l’anteprima dell’oggetto al passaggio resta.
+- 20/12 (Barto): «Ricerca di mercato», grafico «Chi cresce e chi no» senza la scritta nella barra del titolo (`.mkdet` nascosto: «tocca un marchio» e, al clic, dato e fonte del marchio).
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

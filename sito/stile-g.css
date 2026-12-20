@@ -1195,3 +1195,6 @@ footer.foot{display:none!important}
 
 /* 20/12 (Barto): analisi semiotica senza la scritta «Passa su un oggetto…» e senza il conteggio col baricentro sotto l anteprima */
 .pm2 .pvh,.pm2 .pv .st{display:none!important}
+
+/* 20/12 (Barto): «Chi cresce e chi no», niente scritta a destra nella barra del titolo (dato e fonte del marchio scelto, «tocca un marchio») */
+.mkdet{display:none!important}
