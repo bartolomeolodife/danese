@@ -8,7 +8,14 @@ P.sec('info',{label:'Fonti e avvertenze',
   el.innerHTML=`<div class="wrap inf">${P.hd('','Fonti e avvertenze','')}
    <div class="infc">${P.FONTI.map(s=>`<section><h3>${s.h}</h3>${s.p.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}</div>
    <div class="infb"><section class="infa"><h3>Avvertenze</h3><p>${P.AVV}</p></section>
-   <dl class="infk">${P.COLO.map(r=>r?`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`:'<hr>').join('')}</dl></div></div>`}});
+   <dl class="infk">${P.COLO.map(r=>r?`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`:'<hr>').join('')}</dl></div></div>`;
+  // 20/12: su finestre più basse in proporzione la pagina resta identica e si rimpicciolisce tutta insieme finché sta nella finestra
+  const w=el.querySelector('.inf'),fit=()=>{if(!w.isConnected){removeEventListener('resize',fit);return}
+   w.style.transform='';w.style.width='';el.style.height='';el.style.overflow='';if(innerWidth<861)return;
+   const av=innerHeight-(w.getBoundingClientRect().top+scrollY);if(w.offsetHeight<=av)return;
+   let lo=.3,hi=1;for(let n=0;n<10;n++){const z=(lo+hi)/2;w.style.width=(100/z)+'%';if(w.offsetHeight*z<=av)lo=z;else hi=z}
+   const z=lo;w.style.width=(100/z)+'%';w.style.transformOrigin='0 0';w.style.transform=`scale(${z})`;el.style.overflow='hidden';el.style.height=Math.floor(av)+'px'};
+  requestAnimationFrame(fit);addEventListener('resize',fit)}});
 // piedino: una tendina che sale dal fondo quando si continua a scorrere in fondo alla pagina
 (()=>{const f=document.createElement('aside');f.className='pied';f.setAttribute('aria-hidden','true');
  f.innerHTML=`<div class="pdi"><p class="pdt"><span><span>Quest’analisi fa parte di un progetto universitario.</span></span><span><b><span>Non si tratta di un sito ufficiale di Danese Milano.</span></b></span></p><a class="pdb" href="#/info"><span>fonti e avvertenze</span><b aria-hidden="true"><i class="dar"></i></b></a><button type="button" class="pdx" aria-label="chiudi">×</button></div>`;

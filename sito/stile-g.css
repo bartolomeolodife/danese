@@ -1260,3 +1260,7 @@ footer.foot{display:none!important}
 .cbh{--lu:30cqw}.cbh:has(.lgs){--lu:13cqw}.cbh>*{max-width:100%}.cbh>img,.cbh>svg{object-fit:contain;object-position:0 50%}
 .cbh:has(.lgs){--lu:15cqw}
 .pied .pdx,.pied .pdx:focus,.pied .pdx:active{background:none!important;box-shadow:none;outline:0;-webkit-tap-highlight-color:transparent}.pied .pdx:focus-visible{outline:1px solid #fff}
+
+/* 20/12 (Barto): le pagine a riquadri arrivano a 16 px dal fondo della finestra (fitTiles, toBottom): con 40 px di margine sotto la pagina sforava e bisognava scorrere su finestre basse */
+@media(min-width:861px){.view>.wrap{padding-bottom:16px}}
+@media(min-width:861px){.chi.chi2{height:calc(100vh - var(--top,90px) - 4px)}}

@@ -23,7 +23,7 @@ P.S=(k,d)=>P.st[k]||(P.st[k]=d);
 
 // ---------- dati ----------
 P.J={};P.get=f=>P.J[f]||(P.J[f]=fetch(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()}));
-P.load=()=>P.base||(P.base=Promise.all([P.get('data.json'),P.get('mappe/img/indice.json?v=1716q')]).then(([B,IX])=>{P.B=B;P.IX=IX;P.D=B.find(b=>b.id==='danese').items;P.BY=Object.fromEntries(P.D.map(i=>[i.n,i]));return P}));
+P.load=()=>P.base||(P.base=Promise.all([P.get('data.json'),P.get('mappe/img/indice.json?v=1716r')]).then(([B,IX])=>{P.B=B;P.IX=IX;P.D=B.find(b=>b.id==='danese').items;P.BY=Object.fromEntries(P.D.map(i=>[i.n,i]));return P}));
 
 // ---------- tooltip e scheda ----------
 P.tipEl=null;
