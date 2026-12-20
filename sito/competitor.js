@@ -67,7 +67,7 @@ P.sec('analisi/competitor',{label:'Competitor',
   const TABS=[['mappa','La mappa dei valori',''],['ruota','La ruota dei prezzi','per categoria · filo nero: Danese nella stessa categoria'],['prezzi','I prezzi con Danese','un anello per marchio, da 0 € in alto'],['bari','Il baricentro','la media delle posizioni dei prodotti'],['macchie','Le macchie','dove si addensano i prodotti; Danese è il contorno nero']];
   const pn=P.panel(`<div class="cbp"><div class="cbl"><div class="cbh">${P.logo(a.id,a.name)}</div><p class="sd">${P.esc(a.desc)}</p><p><b>Perché lo confrontiamo:</b> ${grp}.</p>${a.com?`<p><b>Designer in comune con Danese:</b> ${P.esc(a.com)}</p>`:''}${P.VALBRAND[a.id]?`<p><b>Valori del brand:</b> ${P.VALBRAND[a.id].map(P.esc).join(', ')}.</p>`:''}
     <dl class="cbn"><div><dt>famiglie</dt><dd>${A.n}<span>Danese ${Dn.n}</span></dd></div><div><dt>caselle su 49</dt><dd>${A.c}<span>Danese ${Dn.c}</span></dd></div><div><dt>prezzo mediano</dt><dd>${mk} €<span>Danese 275 €</span></dd></div></dl>
-    <p>Il baricentro di ${P.esc(a.name)} sta a ${P.f1(A.cen[0])} sull’asse critica–ludica e a ${P.f1(A.cen[1])} su quello pratica–utopica; quello di Danese a ${P.f1(Dn.cen[0])} e ${P.f1(Dn.cen[1])}, il più vicino al centro di tutti i marchi.</p>
+    
     <p class="cbb"><a class="sbtn" href="#/analisi/competitor/${a.id}/mappa/confronta">confronta con tutti i marchi</a></p>
     </div>
    <div class="cbr"><nav class="vtab cbt">${TABS.map(([k,t],j)=>`<button type="button" data-v="${k}"${j?'':' class="on"'}>${t}</button>`).join('')}</nav><p class="cbc"></p><div class="cbv"></div></div></div>`,'cbpan');
