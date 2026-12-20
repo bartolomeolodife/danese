@@ -102,6 +102,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 20/12 (Barto): tolto il piedino in fondo alle pagine (`footer.foot` nascosto in stile-g.css; l’HTML resta in index.html): se servirà si rifà più avanti, fatto bene.
 - 20/12 (Barto): Analisi semiotica senza la scritta «Passa su un oggetto: qui lo vedi grande…» (`.pvh`) e senza il conteggio con il baricentro sotto l’anteprima (`.pv .st`), nascosti in stile-g.css; l’anteprima dell’oggetto al passaggio resta.
 - 20/12 (Barto): «Ricerca di mercato», grafico «Chi cresce e chi no» senza la scritta nella barra del titolo (`.mkdet` nascosto: «tocca un marchio» e, al clic, dato e fonte del marchio).
+- 20/12 (Barto): Storia, nella tendina tolta la nota «Testo e foto: danesemilano.com/history · eventi… · le carte con l’angolo nero si girano…». Libro 3D: tasto indietro in alto a sinistra con la freccia doppia di Danese (`.back .dal`, maschera `../sito/fr-indietro.svg`) al posto di ←.
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)

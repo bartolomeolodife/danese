@@ -61,10 +61,11 @@ html,body{background:#000 radial-gradient(ellipse 70% 55% at 50% 38%,#1e1e1e 0%,
 .libro-ctl .libro-open:hover{background:#000!important;color:#fff!important}
 .libro-scrub{background:#fff}.libro-scrub::-webkit-slider-thumb{background:#fff}.libro-scrub::-moz-range-thumb{background:#fff}
 .libro3d:not(.is-open) ~ .dock .libro-n,.libro3d:not(.is-open) ~ .dock .libro-hint{display:none}   /* 19/12 (Barto): da chiuso niente riquadro col titolo, resta solo «apri il libro» */
+.back .dal{display:inline-block;width:22px;height:12px;background:currentColor;-webkit-mask:url(../sito/fr-indietro.svg) center/contain no-repeat;mask:url(../sito/fr-indietro.svg) center/contain no-repeat}
 </style>
 </head>
 <body>
-<a class="back" href="../" aria-label="torna alla copertina del sito"><b>←</b></a>
+<a class="back" href="../" aria-label="torna alla copertina del sito"><i class="dal" aria-hidden="true"></i></a>
 <div class="top"><h1>il libro</h1></div>
 <div class="libro3d" id="libro3d" role="img" aria-label="Il libro in 3D: si gira, si apre e si sfoglia"
   data-base="./" data-name="analisi danese 2026" data-retro="retro" data-p1="pagina" data-pn="pagine"
