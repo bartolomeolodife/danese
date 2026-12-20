@@ -1192,3 +1192,6 @@ html.st-g[data-sez] .back:hover,html.st-g[data-sez] .fwd:hover{background:#000;c
 
 /* 20/12 (Barto): niente piedino in fondo alle pagine; se servirà si rifà più avanti */
 footer.foot{display:none!important}
+
+/* 20/12 (Barto): analisi semiotica senza la scritta «Passa su un oggetto…» e senza il conteggio col baricentro sotto l anteprima */
+.pm2 .pvh,.pm2 .pv .st{display:none!important}
