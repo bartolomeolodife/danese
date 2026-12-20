@@ -33,9 +33,9 @@ P.introG=()=>{P.$('.crumbs').innerHTML='';P.$('.back').hidden=true;const pt=P.$(
   let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;
   const W=innerWidth,H=innerHeight,U=Math.min(W*.1,H*.112),w=ov.querySelector('.g3w'),PER=1100;w.style.setProperty('--u',U+'px');
   const L=P.D.filter(i=>P.IX[i.n]);
-  const O=L.map((i,k)=>{const[x,y]=P.xy(i.v),sz=Math.round(U*(.26+R()*.2));
+  const O=L.map((i,k)=>{const[x,y]=P.xy(i.v),sz=Math.round(U*(.36+R()*.05));   /* 20/12 (Barto): oggetti quasi tutti della stessa misura */
    return{i,sz,h:{x:(x+(R()-.5)*.9)*U,y:-(y+(R()-.5)*.9)*U,z:(R()-.5)*.7*U},p:{x:(R()-.5)*W*1.3,y:(R()-.5)*H*1.15,z:-R()*1300},v:{x:0,y:0,z:0},home:false,t:0,ph:R()*6.3,ord:(3-y)*7+(x+3)+R()*.9}});
-  ov.querySelector('.g3o').innerHTML=O.map((o,k)=>`<button type="button" class="gob" data-k="${k}" style="--w:${o.sz}px"><img src="mappe/img/${P.IX[o.i.n]}" alt="" draggable="false"><span class="glab">${P.esc(o.i.n)}<i>${P.esc(P.des(o.i))}</i></span></button>`).join('');
+  ov.querySelector('.g3o').innerHTML=O.map((o,k)=>`<button type="button" class="gob" data-k="${k}" style="--w:${o.sz}px"><img src="mappe/img/${P.IX[o.i.n]}?v=20d" alt="" draggable="false"><span class="glab">${P.esc(o.i.n)}<i>${P.esc(P.des(o.i))}</i></span></button>`).join('');
   const els=P.$$('.gob',ov);
   // fuori dallo schermo all'inizio, poi entrano sparsi
   O.forEach(o=>{o.p.z-=2200});
@@ -184,7 +184,7 @@ P.sec('ricerca/tipologiche',{label:'Tipologiche',
   const items=T.tav.map((t,k)=>({key:String(k+1),title:`${k+1} ${P.TCAT[k]}`,sub:`${t.rows.length} prodotti`,t}));
   // 16/12 sera (Ale): griglia fissa (niente «spazio | griglia»), copertina = nome della categoria impaginato come i designer
   const tsp=el.querySelector('.sp');tsp.classList.add('tavsp','griglia','tnames');this.sp=P.space(tsp,items,{cols:4,
-   face:(it,f)=>{const ph=P.TFOTO[+it.key-1];f.innerHTML=`<span class="dgn"><i>${it.key}</i>${P.esc(P.TCAT[+it.key-1])}</span>${P.IX&&P.IX[ph]?`<img class="tim" src="mappe/img/${P.IX[ph]}" alt="${P.esc(ph)}">`:''}<span class="dgc">${it.sub}</span>`},
+   face:(it,f)=>{const ph=P.TFOTO[+it.key-1];f.innerHTML=`<span class="dgn"><i>${it.key}</i>${P.esc(P.TCAT[+it.key-1])}</span>${P.IX&&P.IX[ph]?`<img class="tim" src="mappe/img/${P.IX[ph]}?v=20d" alt="${P.esc(ph)}">`:''}<span class="dgc">${it.sub}</span>`},
    full:(it,b)=>P.tavola(it.t,T,b),
    go:k=>P.go('ricerca/tipologiche/'+k)});
   tsp.querySelector('.sgt')?.remove();
@@ -225,6 +225,6 @@ P.tavola=(t,T,box)=>{
  const tb=box.querySelector('.tav'),card=box.querySelector('.tc');
  const fit=()=>{const sc=box.querySelector('.tavscroll');tb.style.zoom=1;const z=Math.max(.6,Math.min(1.7,(sc.clientWidth-2)/tb.offsetWidth));tb.style.zoom=z.toFixed(3)};requestAnimationFrame(fit);setTimeout(fit,520);
  tb.addEventListener('pointerover',e=>{const td=e.target.closest('[data-c]');P.$$('.hl',tb).forEach(x=>x.classList.remove('hl'));if(td){const c=td.dataset.c;P.$$(`[data-c="${c}"]`,tb).forEach(x=>x.classList.add('hl'))}
-  const tr=e.target.closest('tr[data-n]');if(tr){const i=P.BY[tr.dataset.n];card.innerHTML=i?`${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}" alt="">`:''}<h3>${P.esc(i.n)}</h3><p class="s" style="margin:2px 0 6px">${P.esc(P.des(i))}${P.year(i)?', '+P.year(i):''} · ${P.esc((i.i||'').split(' · ').pop())}</p><p style="margin:0">${P.esc((i.d||'').slice(0,240))}${(i.d||'').length>240?'…':''}</p>`:''}});
+  const tr=e.target.closest('tr[data-n]');if(tr){const i=P.BY[tr.dataset.n];card.innerHTML=i?`${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}?v=20d" alt="">`:''}<h3>${P.esc(i.n)}</h3><p class="s" style="margin:2px 0 6px">${P.esc(P.des(i))}${P.year(i)?', '+P.year(i):''} · ${P.esc((i.i||'').split(' · ').pop())}</p><p style="margin:0">${P.esc((i.d||'').slice(0,240))}${(i.d||'').length>240?'…':''}</p>`:''}});
  tb.addEventListener('pointerleave',()=>P.$$('.hl',tb).forEach(x=>x.classList.remove('hl')));
  tb.addEventListener('click',e=>{const tr=e.target.closest('tr[data-n]');if(tr&&P.BY[tr.dataset.n])P.mini(P.BY[tr.dataset.n])})};

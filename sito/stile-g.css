@@ -1185,3 +1185,7 @@ html.st-g[data-sez="ricerca"] .back,html.st-g[data-sez="ricerca"] .fwd{backgroun
 html.st-g[data-sez="analisi"] .back,html.st-g[data-sez="analisi"] .fwd{background:#2a3f92;color:#fff;border-color:#2a3f92}
 html.st-g[data-sez="conclusioni"] .back,html.st-g[data-sez="conclusioni"] .fwd{background:#f02d33;color:#fff;border-color:#f02d33}
 html.st-g[data-sez] .back:hover,html.st-g[data-sez] .fwd:hover{background:#000;color:#fff;border-color:#000}
+
+/* 20/12 (Barto): in copertina ogni oggetto sta in un quadrato uguale (lato --w), la foto dentro senza deformarsi: gli oggetti alti non diventano più enormi */
+.gob{height:var(--w)}
+.gob img{width:100%;height:100%;object-fit:contain}

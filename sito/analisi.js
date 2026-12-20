@@ -124,7 +124,7 @@ P.sec('analisi/prodotti',{label:'Prodotti Danese',
   const its=map.querySelector('.its');its.innerHTML=D.map((i,k)=>`<span class="it${P.IX[i.n]?'':' noimg'}" data-n="${P.esc(i.n)}" data-k="${k}">${P.IX[i.n]?`<img src="${P.tb(i.n)}" alt="" draggable="false" decoding="async">`:''}</span>`).join('');
   const nodes=P.$$('.it',its),pvi=el.querySelector('.pvi');
   const pvHint='<p class="pvh">Passa su un oggetto: qui lo vedi grande, con i suoi quattro voti.</p>';
-  const show=i=>{const v=String(i.v).split('').map(Number);pvi.innerHTML=`<div class="pvp">${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}" alt="">`:''}</div><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),(i.g.categoria||[]).join(', ')].filter(Boolean).join(' · '))}</p><div class="vb">${P.VAL.map(([k,n,c],j)=>`<span style="color:${c};font-weight:700">${n}</span><i><s style="width:${v[j]/3*100}%;background:${c}"></s></i><b>${v[j]}</b>`).join('')}</div>`};
+  const show=i=>{const v=String(i.v).split('').map(Number);pvi.innerHTML=`<div class="pvp">${P.IX[i.n]?`<img src="mappe/img/${P.IX[i.n]}?v=20d" alt="">`:''}</div><h3>${P.esc(i.n)}</h3><p class="s">${P.esc([P.des(i),P.year(i),(i.g.categoria||[]).join(', ')].filter(Boolean).join(' · '))}</p><div class="vb">${P.VAL.map(([k,n,c],j)=>`<span style="color:${c};font-weight:700">${n}</span><i><s style="width:${v[j]/3*100}%;background:${c}"></s></i><b>${v[j]}</b>`).join('')}</div>`};
   pvi.innerHTML=pvHint;
   its.addEventListener('pointerover',e=>{const t=e.target.closest('[data-n]');if(t&&P.BY[t.dataset.n])show(P.BY[t.dataset.n])});
   its.addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(t&&P.BY[t.dataset.n])P.scheda(P.BY[t.dataset.n])});
