@@ -110,6 +110,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 20/12 (Barto): tasto «vedi sul sito ufficiale ↗» (`.sbtn`) anche nella scheda di un prodotto dentro la tendina del designer (`.dsx`) e nella tendina delle icone (`.ico`).
 - 20/12 (Barto): tolte ovunque le righe «Descrizione: scheda del prodotto, danesemilano.com.» (scheda piccola, designer, icone) e «Foto e descrizione: … Voti: nostra lettura.» (scheda `P.scheda`).
 - 20/12 (Barto): metodo, i disegni non si deformano più quando la tendina si rimpicciolisce (`.mdis span img` con `object-fit:contain`); `P.fitPanel` cerca la scala più grande che sta (ricerca binaria) e la tendina del metodo è sempre alta quanto la finestra (`min-height:95vh`).
+- 20/12 (Barto): Economia Danese, tendina della rete di vendita senza la nota «rete dichiarata su danesemilano.com/contacts…».
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
