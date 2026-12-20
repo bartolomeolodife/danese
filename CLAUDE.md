@@ -106,6 +106,7 @@ Da novembre 2026 lo gestisce Ale (collaboratore del repository). Si parla e si s
 - 20/12 (Barto): foto rifatte con la maschera piena (i bianchi dell’oggetto non diventano trasparenti): Cubo = il cubo arancio della foto ufficiale (cubo_cubo_003, rembg isnet + inviluppo convesso), Formosa = rettangolo arrotondato misurato sulla foto ufficiale, Timor = il Timor rosso (timor-timor-1280-2, rembg con i buchi riempiti); lavoro in /home/claude/cubo. `mappe/img/…?v=20e`. Tavole tipologiche: tolte le note accanto alla tavola («In fondo, il totale…», «Tavole di Bartolomeo…»); la scheda piccola `P.mini` ha il tasto «vedi sul sito ufficiale ↗» (`.sbtn`).
 - 20/12 (Barto): Economia Danese, tolta la nota «prezzo d’ingresso = la versione più economica…» sotto le due ruote (`SRCP` vuoto in economia.js).
 - 20/12 (Ale, via Barto): tendine del metodo tutte nella finestra, senza scorrere: `P.fitPanel(d)` in ricerca2.js rimpicciolisce il contenuto `.dpc` in proporzione (scale con larghezza compensata, si ricalcola al ridimensionamento); `.dpan.met .dpb` senza altezza minima. Usabile anche per altre tendine.
+- 20/12 (Barto): tendina dei designer senza la riga «Biografia: danesemilano.com».
 - La versione di prima è salvata nel branch `sito-vecchio-3-12-2026` (commit 8e3602f); la vecchia home è `vecchio.html` e tutte le vecchie pagine qui sotto restano online.
 
 ## Pagine e dati (versione di prima, ancora online)
