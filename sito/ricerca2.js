@@ -182,3 +182,19 @@ P.sec('ricerca/cosa',{label:'Cosa non funziona',
    <div class="cq tx w2"><p>Molti suoi oggetti hanno un uso semplice, come un cestino, un vaso o un calendario, eppure sono firmati da autori importanti e portano un’idea. Il loro valore, quindi, non sta solo in ciò che fanno.</p><p>Per misurarlo abbiamo usato il quadrato dei valori: sulla mappa di Semprini ogni oggetto diventa un punto, e si vede come Danese riesce a riempire la mappa.</p></div>
   </div></div>${P.nx('ricerca/cosa')}`;
   P.fitTiles(el.querySelector('.cng'),4,2)}});
+
+// 21/12: i testi dei riquadri (cosa non funziona, scenari, trend) si rimpiccioliscono se non stanno nel riquadro
+// (finestre basse: portatili Windows al 125–150%, Safari con barre): niente più testo tagliato
+P.FITSEL='.cng .cq, .txfull .tgp';
+P.fitText=root=>{(root||document).querySelectorAll(P.FITSEL).forEach(box=>{
+  const els=[box,...box.querySelectorAll('*')].filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+  els.forEach(e=>{e.style.fontSize=''});
+  const ok=()=>box.scrollHeight<=box.clientHeight+1&&els.every(e=>!e.clientWidth||e.scrollWidth<=e.clientWidth+1);
+  if(innerWidth<=860||!box.clientHeight||ok())return;
+  const base=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
+  const ap=k=>els.forEach((e,i)=>{e.style.fontSize=(base[i]*k).toFixed(2)+'px'});
+  let lo=.45,hi=1;for(let i=0;i<8;i++){const m=(lo+hi)/2;ap(m);if(ok())lo=m;else hi=m}
+  ap(lo)})};
+(()=>{let t;const go=d=>{clearTimeout(t);t=setTimeout(()=>{P.fitText();setTimeout(P.fitText,700)},d)};
+  addEventListener('hashchange',()=>go(450));addEventListener('resize',()=>go(250));addEventListener('load',()=>go(300));
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>go(200));go(900)})();

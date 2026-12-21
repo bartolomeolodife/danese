@@ -12,7 +12,7 @@ html.st-g svg text{font-family:var(--sans)}
 html.st-g h1,html.st-g h2,html.st-g h3{font-weight:700;text-transform:uppercase;letter-spacing:-.01em}
 
 /* ---- la scatola di navigazione ---- */
-html.st-g .top{position:fixed;inset:16px auto auto 50%;transform:translateX(-50%);width:var(--box);height:var(--hb);padding:0;gap:0;background:#fff;backdrop-filter:none;border:1px solid #000;display:grid;grid-template-columns:var(--hb) 1fr var(--hb);align-items:center;z-index:90;transition:left .5s var(--ez),width .5s var(--ez),transform .5s var(--ez)}
+html.st-g .top{position:fixed;inset:16px auto auto 50%;transform:translateX(-50%);width:var(--box);height:var(--hb);padding:0;gap:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #000;display:grid;grid-template-columns:var(--hb) 1fr var(--hb);align-items:center;z-index:90;transition:left .5s var(--ez),width .5s var(--ez),transform .5s var(--ez)}
 html.st-g .top .brand,html.st-g .top .crumbs{display:none}
 html.st-g .top .ptitle{grid-column:2;grid-row:1;text-align:center;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 html.st-g .burger{grid-column:1;grid-row:1;margin:0;width:var(--hb);height:var(--hb);padding:0;justify-content:center}
@@ -42,7 +42,7 @@ html.st-g .mnu h2 small{display:none}
 html.st-g .mnu ul{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}
 html.st-g .mnu li a{font-size:12px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;padding:2px 0}
 html.st-g .mnu li a .n{display:none}
-html.st-g body.mopen::after{content:"";position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);animation:gfade .35s both}
+html.st-g body.mopen::after{content:"";position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:gfade .35s both}
 @keyframes gfade{from{opacity:0}}
 
 /* ---- testate, etichette, comandi ---- */
@@ -279,7 +279,7 @@ html.st-g .tlbar button.on{background:#000;color:#fff}
 .sgn p{font:700 11px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px}
 .sgn div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:1;align-content:start}
 .sgn img{width:100%;aspect-ratio:1;object-fit:contain;cursor:pointer}
-.gmod{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);display:grid;place-items:center;animation:gfade .3s both}
+.gmod{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;animation:gfade .3s both}
 .gmod[hidden]{display:none}
 .gmb{position:relative;background:#fff;border:1px solid #000;width:min(620px,92vw);max-height:84vh;overflow:auto;padding:28px}
 .gmb .gx{position:absolute;right:0;top:0;width:44px;height:44px;border:0;border-left:1px solid #000;border-bottom:1px solid #000;background:#fff;font-size:22px;cursor:pointer}
@@ -398,7 +398,7 @@ html.st-g .scr>.pin>.vis{grid-column:1;grid-row:1;padding:96px 48px 40px;height:
 .chi{min-height:calc(100vh - var(--top,90px) - 120px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
 .chi img{width:clamp(150px,15vw,230px);height:auto}
 .chi p{font:600 clamp(24px,2.7vw,42px)/1.18 var(--sans);letter-spacing:-.015em;max-width:26ch;margin:44px 0 0}
-.dpan{position:fixed;inset:0;z-index:140;background:rgba(255,255,255,.82);backdrop-filter:blur(8px);overflow:auto;padding:5vh 3vw}
+.dpan{position:fixed;inset:0;z-index:140;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:auto;padding:5vh 3vw}
 .dpb{position:relative;background:#fff;border:1px solid #000;max-width:1240px;margin:0 auto;padding:34px 34px 28px}
 .dpx{position:absolute;right:0;top:0;width:48px;height:48px;border:0;border-left:1px solid #000;border-bottom:1px solid #000;background:#fff;font-size:24px;cursor:pointer;z-index:2}
 .dpx:hover{background:#000;color:#fff}
@@ -928,7 +928,7 @@ html.st-g .back .dal,html.st-g .fwd .dar{display:block}
 /* 18/12 Barto: niente note grigie (fonti, avvertenze) in fondo alle pagine */
 .view .wrap>p.s{display:none}
 /* 18/12 Barto: la tendina dei designer non è più a tutta pagina: bordo con lo sfondo sfocato; freccia per la successiva */
-.dpan{background:rgba(255,255,255,.45);backdrop-filter:blur(10px)}
+.dpan{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .dpan.full{padding:2.5vh 2vw}
 .dpan.full .dpb{height:95vh;border:1px solid #000;overflow:hidden}
 .pnx{position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #000;cursor:pointer;z-index:3;color:#000;padding:0}
@@ -1084,7 +1084,7 @@ body.dpo .pnx.tvn{display:none}
 /* 19/12 (Barto): confronta le mappe, quadrato un po' più piccolo e asse verticale al centro della pagina */
 @media(min-width:901px){.cfr:not(.cfrw){grid-template-columns:minmax(230px,1fr) auto minmax(240px,1fr)}
  .cfr:not(.cfrw) .cxl{max-width:280px}
- .cfr:not(.cfrw) .cmap{height:90%;align-self:center}}
+ .cfr:not(.cfrw) .cmap{--q:calc(max(100vh - var(--top) - 28px, 572px) * .9);height:var(--q);width:var(--q);max-width:none;align-self:center}}
 
 /* 19/12 (Barto): linea del tempo della storia su una riga sola, foto intere nel loro formato (orizzontali e verticali, niente tagli) con la didascalia sotto */
 .stpan .stv{display:flex;flex-wrap:nowrap;align-items:flex-start;gap:clamp(18px,1.8vw,32px);border:0;padding-top:calc((95vh - 128px)*.06)}
